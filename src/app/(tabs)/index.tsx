@@ -52,6 +52,7 @@ export default function Curso() {
                 ) : (
                   <Button tone="white" icon="refresh" label="Ir al repaso" onPress={() => router.navigate('/repaso')} />
                 )}
+                <Button tone="white" icon="extension-puzzle" label="Construir frases" onPress={() => router.push('/leccion/bloques')} />
               </View>
             )}
             <T heading bold size={22} color={sky.fg}>{unit.title}</T>

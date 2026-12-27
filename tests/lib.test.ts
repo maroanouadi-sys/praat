@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
+import { FRAMES } from '../src/data/frames.ts';
+import { TOPICS } from '../src/data/grammar.ts';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
@@ -9,7 +11,7 @@ import { LEVELS } from '../src/lib/levels.ts';
 import { buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
 import { EMPTY, restore } from '../src/lib/storage.ts';
-import { buildLesson, isOrderRight } from '../src/lib/exercises.ts';
+import { buildDrill, buildLesson, isOrderRight } from '../src/lib/exercises.ts';
 import { ALMOST, PASS, normalize, score } from '../src/lib/score.ts';
 import { dayKey, dueIds, nextCard, streak } from '../src/lib/srs.ts';
 
@@ -71,8 +73,8 @@ test('la racha cuenta días seguidos, también en cambio de mes', () => {
 });
 
 test('el curso está bien formado', () => {
-  assert.equal(COURSE.length, 10);
-  for (const l of LEVELS) assert.equal(COURSE.filter((u) => u.level === l).flatMap((u) => u.lessons).length, 6, l);
+  assert.equal(COURSE.length, 20);
+  for (const l of LEVELS) assert.equal(COURSE.filter((u) => u.level === l).flatMap((u) => u.lessons).length, 12, l);
   assert.equal(new Set(PHRASES.map((p) => p.id)).size, PHRASES.length);
   for (const l of LESSONS) {
     assert.equal(new Set(l.phrases.map((p) => p.es)).size, l.phrases.length, l.id);
@@ -173,4 +175,26 @@ test('los datos guardados dañados o manipulados no rompen la app', () => {
 test('la app no contiene llamadas de red', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
   for (const f of walk('src')) assert.doesNotMatch(readFileSync(f, 'utf8'), /\bfetch\(|XMLHttpRequest|WebSocket|https?:\/\//, f);
+});
+
+test('los bloques generan frases completas en cada nivel', () => {
+  for (const l of LEVELS) {
+    const frames = FRAMES.filter((f) => f.level === l);
+    assert.equal(frames.length, 4, l);
+    const ex = buildDrill(frames);
+    assert.equal(ex.length, 12);
+    for (const e of ex) {
+      assert.ok(e.kind === 'repetir' || e.kind === 'recordar');
+      assert.ok(!/[{}]|undefined/.test(e.phrase.nl + e.phrase.es));
+    }
+  }
+  for (const f of FRAMES) {
+    assert.equal(f.slots.length, 6, f.id);
+    assert.ok(f.slots.every((s) => s.length === 2 && s[0] && s[1]), f.id);
+  }
+});
+
+test('las fichas no se repiten y cada nivel tiene varias', () => {
+  assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
+  for (const l of LEVELS) assert.ok(TOPICS.filter((t) => t.level === l).length >= 6, l);
 });

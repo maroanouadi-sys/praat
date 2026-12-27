@@ -7,7 +7,8 @@ import { Dialogue, Listen, Order, Recall, Repeat } from '../../components/exerci
 import { House } from '../../components/House';
 import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
 import { LESSONS, PHRASES } from '../../data/course';
-import { buildLesson, buildReview, type Exercise } from '../../lib/exercises';
+import { FRAMES } from '../../data/frames';
+import { buildDrill, buildLesson, buildReview, type Exercise } from '../../lib/exercises';
 import { useProgress } from '../../lib/progress';
 import { hush } from '../../lib/speech';
 import { dueIds } from '../../lib/srs';
@@ -18,9 +19,11 @@ export default function Leccion() {
   const insets = useSafeAreaInsets();
   const progress = useProgress();
   const lesson = LESSONS.find((l) => l.id === id);
+  const drill = id === 'bloques';
 
   const [exercises] = useState<Exercise[]>(() => {
     if (lesson) return buildLesson(lesson);
+    if (drill) return buildDrill(FRAMES.filter((f) => f.level === progress.level));
     const due = dueIds(progress.cards, Date.now());
     return buildReview(due.flatMap((d) => PHRASES.filter((p) => p.id === d)));
   });
@@ -61,7 +64,8 @@ export default function Leccion() {
     });
     const graded = Object.values(results.current);
     const score = graded.length ? graded.filter(Boolean).length / graded.length : null;
-    progress.finish({ lessonId: lesson?.id, score: score ?? 0, phrases, spoken: spoken.current });
+    // Las frases por bloques se generan al momento: no entran en el repaso.
+    progress.finish({ lessonId: lesson?.id, score: score ?? 0, phrases: drill ? {} : phrases, spoken: spoken.current });
     setSummary({ score, weak: Object.values(phrases).filter((ok) => !ok).length });
   };
 
@@ -87,11 +91,11 @@ export default function Leccion() {
         <View style={{ backgroundColor: C.delft, paddingTop: 26, paddingBottom: insets.bottom + 24 }}>
           <Column style={{ gap: 14 }}>
             <T heading bold size={30} color={C.paper} center>
-              {lesson ? `«${lesson.title}», completada` : 'Repaso terminado'}
+              {lesson ? `«${lesson.title}», completada` : drill ? 'Has construido tus propias frases' : 'Repaso terminado'}
             </T>
             <T color={C.paper} center>
               {summary.score === null ? 'Esta vez no has practicado en alto.' : `${Math.round(summary.score * 100)} % de aciertos.`}
-              {summary.weak
+              {drill ? '' : summary.weak
                 ? ` ${summary.weak} ${summary.weak === 1 ? 'frase te espera' : 'frases te esperan'} en Repaso.`
                 : ' Mañana las repasamos.'}
             </T>

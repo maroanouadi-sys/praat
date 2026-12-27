@@ -5,9 +5,9 @@ App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praa
 ## Qué hace
 
 - **Niveles**: A0, A1, A2, B1 y B2, con una prueba de nivel orientativa.
-- **Curso**: 10 temas, 30 lecciones y 210 frases útiles. Cada lección es una casa de canal que se ilumina al terminarla.
+- **Curso**: 20 temas, 60 lecciones y 420 frases útiles. Cada lección es una casa de canal que se ilumina al terminarla.
 - **Hablar**: escuchas la frase, la dices y la app marca qué palabras se han entendido.
-- **Verbos**: 16 tiempos y 26 estructuras comparados con el español, 320 verbos conjugados y clasificados de A0 a B2, y práctica.
+- **Verbos**: 16 tiempos, 35 estructuras y 23 fichas de vocabulario, más 120 frases por bloques comparados con el español, 320 verbos conjugados y clasificados de A0 a B2, y práctica.
 - **Diálogos**: cada lección acaba con una conversación real.
 - **Sonidos**: 9 grupos de sonidos explicados desde el español.
 - **Repaso**: las frases vuelven a los 1, 3, 7, 14 y 30 días; las que fallas, el mismo día.
