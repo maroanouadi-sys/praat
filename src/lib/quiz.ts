@@ -1,0 +1,116 @@
+import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
+import { VERBS } from '../data/verbs.ts';
+import { tenses, type Verb } from './conjugate.ts';
+import { shuffle } from './exercises.ts';
+import { LEVELS, upTo, type Level } from './levels.ts';
+
+export type Question = { ask: string; hint?: string; options: string[]; answer: string; why: string; say?: string };
+type Rng = () => number;
+
+const pick = <T>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)];
+const uniq = (list: string[]) => [...new Set(list)];
+
+/** Errores verosímiles: otras formas del verbo y la terminación contraria (-te / -de). */
+function wrongForms(v: Verb, right: string, all: string[]): string[] {
+  const swapped = v.kind === 'regular' ? [right.replace(/te(n?)$/, 'de$1'), right.replace(/de(n?)$/, 'te$1')] : [`${v.ik}te`, `${v.ik}de`];
+  return uniq([...swapped, ...all]).filter((f) => f !== right);
+}
+
+function formQuestion(v: Verb, rng: Rng): Question {
+  const list = tenses(v);
+  const past = rng() < 0.6;
+  const t = list[past ? 1 : 0];
+  const i = pick([0, 2, 3], rng);
+  const right = t.rows[i].form;
+  const suffix = v.prefix ? ` ${v.prefix}` : '';
+  const others = wrongForms(v, right.slice(0, right.length - suffix.length), [v.ik, v.hij, v.wij, v.pastSg, v.pastPl]).map((f) => f + suffix);
+  return {
+    ask: `${t.rows[i].who.split(' /')[0]} … (${v.inf})`,
+    hint: `${t.nl}: ${t.es.toLowerCase()} de «${v.es}»`,
+    options: shuffle([right, ...others.slice(0, 2)], rng),
+    answer: right,
+    why: v.kind === 'regular'
+      ? `Regular: ${v.inf}, ${v.pastSg}${suffix}, ${v.part}.`
+      : `${v.inf}, ${v.pastSg}${suffix}, ${v.part}. Hay que memorizarlo.`,
+    say: `${t.rows[i].who.split(' /')[0]} ${right}`,
+  };
+}
+
+function auxQuestion(v: Verb): Question {
+  const right = `Ik ${v.aux === 'zijn' ? 'ben' : 'heb'} ${v.part}`;
+  return {
+    ask: `¿Hebben o zijn? «${v.inf}»`,
+    hint: v.es,
+    options: [`Ik heb ${v.part}`, `Ik ben ${v.part}`],
+    answer: right,
+    why: v.aux === 'zijn' ? 'Con «zijn»: expresa un cambio de lugar o de estado (o es zijn / blijven).' : 'Con «hebben», como la mayoría de los verbos.',
+    say: right,
+  };
+}
+
+function kindQuestion(v: Verb): Question {
+  return {
+    ask: `«${v.inf}» (${v.es}), ¿regular o irregular?`,
+    options: ['Regular', 'Irregular'],
+    answer: v.kind === 'regular' ? 'Regular' : 'Irregular',
+    why: `${v.inf}, ${v.pastSg}${v.prefix ? ` ${v.prefix}` : ''}, ${v.part}.`,
+  };
+}
+
+function topicQuestions(levels: Level[]): Question[] {
+  return TOPICS.filter((t) => t.mistake && levels.includes(t.level)).map((t) => ({
+    ask: t.mistake!.es ? `«${t.mistake!.es}»` : '¿Cuál es correcta?',
+    hint: t.title,
+    options: [t.mistake!.wrong, t.mistake!.right],
+    answer: t.mistake!.right,
+    why: t.how,
+    say: t.mistake!.right,
+  }));
+}
+
+/** Práctica mezclada hasta el nivel elegido. */
+export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): Question[] {
+  const levels = upTo(level);
+  const pool = shuffle(VERBS.filter((v) => levels.includes(v.level)), rng);
+  const topics = shuffle(topicQuestions(levels), rng).slice(0, 4).map((q) => ({ ...q, options: shuffle(q.options, rng) }));
+  const out: Question[] = [...topics];
+  for (const [i, v] of pool.entries()) {
+    if (out.length >= size) break;
+    if (i % 4 === 1 && v.kind !== 'modal' && v.aux !== 'beide') out.push(auxQuestion(v));
+    else if (i % 4 === 3) out.push(kindQuestion(v));
+    else out.push(formQuestion(v, rng));
+  }
+  return shuffle(out, rng);
+}
+
+export type LevelQuestion = Question & { level: Level };
+const q = (level: Level, ask: string, answer: string, wrong: [string, string], why: string): LevelQuestion => ({ level, ask, answer, options: [answer, ...wrong], why });
+
+const PLACEMENT: LevelQuestion[] = [
+  q('A0', '¿Qué significa «Tot ziens»?', 'Adiós', ['Gracias', 'Buenos días'], 'Es la despedida habitual.'),
+  q('A0', '«Me llamo Ana»', 'Ik heet Ana', ['Ik heb Ana', 'Mij heet Ana'], 'Heten no es reflexivo.'),
+  q('A0', '«¿Dónde vives?»', 'Waar woon je?', ['Waar je woont?', 'Hoe woon je?'], 'En las preguntas el verbo va antes del sujeto.'),
+  q('A0', '«Tengo treinta años»', 'Ik ben dertig jaar', ['Ik heb dertig jaar', 'Ik ben drie jaar'], 'La edad va con zijn.'),
+  q('A1', '«Mañana trabajo»', 'Morgen werk ik', ['Morgen ik werk', 'Morgen werken ik'], 'El verbo ocupa el segundo lugar.'),
+  q('A1', '«No tengo tiempo»', 'Ik heb geen tijd', ['Ik heb niet tijd', 'Ik niet heb tijd'], 'Geen niega nombres sin artículo.'),
+  q('A1', '«Het is half acht». ¿Qué hora es?', '7:30', ['8:30', '8:00'], 'Media hora antes de las ocho.'),
+  q('A1', '«Quiero comprar un café»', 'Ik wil een koffie kopen', ['Ik wil kopen een koffie', 'Ik wil een koffie te kopen'], 'El infinitivo va al final y sin «te».'),
+  q('A2', '«Fui a Ámsterdam»', 'Ik ben naar Amsterdam gegaan', ['Ik heb naar Amsterdam gegaan', 'Ik ben naar Amsterdam gegaat'], 'Gaan se conjuga con zijn, y el participio va al final.'),
+  q('A2', 'Ik kom niet, omdat …', 'ik ziek ben', ['ik ben ziek', 'ben ik ziek'], 'Tras omdat, el verbo va al final.'),
+  q('A2', '«Llevo dos años viviendo aquí»', 'Ik woon hier al twee jaar', ['Ik heb hier twee jaar gewoond', 'Ik woonde hier twee jaar'], 'Sigue siendo verdad: presente + al.'),
+  q('A2', 'Pasado de «reizen»: ik …', 'reisde', ['reiste', 'ries'], 'La raíz es «reiz-», y la z no está en ’t kofschip.'),
+  q('B1', '«Si tuviera tiempo, iría»', 'Als ik tijd had, zou ik gaan', ['Als ik tijd had, ik zou gaan', 'Als ik tijd zal hebben, ga ik'], 'Imperfectum + zou, con inversión.'),
+  q('B1', '«Cuando era pequeño…»', 'Toen ik klein was…', ['Als ik klein was…', 'Wanneer was ik klein…'], 'Toen para una época del pasado.'),
+  q('B1', '«He tenido que trabajar»', 'Ik heb moeten werken', ['Ik heb gemoeten werken', 'Ik ben moeten werken'], 'Doble infinitivo.'),
+  q('B1', '«Aquí se habla neerlandés»', 'Hier wordt Nederlands gesproken', ['Hier spreekt zich Nederlands', 'Hier is Nederlands spreken'], 'Pasiva con worden.'),
+];
+
+export const buildPlacement = (rng: Rng = Math.random): LevelQuestion[] =>
+  LEVELS.flatMap((l) => PLACEMENT.filter((x) => x.level === l)).map((x) => ({ ...x, options: shuffle(x.options, rng) }));
+
+/** Empiezas en el primer nivel en el que fallas más de una de cuatro. */
+export function placementLevel(results: { level: Level; ok: boolean }[]): Level {
+  return LEVELS.find((l) => results.filter((r) => r.level === l && r.ok).length < 3) ?? 'B1';
+}
+
+export const COUNTS = { verbs: VERBS.length, tenses: TENSES.length, structures: STRUCTURES.length };

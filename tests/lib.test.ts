@@ -1,0 +1,155 @@
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+import test from 'node:test';
+
+import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
+import { VERBS } from '../src/data/verbs.ts';
+import { tenses } from '../src/lib/conjugate.ts';
+import { LEVELS } from '../src/lib/levels.ts';
+import { buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
+import { findVerbs } from '../src/lib/search.ts';
+import { EMPTY, restore } from '../src/lib/storage.ts';
+import { buildLesson, isOrderRight } from '../src/lib/exercises.ts';
+import { ALMOST, PASS, normalize, score } from '../src/lib/score.ts';
+import { dayKey, dueIds, nextCard, streak } from '../src/lib/srs.ts';
+
+test('cada frase dicha tal cual obtiene la nota máxima', () => {
+  for (const p of PHRASES) {
+    const s = score(p.nl, [p.nl.toLowerCase()]);
+    assert.equal(s.value, 1, p.nl);
+    assert.ok(s.words.every((w) => w.state === 'bien'), p.nl);
+  }
+});
+
+test('otra frase de la misma lección nunca aprueba', () => {
+  for (const l of LESSONS)
+    for (const a of l.phrases)
+      for (const b of l.phrases)
+        if (a !== b) assert.ok(score(a.nl, [b.nl]).value < PASS, `${a.nl} / ${b.nl}`);
+});
+
+test('acepta cifras y horas del reconocedor', () => {
+  assert.equal(score('Ik heb een afspraak om tien uur', ['Ik heb een afspraak om 10 uur']).value, 1);
+  assert.equal(score('Ik begin om negen uur', ['ik begin om 9:00 uur']).value, 1);
+  assert.equal(score('Het is half acht', ['Het is 7:30.']).value, 1);
+  assert.deepEqual(normalize('Één, alstublieft!'), ['een', 'alstublieft']);
+});
+
+test('marca la palabra que falta y el silencio puntúa cero', () => {
+  const s = score('Ik woon in Utrecht', ['ik woon utrecht']);
+  assert.deepEqual(s.words.map((w) => w.state), ['bien', 'bien', 'falta', 'bien']);
+  assert.ok(s.value > ALMOST);
+  assert.equal(score('Hallo!', []).value, 0);
+  assert.equal(score('Hallo!', ['']).value, 0);
+});
+
+test('acepta palabras compuestas que el reconocedor separa', () => {
+  assert.equal(score('Goedemorgen', ['goede morgen']).value, 1);
+  assert.ok(score('Goedemorgen', ['goede morgan']).value >= PASS);
+  assert.equal(score('Kan ik u terugbellen?', ['kan ik u terug bellen']).value, 1);
+});
+
+test('usa la mejor hipótesis', () => {
+  assert.equal(score('Mijn huis is klein', ['main haus', 'mijn huis is klein']).value, 1);
+});
+
+test('el repaso espacia los aciertos y reinicia los fallos', () => {
+  const now = 1_000;
+  const a = nextCard(undefined, true, now);
+  const b = nextCard(a, true, now);
+  assert.ok(b.due > a.due && a.due > now);
+  assert.deepEqual(nextCard(b, false, now), { box: 0, due: now });
+  assert.deepEqual(dueIds({ a, x: { box: 0, due: now } }, now), ['x']);
+});
+
+test('la racha cuenta días seguidos, también en cambio de mes', () => {
+  const today = new Date(2026, 2, 1, 23, 30);
+  assert.equal(dayKey(today), '2026-03-01');
+  assert.equal(streak(['2026-02-27', '2026-02-28', '2026-03-01'], today), 3);
+  assert.equal(streak(['2026-02-28'], today), 1);
+  assert.equal(streak(['2026-02-27'], today), 0);
+});
+
+test('el curso está bien formado', () => {
+  assert.equal(COURSE.length, 8);
+  assert.equal(new Set(PHRASES.map((p) => p.id)).size, PHRASES.length);
+  for (const l of LESSONS) {
+    assert.equal(new Set(l.phrases.map((p) => p.es)).size, l.phrases.length, l.id);
+    assert.ok(l.dialogue.lines.some((x) => x.who === 'tu'), l.id);
+    for (let run = 0; run < 30; run++) {
+      const ex = buildLesson(l);
+      assert.equal(ex.at(-1)?.kind, 'dialogo');
+      for (const e of ex) {
+        if (e.kind === 'escuchar') {
+          assert.ok(e.options.includes(e.phrase.es));
+          assert.equal(new Set(e.options).size, 3);
+        }
+        if (e.kind === 'ordenar') assert.equal(isOrderRight(e.phrase, e.tiles), false, e.phrase.nl);
+      }
+    }
+  }
+});
+
+test('conjuga los regulares según ’t kofschip', () => {
+  const want: Record<string, [string, string]> = {
+    werken: ['werkte', 'gewerkt'], wonen: ['woonde', 'gewoond'], reizen: ['reisde', 'gereisd'], leven: ['leefde', 'geleefd'],
+    bellen: ['belde', 'gebeld'], opbellen: ['belde', 'opgebeld'], betalen: ['betaalde', 'betaald'], praten: ['praatte', 'gepraat'],
+    gebruiken: ['gebruikte', 'gebruikt'], verhuizen: ['verhuisde', 'verhuisd'], ontmoeten: ['ontmoette', 'ontmoet'], uitleggen: ['legde', 'uitgelegd'],
+    beslissen: ['besliste', 'beslist'], regelen: ['regelde', 'geregeld'],
+  };
+  for (const [inf, [past, part]] of Object.entries(want)) {
+    const v = VERBS.find((x) => x.inf === inf)!;
+    assert.deepEqual([v.pastSg, v.part], [past, part], inf);
+  }
+});
+
+test('monta los tiempos en neerlandés y en español', () => {
+  const get = (inf: string) => tenses(VERBS.find((x) => x.inf === inf)!);
+  assert.equal(get('opstaan')[0].rows[0].form, 'sta op');
+  assert.equal(get('opstaan')[2].rows[2].form, 'is opgestaan');
+  assert.equal(get('opstaan')[2].spanish, 'me he levantado · me levanté');
+  assert.equal(get('gaan')[3].rows[3].form, 'waren gegaan');
+  assert.equal(get('hebben')[5].spanish, 'tendría');
+  assert.equal(get('moeten')[4].spanish, 'tendré que');
+  assert.equal(get('missen')[5].spanish, 'echaría de menos');
+});
+
+test('el buscador entiende formas conjugadas y tildes', () => {
+  assert.deepEqual(findVerbs(VERBS, 'ging', 'todos').map((v) => v.inf), ['gaan']);
+  assert.ok(findVerbs(VERBS, 'REIR', 'todos').some((v) => v.inf === 'lachen'));
+  assert.ok(findVerbs(VERBS, '', 'regular').every((v) => v.kind === 'regular'));
+});
+
+test('las preguntas siempre tienen una sola respuesta correcta', () => {
+  for (const level of LEVELS)
+    for (let i = 0; i < 200; i++) {
+      const list = buildPractice(level);
+      assert.equal(list.length, 12);
+      for (const q of list) {
+        assert.equal(q.options.filter((o) => o === q.answer).length, 1, q.ask);
+        assert.equal(new Set(q.options).size, q.options.length, JSON.stringify(q));
+        assert.ok(q.options.length >= 2);
+      }
+    }
+});
+
+test('la prueba de nivel coloca donde empiezan los fallos', () => {
+  const p = buildPlacement();
+  assert.equal(p.length, 16);
+  const upTo = (n: number) => placementLevel(p.map((q, i) => ({ level: q.level, ok: i < n })));
+  assert.deepEqual([upTo(0), upTo(4), upTo(8), upTo(12), upTo(16)], ['A0', 'A1', 'A2', 'B1', 'B1']);
+});
+
+test('los datos guardados dañados o manipulados no rompen la app', () => {
+  for (const raw of [null, '', '{', '[]', 'null', '42', '{"cards":[],"days":{},"done":"x","rate":"9"}']) assert.deepEqual(restore(raw), EMPTY);
+  const r = restore('{"done":{"u1l1":0.5,"__proto__":1,"x":1,"u1l2":9},"cards":{"u1l1-0":{"box":99,"due":1},"u1l1-1":{"box":1,"due":5}},"days":["2026-01-01",3],"level":"Z9"}');
+  assert.deepEqual(r.done, { u1l1: 0.5 });
+  assert.deepEqual(Object.keys(r.cards), ['u1l1-1']);
+  assert.deepEqual(r.days, ['2026-01-01']);
+  assert.equal(r.level, 'A0');
+});
+
+test('la app no contiene llamadas de red', () => {
+  const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
+  for (const f of walk('src')) assert.doesNotMatch(readFileSync(f, 'utf8'), /\bfetch\(|XMLHttpRequest|WebSocket|https?:\/\//, f);
+});

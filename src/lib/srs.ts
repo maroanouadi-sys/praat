@@ -1,0 +1,35 @@
+/** Repaso espaciado (cajas de Leitner) y racha de días. Funciones puras. */
+export type Card = { box: number; due: number };
+
+const DAY = 86_400_000;
+const GAPS = [0, 1, 3, 7, 14, 30];
+
+export function nextCard(card: Card | undefined, ok: boolean, now: number): Card {
+  const box = ok ? Math.min((card?.box ?? 0) + 1, GAPS.length - 1) : 0;
+  return { box, due: now + GAPS[box] * DAY };
+}
+
+export function dueIds(cards: Record<string, Card>, now: number): string[] {
+  return Object.keys(cards)
+    .filter((id) => cards[id].due <= now)
+    .sort((a, b) => cards[a].due - cards[b].due);
+}
+
+/** Fecha local, no UTC: practicar a las 23:30 cuenta para hoy. */
+export function dayKey(date: Date): string {
+  const p = (n: number) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${p(date.getMonth() + 1)}-${p(date.getDate())}`;
+}
+
+/** Días seguidos hasta hoy; si hoy aún no has practicado, la racha de ayer sigue viva. */
+export function streak(days: string[], today: Date): number {
+  const set = new Set(days);
+  const d = new Date(today.getFullYear(), today.getMonth(), today.getDate(), 12);
+  if (!set.has(dayKey(d))) d.setDate(d.getDate() - 1);
+  let n = 0;
+  while (set.has(dayKey(d))) {
+    n++;
+    d.setDate(d.getDate() - 1);
+  }
+  return n;
+}

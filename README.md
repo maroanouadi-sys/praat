@@ -1,1 +1,69 @@
-# praat
+# Praat: neerlandés hablado para hispanohablantes
+
+App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praat» significa «habla».
+
+## Qué hace
+
+- **Niveles**: A0, A1, A2 y comienzo de B1, con una prueba de nivel orientativa.
+- **Curso**: 8 temas, 24 lecciones y 168 frases útiles. Cada lección es una casa de canal que se ilumina al terminarla.
+- **Hablar**: escuchas la frase, la dices y la app marca qué palabras se han entendido.
+- **Verbos**: 13 tiempos y 21 estructuras comparados con el español, 100 verbos conjugados y práctica.
+- **Diálogos**: cada lección acaba con una conversación real.
+- **Sonidos**: 9 grupos de sonidos explicados desde el español.
+- **Repaso**: las frases vuelven a los 1, 3, 7, 14 y 30 días; las que fallas, el mismo día.
+
+No hay servidor ni cuentas: el progreso vive en el móvil.
+
+Es gratis y libre (licencia MIT). Ver [PRIVACY.md](PRIVACY.md) y [SECURITY.md](SECURITY.md).
+
+## Probarla en tu móvil
+
+Necesitas [Node.js](https://nodejs.org) 22 o posterior.
+
+```bash
+npm install
+```
+
+```bash
+npx expo start
+```
+
+Escanea el código QR con la app **Expo Go**. Ahí funciona todo menos la corrección por voz: Expo Go no incluye ese
+módulo, así que la app te pide que te puntúes tú.
+
+Para probar el micrófono en Android, crea un APK instalable (requiere una cuenta de Expo):
+
+```bash
+npx eas-cli@latest build --profile preview --platform android
+```
+
+## Publicarla
+
+1. Decide el nombre y el identificador (`com.praatapp.neerlandes` en `app.json`). **No se puede cambiar después de publicar.**
+2. Abre cuenta de desarrollador en Google Play (pago único) y en Apple (cuota anual).
+3. Publica una política de privacidad en una web; ambas tiendas la piden. Usa `PRIVACY.md`.
+4. Haz que una persona nativa revise las frases de `src/data/`.
+5. Compila y envía:
+
+```bash
+npx eas-cli@latest build --profile production --platform all
+```
+
+```bash
+npx eas-cli@latest submit --platform all
+```
+
+## Dónde está cada cosa
+
+| Ruta | Contenido |
+| --- | --- |
+| `src/data/course.ts` | Lecciones, frases y diálogos |
+| `src/data/verbs.ts` | Lista de verbos |
+| `src/data/grammar.ts` | Tiempos y estructuras comparados |
+| `src/data/sounds.ts` | Guía de sonidos |
+| `src/lib/score.ts` | Compara lo dicho con la frase |
+| `src/lib/speech.ts` | Voz y micrófono |
+| `src/lib/srs.ts` | Repaso espaciado y racha |
+| `src/app/` | Pantallas |
+
+Comprobaciones: `npm test` y `npm run typecheck`.
