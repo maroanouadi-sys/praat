@@ -10,7 +10,7 @@ import { Button, Column, T } from '../../components/ui';
 import { STRUCTURES, TENSES } from '../../data/grammar';
 import { VERBS } from '../../data/verbs';
 import { nameOf, type Verb } from '../../lib/conjugate';
-import { LEVELS, VERB_LEVELS, type VerbLevel } from '../../lib/levels';
+import { LEVELS, type Level } from '../../lib/levels';
 import { useProgress } from '../../lib/progress';
 import { findVerbs, type Filter } from '../../lib/search';
 import { C, F } from '../../lib/theme';
@@ -35,18 +35,13 @@ export default function Verbos() {
   const insets = useSafeAreaInsets();
   const { rate, level } = useProgress();
   const [tab, setTab] = useState<Tab>('tiempos');
-  const [shown, setShown] = useState<VerbLevel | 'todos'>('todos');
+  const [shown, setShown] = useState<Level | 'todos'>('todos');
   const [filter, setFilter] = useState<Filter>('todos');
   const [text, setText] = useState('');
-  const inLevel = <X extends { level: VerbLevel }>(list: X[]) => (shown === 'todos' ? list : list.filter((x) => x.level === shown));
+  const inLevel = <X extends { level: Level }>(list: X[]) => (shown === 'todos' ? list : list.filter((x) => x.level === shown));
   const verbs = inLevel(findVerbs(VERBS, text, filter));
   const target = shown === 'todos' ? level : shown;
-  const levels = tab === 'verbos' ? VERB_LEVELS : LEVELS;
-  const openTab = (next: Tab) => {
-    setTab(next);
-    // Las fichas de gramática llegan hasta B1.
-    if (next !== 'verbos' && shown === 'B2') setShown('todos');
-  };
+
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
@@ -54,11 +49,11 @@ export default function Verbos() {
         <Column style={{ gap: 14 }}>
           <T heading bold size={34}>Verbos comparados</T>
           <Button tone="white" icon="barbell" label={`Practicar hasta ${target}`} onPress={() => router.push(`/practica?nivel=${target}`)} />
-          <Chips stretch value={tab} onChange={openTab} options={[{ value: 'tiempos', label: 'Tiempos' }, { value: 'verbos', label: 'Verbos' }, { value: 'estructuras', label: 'Estructuras' }]} />
+          <Chips stretch value={tab} onChange={setTab} options={[{ value: 'tiempos', label: 'Tiempos' }, { value: 'verbos', label: 'Verbos' }, { value: 'estructuras', label: 'Estructuras' }]} />
         </Column>
       </View>
       <Column style={{ paddingTop: 18, gap: 14 }}>
-        <Chips stretch value={shown} onChange={setShown} options={[{ value: 'todos', label: 'Todo' }, ...levels.map((l) => ({ value: l, label: l }))]} />
+        <Chips stretch value={shown} onChange={setShown} options={[{ value: 'todos', label: 'Todo' }, ...LEVELS.map((l) => ({ value: l, label: l }))]} />
         {tab !== 'verbos' && (
           <View>
             {inLevel(tab === 'tiempos' ? TENSES : STRUCTURES).map((t) => <TopicCard key={t.id} topic={t} rate={rate} />)}
@@ -74,7 +69,7 @@ export default function Verbos() {
             <Chips value={filter} onChange={setFilter} options={FILTERS} />
             <T color={C.soft} size={15}>{ABOUT[filter]}</T>
             <View>
-              {VERB_LEVELS.map((l) => {
+              {LEVELS.map((l) => {
                 const group = verbs.filter((v) => v.level === l);
                 if (!group.length) return null;
                 return (

@@ -2,7 +2,7 @@ import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
 import { VERBS } from '../data/verbs.ts';
 import { nameOf, tenses, type Verb } from './conjugate.ts';
 import { shuffle } from './exercises.ts';
-import { LEVELS, upTo, type Level, type VerbLevel } from './levels.ts';
+import { LEVELS, upTo, type Level } from './levels.ts';
 
 export type Question = { ask: string; hint?: string; options: string[]; answer: string; why: string; say?: string };
 type Rng = () => number;
@@ -60,7 +60,7 @@ function kindQuestion(v: Verb): Question {
   };
 }
 
-function topicQuestions(levels: VerbLevel[]): Question[] {
+function topicQuestions(levels: Level[]): Question[] {
   return TOPICS.filter((t) => t.mistake && levels.includes(t.level)).map((t) => ({
     ask: t.mistake!.es ? `«${t.mistake!.es}»` : '¿Cuál es correcta?',
     hint: t.title,
@@ -72,7 +72,7 @@ function topicQuestions(levels: VerbLevel[]): Question[] {
 }
 
 /** Práctica mezclada hasta el nivel elegido. */
-export function buildPractice(level: VerbLevel, rng: Rng = Math.random, size = 12): Question[] {
+export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): Question[] {
   const levels = upTo(level);
   // La mitad son del nivel elegido; el resto repasa los anteriores.
   const mixed = shuffle(VERBS.filter((v) => levels.includes(v.level)), rng);
@@ -110,6 +110,10 @@ const PLACEMENT: LevelQuestion[] = [
   q('B1', '«Si tuviera tiempo, iría»', 'Als ik tijd had, zou ik gaan', ['Als ik tijd had, ik zou gaan', 'Als ik tijd zal hebben, ga ik'], 'Imperfectum + zou, con inversión.'),
   q('B1', '«Cuando era pequeño…»', 'Toen ik klein was…', ['Als ik klein was…', 'Wanneer was ik klein…'], 'Toen para una época del pasado.'),
   q('B1', '«He tenido que trabajar»', 'Ik heb moeten werken', ['Ik heb gemoeten werken', 'Ik ben moeten werken'], 'Doble infinitivo.'),
+  q('B2', '«Cuanto más esperas, más caro se vuelve»', 'Hoe langer je wacht, hoe duurder het wordt', ['Hoe meer je wacht, meer duur het wordt', 'Hoe langer wacht je, hoe duurder wordt het'], 'Hoe + comparativo en las dos partes, con el verbo al final.'),
+  q('B2', '«Dat valt best mee» significa…', 'No es para tanto', ['Se cae enseguida', 'Viene con nosotros'], 'Meevallen: resultar mejor de lo esperado.'),
+  q('B2', '«Eso tendría que haberse hecho ayer»', 'Dat had gisteren gedaan moeten worden', ['Dat had gisteren moeten doen', 'Dat heeft gisteren gemoeten gedaan'], 'Pasiva con modal: participio + moeten + worden.'),
+  q('B2', '«De minister zou aftreden», en una noticia:', 'Se dice que va a dimitir', ['Ha dimitido seguro', 'Le gustaría dimitir'], '«Zou» marca que es una información sin confirmar.'),
   q('B1', '«Aquí se habla neerlandés»', 'Hier wordt Nederlands gesproken', ['Hier spreekt zich Nederlands', 'Hier is Nederlands spreken'], 'Pasiva con worden.'),
 ];
 
@@ -118,7 +122,7 @@ export const buildPlacement = (rng: Rng = Math.random): LevelQuestion[] =>
 
 /** Empiezas en el primer nivel en el que fallas más de una de cuatro. */
 export function placementLevel(results: { level: Level; ok: boolean }[]): Level {
-  return LEVELS.find((l) => results.filter((r) => r.level === l && r.ok).length < 3) ?? 'B1';
+  return LEVELS.find((l) => results.filter((r) => r.level === l && r.ok).length < 3) ?? 'B2';
 }
 
 export const COUNTS = { verbs: VERBS.length, tenses: TENSES.length, structures: STRUCTURES.length };

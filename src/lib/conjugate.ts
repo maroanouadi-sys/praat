@@ -1,4 +1,4 @@
-import type { VerbLevel } from './levels.ts';
+import type { Level } from './levels.ts';
 
 export type Kind = 'regular' | 'irregular' | 'mixto' | 'modal';
 export type Aux = 'hebben' | 'zijn' | 'beide';
@@ -8,7 +8,7 @@ export type Verb = {
   id: string;
   inf: string;
   es: string;
-  level: VerbLevel;
+  level: Level;
   kind: Kind;
   aux: Aux;
   prefix: string;

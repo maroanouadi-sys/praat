@@ -1,5 +1,5 @@
 import { spanish, weak, withT, type Aux, type Kind, type Verb } from '../lib/conjugate.ts';
-import type { VerbLevel as Level } from '../lib/levels.ts';
+import type { Level } from '../lib/levels.ts';
 
 type Extra = { aux?: Aux; prefix?: string; note?: string; kind?: Kind; jij?: string; u?: string; refl?: boolean; impersonal?: boolean; noGe?: boolean; ik?: string };
 

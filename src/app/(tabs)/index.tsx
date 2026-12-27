@@ -11,12 +11,13 @@ import { useProgress } from '../../lib/progress';
 import { streak } from '../../lib/srs';
 import { C, MAX } from '../../lib/theme';
 
-/** El cielo avanza con el nivel: amanecer, mañana, tarde y noche. */
+/** El cielo avanza con el nivel: amanecer, mañana, tarde, noche y un nuevo amanecer. */
 const SKIES = {
   A0: { bg: '#FFB27A', fg: C.ink },
   A1: { bg: '#A9DBF0', fg: C.ink },
   A2: { bg: '#FFC4CF', fg: C.ink },
   B1: { bg: '#26479E', fg: C.paper },
+  B2: { bg: '#D9C7F2', fg: C.ink },
 };
 
 export default function Curso() {
@@ -80,7 +81,7 @@ export default function Curso() {
       <Column style={{ gap: 8, paddingTop: 18, paddingBottom: 28 }}>
         <T heading bold size={22} color={C.paper}>Al terminar {level} podrás</T>
         {LEVEL_INFO[level].can.map((c) => <T key={c} color={C.paper}>{c}</T>)}
-        {level === 'B1' && <T size={15} color="#D8E1F7">Esto es un comienzo de B1. Para el examen oficial necesitarás además leer, escribir y mucha conversación.</T>}
+        {(level === 'B1' || level === 'B2') && <T size={15} color="#D8E1F7">Esto es una base de {level}. Para el examen oficial necesitarás además leer, escribir y mucha conversación.</T>}
         <View style={{ alignItems: 'flex-start', marginLeft: -8 }}>
           <TextLink color={C.paper} label="¿No sabes tu nivel? Haz la prueba" onPress={() => router.push('/nivel')} />
         </View>

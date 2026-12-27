@@ -5,7 +5,7 @@ import test from 'node:test';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
-import { LEVELS, VERB_LEVELS } from '../src/lib/levels.ts';
+import { LEVELS } from '../src/lib/levels.ts';
 import { buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
 import { EMPTY, restore } from '../src/lib/storage.ts';
@@ -71,7 +71,8 @@ test('la racha cuenta días seguidos, también en cambio de mes', () => {
 });
 
 test('el curso está bien formado', () => {
-  assert.equal(COURSE.length, 8);
+  assert.equal(COURSE.length, 10);
+  for (const l of LEVELS) assert.equal(COURSE.filter((u) => u.level === l).flatMap((u) => u.lessons).length, 6, l);
   assert.equal(new Set(PHRASES.map((p) => p.id)).size, PHRASES.length);
   for (const l of LESSONS) {
     assert.equal(new Set(l.phrases.map((p) => p.es)).size, l.phrases.length, l.id);
@@ -129,7 +130,7 @@ test('conjuga reflexivos, impersonales y diéresis', () => {
 
 test('los verbos están clasificados y sin repetir', () => {
   assert.equal(new Set(VERBS.map((v) => v.id)).size, VERBS.length);
-  for (const l of VERB_LEVELS) assert.ok(VERBS.filter((v) => v.level === l).length >= 25, l);
+  for (const l of LEVELS) assert.ok(VERBS.filter((v) => v.level === l).length >= 25, l);
 });
 
 test('el buscador entiende formas conjugadas y tildes', () => {
@@ -141,7 +142,7 @@ test('el buscador entiende formas conjugadas y tildes', () => {
 });
 
 test('las preguntas siempre tienen una sola respuesta correcta', () => {
-  for (const level of VERB_LEVELS)
+  for (const level of LEVELS)
     for (let i = 0; i < 200; i++) {
       const list = buildPractice(level);
       assert.equal(list.length, 12);
@@ -155,9 +156,9 @@ test('las preguntas siempre tienen una sola respuesta correcta', () => {
 
 test('la prueba de nivel coloca donde empiezan los fallos', () => {
   const p = buildPlacement();
-  assert.equal(p.length, 16);
+  assert.equal(p.length, 20);
   const upTo = (n: number) => placementLevel(p.map((q, i) => ({ level: q.level, ok: i < n })));
-  assert.deepEqual([upTo(0), upTo(4), upTo(8), upTo(12), upTo(16)], ['A0', 'A1', 'A2', 'B1', 'B1']);
+  assert.deepEqual([upTo(0), upTo(4), upTo(8), upTo(12), upTo(16), upTo(20)], ['A0', 'A1', 'A2', 'B1', 'B2', 'B2']);
 });
 
 test('los datos guardados dañados o manipulados no rompen la app', () => {
