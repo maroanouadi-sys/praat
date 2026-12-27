@@ -1,4 +1,5 @@
 import type { DialogueLine, Lesson, Phrase } from '../data/course';
+import type { Frame } from '../data/frames';
 
 export type Exercise =
   | { kind: 'repetir'; phrase: Phrase }
@@ -54,6 +55,19 @@ export function buildLesson(lesson: Lesson, rng: Rng = Math.random): Exercise[] 
 
 export function buildReview(due: Phrase[]): Exercise[] {
   return due.slice(0, 12).map((phrase) => ({ kind: 'recordar', phrase }));
+}
+
+const fill = (frame: Frame, i: number): Phrase => {
+  const [nl, es] = frame.slots[i];
+  return { id: `${frame.id}-${i}`, nl: frame.nl.replace('{x}', nl), es: frame.es.replace('{x}', es), pron: '', tip: frame.tip };
+};
+
+/** Frases por bloques: se oye un modelo y se construyen otras tres cambiando la pieza. */
+export function buildDrill(frames: Frame[], rng: Rng = Math.random): Exercise[] {
+  return shuffle(frames, rng).slice(0, 3).flatMap((frame) => {
+    const [model, ...rest] = shuffle(frame.slots.map((_, i) => i), rng).slice(0, 4).map((i) => fill(frame, i));
+    return [{ kind: 'repetir' as const, phrase: model }, ...rest.map((phrase) => ({ kind: 'recordar' as const, phrase }))];
+  });
 }
 
 export function isOrderRight(phrase: Phrase, picked: string[]): boolean {

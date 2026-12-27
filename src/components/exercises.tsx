@@ -20,7 +20,7 @@ export function Repeat({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
         <T color={C.soft} medium>Escucha y repite</T>
         <View style={{ gap: 6 }}>
           <T heading bold size={34} lang="nl">{phrase.nl}</T>
-          <T size={18} color={C.delft} medium>{phrase.pron}</T>
+          {!!phrase.pron && <T size={18} color={C.delft} medium>{phrase.pron}</T>}
           <T size={18}>{phrase.es}</T>
         </View>
         <PlayButtons text={phrase.nl} rate={rate} />
@@ -42,7 +42,7 @@ export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
         {shown || done ? (
           <View style={{ gap: 12 }}>
             <T bold size={24} color={C.delft} lang="nl">{phrase.nl}</T>
-            <T color={C.soft}>{phrase.pron}</T>
+            {!!phrase.pron && <T color={C.soft}>{phrase.pron}</T>}
             <PlayButtons text={phrase.nl} rate={rate} />
           </View>
         ) : (

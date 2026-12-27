@@ -1,17 +1,8 @@
-import type { Level } from '../lib/levels.ts';
+import { m, p, type Topic } from './topic.ts';
+import { WORDS } from './words.ts';
 
-export type Pair = { es: string; nl: string };
-/** `wrong` es el calco típico del español; `right`, lo correcto. */
-/** `es` hace falta cuando `wrong` es gramatical pero significa otra cosa. */
-export type Mistake = { wrong: string; right: string; es?: string };
-export type Topic = {
-  id: string; level: Level; title: string;
-  es: string; nl: string;
-  how: string; examples: Pair[]; mistake?: Mistake;
-};
-
-const p = (es: string, nl: string): Pair => ({ es, nl });
-const m = (wrong: string, right: string, es?: string): Mistake => ({ wrong, right, es });
+export type { Topic } from './topic.ts';
+export { WORDS };
 
 /** Tiempos: a la izquierda el tiempo español; a la derecha, cómo se resuelve en neerlandés. */
 export const TENSES: Topic[] = [
@@ -60,6 +51,15 @@ export const STRUCTURES: Topic[] = [
   { id: 's-aunque', level: 'B2', title: 'Aunque, a pesar de, a no ser que', es: 'aunque llueva', nl: 'hoewel het regent', how: 'Hoewel (aunque) y tenzij (a no ser que) mandan el verbo al final, sin subjuntivo. «Ondanks» va con un nombre. «Toch» en la principal refuerza el contraste.', examples: [p('Aunque llueve, voy en bici', 'Hoewel het regent, ga ik met de fiets'), p('A pesar de la lluvia, vamos', 'Ondanks de regen gaan we'), p('Voy, a no ser que esté enfermo', 'Ik kom, tenzij ik ziek ben')], mistake: m('Ondanks het regent, gaan we', 'Hoewel het regent, gaan we') },
   { id: 's-alsof', level: 'B2', title: 'Como si', es: 'como si no me viera', nl: 'alsof hij me niet zag', how: 'Alsof + frase con el verbo al final. Donde el español usa imperfecto de subjuntivo, aquí basta el pasado normal o el presente.', examples: [p('Hace como si no me conociera', 'Hij doet alsof hij me niet kent'), p('Parece como si fuera a llover', 'Het lijkt alsof het gaat regenen')], mistake: m('Hij doet alsof hij kent me niet', 'Hij doet alsof hij me niet kent') },
   { id: 's-er-usos', level: 'B2', title: 'Er con cantidades', es: 'tengo tres (de esos)', nl: 'ik heb er drie', how: 'Con un número o una cantidad sin repetir el nombre, «er» es obligatorio. El español simplemente lo omite.', examples: [p('¿Cuántos hijos tienes? Tengo dos', 'Hoeveel kinderen heb je? Ik heb er twee'), p('Quedan muchos', 'Er zijn er nog veel')], mistake: m('Ik heb drie van', 'Ik heb er drie') },
+  { id: 's-tonicos', level: 'A0', title: 'Tú o usted', es: 'tú, usted, vosotros', nl: 'jij (je), u, jullie', how: 'Je es lo normal; jij, con énfasis. U para mayores, clientes o autoridades, aunque enseguida te dirán «zeg maar je». Tras preposición: mij, jou, hem, haar, ons.', examples: [p('¿Dónde vives?', 'Waar woon je?'), p('¿Dónde vive usted?', 'Waar woont u?'), p('Es para mí', 'Het is voor mij')], mistake: m('Het is voor ik', 'Het is voor mij') },
+  { id: 's-tambien', level: 'A1', title: 'También y tampoco', es: 'yo también, yo tampoco', nl: 'ik ook, ik ook niet', how: 'También es ook. Tampoco no tiene palabra propia: ook niet, o ook geen delante de un nombre.', examples: [p('Yo también', 'Ik ook'), p('Yo tampoco', 'Ik ook niet'), p('Tampoco tengo tiempo', 'Ik heb ook geen tijd')], mistake: m('Ik niet ook', 'Ik ook niet') },
+  { id: 's-lo', level: 'A2', title: 'Lo, la, los: hem, het, ze', es: 'lo veo, la compro', nl: 'ik zie hem, ik koop het', how: 'El pronombre va detrás del verbo conjugado, no delante. Hem para personas masculinas y cosas con «de»; haar para ella; het para cosas con «het»; ze para plurales.', examples: [p('Lo compro (el abrigo)', 'Ik koop hem'), p('Lo compro (el libro)', 'Ik koop het'), p('Los conozco', 'Ik ken ze'), p('La he visto', 'Ik heb haar gezien')], mistake: m('Ik het koop', 'Ik koop het') },
+  { id: 's-dat-of', level: 'A2', title: 'Que y si: dat y of', es: 'creo que…, no sé si…', nl: 'ik denk dat…, ik weet niet of…', how: 'Las dos mandan el verbo al final. «Si» de duda es of; «si» de condición, als. «Dat» no se omite.', examples: [p('Creo que viene', 'Ik denk dat hij komt'), p('No sé si viene', 'Ik weet niet of hij komt'), p('Si viene, me voy', 'Als hij komt, ga ik weg')], mistake: m('Ik weet niet als hij komt', 'Ik weet niet of hij komt') },
+  { id: 's-laten', level: 'B1', title: 'Dejar, hacer que, mandar: laten', es: 'me corto el pelo', nl: 'ik laat mijn haar knippen', how: 'Si lo hace otra persona por ti, el neerlandés lo dice con «laten». En español se sobreentiende. También: permitir y «vamos a…».', examples: [p('Me corto el pelo (en la peluquería)', 'Ik laat mijn haar knippen'), p('Déjame ver', 'Laat me eens kijken'), p('Vamos a empezar', 'Laten we beginnen')], mistake: m('Ik knip mijn haar bij de kapper', 'Ik laat mijn haar knippen bij de kapper') },
+  { id: 's-blijven', level: 'B1', title: 'Seguir haciendo', es: 'sigo aprendiendo', nl: 'ik blijf leren', how: 'Seguir + gerundio es blijven + infinitivo, sin «te». También: nog steeds + presente.', examples: [p('Sigo practicando', 'Ik blijf oefenen'), p('Sigue lloviendo', 'Het blijft regenen'), p('Todavía sigo viviendo aquí', 'Ik woon hier nog steeds')], mistake: m('Ik volg leren', 'Ik blijf leren') },
+  { id: 's-inversion', level: 'B1', title: 'Dos frases, un verbo pegado al otro', es: 'si llueve, me quedo', nl: 'als het regent, blijf ik', how: 'La subordinada entera ocupa el primer lugar, así que la principal empieza por el verbo. Se juntan dos verbos con una coma en medio.', examples: [p('Cuando llego a casa, cocino', 'Als ik thuiskom, kook ik'), p('Como estaba enfermo, no fui', 'Omdat ik ziek was, ging ik niet')], mistake: m('Als het regent, ik blijf thuis', 'Als het regent, blijf ik thuis') },
+  { id: 's-porque-gerundio', level: 'B2', title: 'Aprendo hablando: door te', es: 'aprendo hablando', nl: 'ik leer door te praten', how: 'El gerundio de modo se dice con door te + infinitivo. El simultáneo, con terwijl. «Sin» + infinitivo es zonder te; «en vez de», in plaats van te.', examples: [p('Aprendo escuchando', 'Ik leer door te luisteren'), p('Se fue sin decir nada', 'Hij ging weg zonder iets te zeggen'), p('En vez de quejarte, ayuda', 'Help liever, in plaats van te klagen')], mistake: m('Ik leer pratend', 'Ik leer door te praten') },
+  { id: 's-focalizar', level: 'B2', title: 'Lo que pasa es que…', es: 'lo que quiero es descansar', nl: 'wat ik wil, is uitrusten', how: 'Para destacar: wat + frase con el verbo al final. O mueve esa parte al primer lugar, algo que el neerlandés hace todo el tiempo.', examples: [p('Lo que pasa es que no tengo tiempo', 'Het punt is dat ik geen tijd heb'), p('Lo que necesito es calma', 'Wat ik nodig heb, is rust'), p('Eso sí que no lo sé', 'Dat weet ik echt niet')] },
 ];
 
-export const TOPICS = [...TENSES, ...STRUCTURES];
+export const TOPICS = [...TENSES, ...STRUCTURES, ...WORDS];

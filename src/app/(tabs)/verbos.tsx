@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Chips } from '../../components/Chips';
 import { TopicCard } from '../../components/TopicCard';
 import { Button, Column, T } from '../../components/ui';
-import { STRUCTURES, TENSES } from '../../data/grammar';
+import { STRUCTURES, TENSES, WORDS } from '../../data/grammar';
 import { VERBS } from '../../data/verbs';
 import { nameOf, type Verb } from '../../lib/conjugate';
 import { LEVELS, type Level } from '../../lib/levels';
@@ -15,7 +15,7 @@ import { useProgress } from '../../lib/progress';
 import { findVerbs, type Filter } from '../../lib/search';
 import { C, F } from '../../lib/theme';
 
-type Tab = 'tiempos' | 'verbos' | 'estructuras';
+type Tab = 'tiempos' | 'verbos' | 'frases' | 'palabras';
 const FILTERS: { value: Filter; label: string }[] = [
   { value: 'todos', label: 'Todos' }, { value: 'regular', label: 'Regulares' }, { value: 'irregular', label: 'Irregulares' },
   { value: 'modal', label: 'Modales' }, { value: 'separable', label: 'Separables' }, { value: 'reflexivo', label: 'Reflexivos' }, { value: 'zijn', label: 'Con zijn' },
@@ -42,21 +42,20 @@ export default function Verbos() {
   const verbs = inLevel(findVerbs(VERBS, text, filter));
   const target = shown === 'todos' ? level : shown;
 
-
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
-          <T heading bold size={34}>Verbos comparados</T>
+          <T heading bold size={34}>Español y neerlandés</T>
           <Button tone="white" icon="barbell" label={`Practicar hasta ${target}`} onPress={() => router.push(`/practica?nivel=${target}`)} />
-          <Chips stretch value={tab} onChange={setTab} options={[{ value: 'tiempos', label: 'Tiempos' }, { value: 'verbos', label: 'Verbos' }, { value: 'estructuras', label: 'Estructuras' }]} />
+          <Chips stretch value={tab} onChange={setTab} options={[{ value: 'tiempos', label: 'Tiempos' }, { value: 'verbos', label: 'Verbos' }, { value: 'frases', label: 'Frases' }, { value: 'palabras', label: 'Palabras' }]} />
         </Column>
       </View>
       <Column style={{ paddingTop: 18, gap: 14 }}>
         <Chips stretch value={shown} onChange={setShown} options={[{ value: 'todos', label: 'Todo' }, ...LEVELS.map((l) => ({ value: l, label: l }))]} />
         {tab !== 'verbos' && (
           <View>
-            {inLevel(tab === 'tiempos' ? TENSES : STRUCTURES).map((t) => <TopicCard key={t.id} topic={t} rate={rate} />)}
+            {inLevel(tab === 'tiempos' ? TENSES : tab === 'frases' ? STRUCTURES : WORDS).map((t) => <TopicCard key={t.id} topic={t} rate={rate} />)}
           </View>
         )}
         {tab === 'verbos' && (

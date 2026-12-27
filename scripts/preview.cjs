@@ -38,7 +38,7 @@ const out = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Praat, neerlandés hablado</title>
-<meta name="claude:search" content="Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. Tiene 30 lecciones de A0 a B2 dibujadas como casas de canal, comparación de tiempos y estructuras con el español, 320 verbos conjugados de A0 a B2, prueba de nivel, sonidos y repaso. Se escucha cada frase, se dice en alto y se puntúa. Curso de idiomas, estilo Duolingo, holandés.">
+<meta name="claude:search" content="Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. Tiene 60 lecciones de A0 a B2 dibujadas como casas de canal, comparación de tiempos y estructuras con el español, 320 verbos conjugados de A0 a B2, prueba de nivel, sonidos y repaso. Se escucha cada frase, se dice en alto y se puntúa. Curso de idiomas, estilo Duolingo, holandés.">
 <style>html,body{height:100%}body{margin:0;overflow:hidden}#root{display:flex;height:100%;flex:1}</style></head>
 <body><div id="root"></div>
 <script>${(shim + '\n' + js).replace(/<\/script/gi, '<\\/script')}</script></body></html>`;
