@@ -1,0 +1,96 @@
+import { router } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { Chips } from '../../components/Chips';
+import { House } from '../../components/House';
+import { Button, Column, T, TextLink } from '../../components/ui';
+import { COURSE } from '../../data/course';
+import { LEVELS, LEVEL_INFO } from '../../lib/levels';
+import { useProgress } from '../../lib/progress';
+import { streak } from '../../lib/srs';
+import { C, MAX } from '../../lib/theme';
+
+/** El cielo avanza con el nivel: amanecer, mañana, tarde y noche. */
+const SKIES = {
+  A0: { bg: '#FFB27A', fg: C.ink },
+  A1: { bg: '#A9DBF0', fg: C.ink },
+  A2: { bg: '#FFC4CF', fg: C.ink },
+  B1: { bg: '#26479E', fg: C.paper },
+};
+
+export default function Curso() {
+  const insets = useSafeAreaInsets();
+  const { width } = useWindowDimensions();
+  const { done, days, level, setLevel } = useProgress();
+  const units = COURSE.filter((u) => u.level === level);
+  const lessons = units.flatMap((u) => u.lessons);
+  const next = lessons.find((l) => !(l.id in done));
+  const count = lessons.filter((l) => l.id in done).length;
+  const run = streak(days, new Date());
+  const house = Math.min((Math.min(width, MAX) - 40 - 16) / 3, 130);
+  const sky = SKIES[level];
+  const after = LEVELS[LEVELS.indexOf(level) + 1];
+
+  return (
+    <ScrollView contentContainerStyle={{ flexGrow: 1, backgroundColor: C.delft }}>
+      {units.map((unit, u) => (
+        <View key={unit.id} style={{ backgroundColor: sky.bg, paddingTop: u === 0 ? insets.top + 20 : 28 }}>
+          <Column style={{ gap: 14 }}>
+            {u === 0 && (
+              <View style={{ gap: 14, marginBottom: 14 }}>
+                <Chips stretch value={level} onChange={setLevel} options={LEVELS.map((l) => ({ value: l, label: l }))} />
+                <T heading bold size={34} color={sky.fg}>{LEVEL_INFO[level].name}</T>
+                <T color={sky.fg}>
+                  {count} de {lessons.length} lecciones{run > 0 ? ` · ${run} ${run === 1 ? 'día seguido' : 'días seguidos'}` : ''}
+                </T>
+                {next ? (
+                  <Button tone="white" icon="mic" label={`${count ? 'Seguir' : 'Empezar'}: ${next.title}`} onPress={() => router.push(`/leccion/${next.id}`)} />
+                ) : after ? (
+                  <Button tone="white" icon="arrow-forward" label={`Pasar a ${after}`} onPress={() => setLevel(after)} />
+                ) : (
+                  <Button tone="white" icon="refresh" label="Ir al repaso" onPress={() => router.navigate('/repaso')} />
+                )}
+              </View>
+            )}
+            <T heading bold size={22} color={sky.fg}>{unit.title}</T>
+            <View style={s.street}>
+              {unit.lessons.map((l, i) => (
+                <Pressable
+                  key={l.id}
+                  accessibilityRole="button"
+                  accessibilityLabel={`${l.title}. ${l.goal}. ${l.id in done ? 'Completada' : 'Pendiente'}`}
+                  onPress={() => router.push(`/leccion/${l.id}`)}
+                  style={({ pressed }) => [{ width: house }, pressed && { transform: [{ translateY: -4 }] }]}>
+                  <House index={COURSE.indexOf(unit) * 3 + i} lit={l.id in done} width={house} />
+                </Pressable>
+              ))}
+            </View>
+          </Column>
+          <View style={s.quay} />
+          <View style={s.water}>
+            <Column style={[s.street, { alignItems: 'flex-start' }]}>
+              {unit.lessons.map((l) => (
+                <T key={l.id} center medium size={14} color={C.paper} style={{ width: house }}>{l.title}</T>
+              ))}
+            </Column>
+          </View>
+        </View>
+      ))}
+      <Column style={{ gap: 8, paddingTop: 18, paddingBottom: 28 }}>
+        <T heading bold size={22} color={C.paper}>Al terminar {level} podrás</T>
+        {LEVEL_INFO[level].can.map((c) => <T key={c} color={C.paper}>{c}</T>)}
+        {level === 'B1' && <T size={15} color="#D8E1F7">Esto es un comienzo de B1. Para el examen oficial necesitarás además leer, escribir y mucha conversación.</T>}
+        <View style={{ alignItems: 'flex-start', marginLeft: -8 }}>
+          <TextLink color={C.paper} label="¿No sabes tu nivel? Haz la prueba" onPress={() => router.push('/nivel')} />
+        </View>
+      </Column>
+    </ScrollView>
+  );
+}
+
+const s = StyleSheet.create({
+  street: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-end' },
+  quay: { height: 7, backgroundColor: '#C9CEDA' },
+  water: { backgroundColor: C.delft, paddingTop: 12, paddingBottom: 16 },
+});

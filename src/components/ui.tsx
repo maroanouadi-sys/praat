@@ -1,0 +1,88 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import type { ComponentProps, ReactNode } from 'react';
+import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+
+import { C, F, MAX } from '../lib/theme';
+
+export type IconName = ComponentProps<typeof Ionicons>['name'];
+
+export function T({
+  children, size = 16, bold, medium, color = C.ink, center, style, heading, lang,
+}: {
+  children: ReactNode; size?: number; bold?: boolean; medium?: boolean; color?: string;
+  center?: boolean; style?: StyleProp<TextStyle>; heading?: boolean; lang?: 'nl';
+}) {
+  return (
+    <Text
+      accessibilityRole={heading ? 'header' : undefined}
+      accessibilityLanguage={lang}
+      style={[
+        {
+          fontFamily: bold ? F.bold : medium ? F.medium : F.body,
+          fontSize: size,
+          lineHeight: Math.round(size * (size > 22 ? 1.18 : 1.42)),
+          color,
+          textAlign: center ? 'center' : undefined,
+        },
+        style,
+      ]}>
+      {children}
+    </Text>
+  );
+}
+
+export function Button({
+  label, onPress, icon, tone = 'main', disabled, style,
+}: {
+  label: string; onPress: () => void; icon?: IconName; tone?: 'main' | 'quiet' | 'white';
+  disabled?: boolean; style?: StyleProp<ViewStyle>;
+}) {
+  return (
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled: !!disabled }}
+      disabled={disabled}
+      onPress={onPress}
+      style={({ pressed }) => [
+        s.button,
+        { backgroundColor: tone === 'main' ? C.orange : tone === 'white' ? C.paper : C.mist },
+        pressed && { opacity: 0.75 },
+        disabled && { opacity: 0.4 },
+        style,
+      ]}>
+      {icon && <Ionicons name={icon} size={20} color={C.ink} />}
+      <T medium size={17} center style={{ flexShrink: 1 }}>{label}</T>
+    </Pressable>
+  );
+}
+
+export function TextLink({ label, onPress, color = C.soft }: { label: string; onPress: () => void; color?: string }) {
+  return (
+    <Pressable accessibilityRole="button" onPress={onPress} hitSlop={6} style={s.link}>
+      <T size={15} medium color={color} center style={{ textDecorationLine: 'underline' }}>{label}</T>
+    </Pressable>
+  );
+}
+
+export function IconButton({ name, label, onPress, color = C.ink }: { name: IconName; label: string; onPress: () => void; color?: string }) {
+  return (
+    <Pressable accessibilityRole="button" accessibilityLabel={label} onPress={onPress} style={s.icon}>
+      <Ionicons name={name} size={26} color={color} />
+    </Pressable>
+  );
+}
+
+/** Centra el contenido en pantallas anchas. */
+export function Column({ children, style }: { children: ReactNode; style?: StyleProp<ViewStyle> }) {
+  return <View style={[{ width: '100%', maxWidth: MAX, alignSelf: 'center', paddingHorizontal: 20 }, style]}>{children}</View>;
+}
+
+const s = StyleSheet.create({
+  button: {
+    minHeight: 54, borderRadius: 14, paddingHorizontal: 20, paddingVertical: 12,
+    flexDirection: 'row', gap: 10, alignItems: 'center', justifyContent: 'center',
+  },
+  link: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 8 },
+  icon: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+});

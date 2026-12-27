@@ -1,0 +1,37 @@
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { Tabs } from 'expo-router/js-tabs';
+import type { ColorValue } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import type { IconName } from '../../components/ui';
+import { useProgress } from '../../lib/progress';
+import { dueIds } from '../../lib/srs';
+import { C, F } from '../../lib/theme';
+
+const icon = (name: IconName) =>
+  function TabIcon({ color }: { color: ColorValue }) {
+    return <Ionicons name={name} color={color as string} size={22} />;
+  };
+
+export default function TabsLayout() {
+  const { cards } = useProgress();
+  const { bottom } = useSafeAreaInsets();
+  const due = dueIds(cards, Date.now()).length;
+  return (
+    <Tabs
+      screenOptions={{
+        headerShown: false,
+        tabBarActiveTintColor: C.delft,
+        tabBarInactiveTintColor: C.soft,
+        tabBarLabelStyle: { fontFamily: F.medium, fontSize: 12, lineHeight: 17 },
+        tabBarStyle: { backgroundColor: C.paper, borderTopColor: C.line, height: 72 + bottom, paddingTop: 6, paddingBottom: bottom + 6 },
+        sceneStyle: { backgroundColor: C.paper },
+      }}>
+      <Tabs.Screen name="index" options={{ title: 'Curso', tabBarIcon: icon('home') }} />
+      <Tabs.Screen name="verbos" options={{ title: 'Verbos', tabBarIcon: icon('swap-horizontal') }} />
+      <Tabs.Screen name="sonidos" options={{ title: 'Sonidos', tabBarIcon: icon('mic') }} />
+      <Tabs.Screen name="repaso" options={{ title: 'Repaso', tabBarIcon: icon('refresh'), tabBarBadge: due || undefined, tabBarBadgeStyle: { backgroundColor: C.orange, color: C.ink } }} />
+      <Tabs.Screen name="ajustes" options={{ title: 'Ajustes', tabBarIcon: icon('settings') }} />
+    </Tabs>
+  );
+}

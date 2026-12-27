@@ -1,0 +1,41 @@
+import type { Card } from './srs';
+import { LEVELS, type Level } from './levels.ts';
+
+export type Progress = {
+  /** Mejor resultado por lección, de 0 a 1. */
+  done: Record<string, number>;
+  cards: Record<string, Card>;
+  days: string[];
+  spoken: number;
+  rate: number;
+  level: Level;
+  /** Reconocimiento de voz solo dentro del móvil, sin enviar audio a nadie. */
+  localOnly: boolean;
+};
+
+export const EMPTY: Progress = { done: {}, cards: {}, days: [], spoken: 0, rate: 0.9, level: 'A0', localOnly: false };
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+const num = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && v >= min && v <= max;
+
+/** Lo guardado puede estar dañado o ser de otra versión: nos quedamos solo con lo que es válido. */
+export function restore(raw: string | null): Progress {
+  let data: unknown;
+  try {
+    data = JSON.parse(raw ?? '{}');
+  } catch {
+    return EMPTY;
+  }
+  if (!isObj(data)) return EMPTY;
+  const keep = <T>(v: unknown, ok: (x: unknown) => x is T): Record<string, T> =>
+    isObj(v) ? (Object.fromEntries(Object.entries(v).filter(([k, x]) => /^u\d+l\d+(-\d+)?$/.test(k) && ok(x))) as Record<string, T>) : {};
+  return {
+    done: keep(data.done, (x): x is number => num(x, 0, 1)),
+    cards: keep(data.cards, (x): x is Card => isObj(x) && Number.isInteger(x.box) && num(x.box, 0, 5) && num(x.due, 0, 8.64e15)),
+    days: Array.isArray(data.days) ? data.days.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)) : [],
+    spoken: num(data.spoken, 0, 1e9) ? data.spoken : 0,
+    rate: num(data.rate, 0.3, 1.5) ? data.rate : EMPTY.rate,
+    level: LEVELS.includes(data.level as Level) ? (data.level as Level) : EMPTY.level,
+    localOnly: data.localOnly === true,
+  };
+}
