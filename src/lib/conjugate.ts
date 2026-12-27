@@ -1,4 +1,4 @@
-import type { Level } from './levels.ts';
+import type { VerbLevel } from './levels.ts';
 
 export type Kind = 'regular' | 'irregular' | 'mixto' | 'modal';
 export type Aux = 'hebben' | 'zijn' | 'beide';
@@ -8,10 +8,14 @@ export type Verb = {
   id: string;
   inf: string;
   es: string;
-  level: Level;
+  level: VerbLevel;
   kind: Kind;
   aux: Aux;
   prefix: string;
+  /** Reflexivo: lleva me, je, zich, ons. */
+  refl?: boolean;
+  /** Impersonal: solo se usa con «het». */
+  impersonal?: boolean;
   /** Presente: ik, jij, hij/zij, wij/jullie/zij. `u` solo si difiere de jij. */
   ik: string; jij: string; hij: string; wij: string; u?: string;
   pastSg: string; pastPl: string;
@@ -35,7 +39,8 @@ export function weak(inf: string, ik: string, inseparable = INSEPARABLE.test(inf
   return {
     pastSg: `${ik}${t}e`,
     pastPl: `${ik}${t}en`,
-    part: `${inseparable ? '' : 'ge'}${ik}${ik.endsWith(t) ? '' : t}`,
+    // Diéresis para no leer «gee-» o «gei-»: geëindigd, geïnvesteerd.
+    part: `${inseparable ? '' : 'ge'}${inseparable ? ik : ik.replace(/^e/, 'ë').replace(/^i(?!j)/, 'ï')}${ik.endsWith(t) ? '' : t}`,
   };
 }
 
@@ -67,32 +72,37 @@ export type Row = { who: string; form: string };
 export type Tense = { id: string; nl: string; es: string; spanish: string; rows: Row[] };
 
 const PEOPLE = ['ik', 'jij', 'hij / zij', 'wij', 'jullie', 'zij'];
+const SELF = ['me', 'je', 'zich', 'ons', 'je', 'zich'];
+/** Infinitivo tal y como se busca en el diccionario. */
+export const nameOf = (v: Verb) => (v.refl ? `zich ${v.inf}` : v.inf);
+
 const HEB = ['heb', 'hebt', 'heeft', 'hebben', 'hebben', 'hebben'];
 const BEN = ['ben', 'bent', 'is', 'zijn', 'zijn', 'zijn'];
 
 export function tenses(v: Verb): Tense[] {
-  const split = (form: string) => (v.prefix ? `${form} ${v.prefix}` : form);
+  const join = (...parts: string[]) => parts.filter(Boolean).join(' ');
+  const self = (i: number) => (v.refl ? SELF[i] : '');
   const zijn = v.aux === 'zijn';
   const aux = zijn ? BEN : HEB;
   const auxPast = zijn ? ['was', 'waren'] : ['had', 'hadden'];
-  const rows = (f: (i: number) => string): Row[] => PEOPLE.map((who, i) => ({ who, form: f(i) }));
+  const rows = (f: (i: number) => string): Row[] => v.impersonal ? [{ who: 'het', form: f(2) }] : PEOPLE.map((who, i) => ({ who, form: f(i) }));
   const s = v.spanish;
   // En español el pronombre reflexivo va delante del auxiliar: «me he levantado».
   const me = /^me /.test(s.pres) ? 'me ' : '';
   const out: Tense[] = [
-    { id: 'pres', nl: 'Presens', es: 'Presente', spanish: s.pres, rows: rows((i) => split([v.ik, v.jij, v.hij, v.wij, v.wij, v.wij][i])) },
-    { id: 'impf', nl: 'Imperfectum', es: 'Imperfecto o indefinido', spanish: `${s.impf} · ${s.pret}`, rows: rows((i) => split(i < 3 ? v.pastSg : v.pastPl)) },
-    { id: 'perf', nl: 'Perfectum', es: 'Perfecto o indefinido', spanish: `${me}he ${s.part} · ${s.pret}`, rows: rows((i) => `${aux[i]} ${v.part}`) },
-    { id: 'plus', nl: 'Plusquamperfectum', es: 'Pluscuamperfecto', spanish: `${me}había ${s.part}`, rows: rows((i) => `${auxPast[i < 3 ? 0 : 1]} ${v.part}`) },
-    { id: 'fut', nl: 'Futurum', es: 'Futuro', spanish: s.fut, rows: rows((i) => `${['zal', 'zult', 'zal', 'zullen', 'zullen', 'zullen'][i]} ${v.inf}`) },
-    { id: 'cond', nl: 'Conditionalis', es: 'Condicional', spanish: s.fut.replace(/é( |$)/, 'ía$1'), rows: rows((i) => `${i < 3 ? 'zou' : 'zouden'} ${v.inf}`) },
+    { id: 'pres', nl: 'Presens', es: 'Presente', spanish: s.pres, rows: rows((i) => join([v.ik, v.jij, v.hij, v.wij, v.wij, v.wij][i], self(i), v.prefix)) },
+    { id: 'impf', nl: 'Imperfectum', es: 'Imperfecto o indefinido', spanish: `${s.impf} · ${s.pret}`, rows: rows((i) => join(i < 3 ? v.pastSg : v.pastPl, self(i), v.prefix)) },
+    { id: 'perf', nl: 'Perfectum', es: 'Perfecto o indefinido', spanish: `${me}${v.impersonal ? 'ha' : 'he'} ${s.part} · ${s.pret}`, rows: rows((i) => join(aux[i], self(i), v.part)) },
+    { id: 'plus', nl: 'Plusquamperfectum', es: 'Pluscuamperfecto', spanish: `${me}había ${s.part}`, rows: rows((i) => join(auxPast[i < 3 ? 0 : 1], self(i), v.part)) },
+    { id: 'fut', nl: 'Futurum', es: 'Futuro', spanish: s.fut, rows: rows((i) => join(['zal', 'zult', 'zal', 'zullen', 'zullen', 'zullen'][i], self(i), v.inf)) },
+    { id: 'cond', nl: 'Conditionalis', es: 'Condicional', spanish: s.fut.replace(/[éá]( |$)/, 'ía$1'), rows: rows((i) => join(i < 3 ? 'zou' : 'zouden', self(i), v.inf)) },
   ];
   return out;
 }
 
 /** Imperativo: la forma de «ik». Los modales no lo tienen. */
 export function imperative(v: Verb): string | null {
-  if (v.kind === 'modal') return null;
+  if (v.kind === 'modal' || v.impersonal) return null;
   if (v.inf === 'zijn') return 'wees';
-  return v.prefix ? `${v.ik} ${v.prefix}` : v.ik;
+  return [v.ik, v.refl ? 'je' : '', v.prefix].filter(Boolean).join(' ');
 }

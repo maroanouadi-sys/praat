@@ -1,15 +1,19 @@
-import { router } from 'expo-router';
+import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
 import { Quiz } from '../components/Quiz';
 import { Button, Column, T } from '../components/ui';
+import { VERB_LEVELS } from '../lib/levels';
 import { useProgress } from '../lib/progress';
 import { buildPractice } from '../lib/quiz';
 import { C } from '../lib/theme';
 
 export default function Practica() {
-  const { level, rate, finish } = useProgress();
+  const progress = useProgress();
+  const { rate, finish } = progress;
+  const { nivel } = useLocalSearchParams<{ nivel?: string }>();
+  const level = VERB_LEVELS.find((l) => l === nivel) ?? progress.level;
   const [round, setRound] = useState(() => ({ n: 0, questions: buildPractice(level) }));
   const [right, setRight] = useState<number | null>(null);
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/verbos'));

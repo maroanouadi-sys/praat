@@ -1,5 +1,8 @@
 export const LEVELS = ['A0', 'A1', 'A2', 'B1'] as const;
 export type Level = (typeof LEVELS)[number];
+/** Los verbos llegan hasta B2; las lecciones, hasta B1. */
+export const VERB_LEVELS = [...LEVELS, 'B2'] as const;
+export type VerbLevel = (typeof VERB_LEVELS)[number];
 
 export const LEVEL_INFO: Record<Level, { name: string; can: string[] }> = {
   A0: { name: 'Desde cero', can: ['Saludar, despedirte y presentarte', 'Decir números, días y tu edad', 'Pedir que te repitan algo'] },
@@ -8,4 +11,4 @@ export const LEVEL_INFO: Record<Level, { name: string; can: string[] }> = {
   B1: { name: 'Con autonomía', can: ['Dar tu opinión y justificarla', 'Hablar de hipótesis y dar consejos', 'Defenderte en el trabajo y reclamar'] },
 };
 
-export const upTo = (level: Level): Level[] => LEVELS.slice(0, LEVELS.indexOf(level) + 1);
+export const upTo = (level: VerbLevel): VerbLevel[] => VERB_LEVELS.slice(0, VERB_LEVELS.indexOf(level) + 1);

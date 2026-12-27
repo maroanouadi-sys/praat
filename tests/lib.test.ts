@@ -5,7 +5,7 @@ import test from 'node:test';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
-import { LEVELS } from '../src/lib/levels.ts';
+import { LEVELS, VERB_LEVELS } from '../src/lib/levels.ts';
 import { buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
 import { EMPTY, restore } from '../src/lib/storage.ts';
@@ -114,14 +114,34 @@ test('monta los tiempos en neerlandés y en español', () => {
   assert.equal(get('missen')[5].spanish, 'echaría de menos');
 });
 
+test('conjuga reflexivos, impersonales y diéresis', () => {
+  const verb = (inf: string) => VERBS.find((x) => x.inf === inf)!;
+  assert.equal(tenses(verb('herinneren'))[0].rows[2].form, 'herinnert zich');
+  assert.equal(tenses(verb('aankleden'))[0].rows[0].form, 'kleed me aan');
+  assert.equal(tenses(verb('aankleden'))[2].rows[3].form, 'hebben ons aangekleed');
+  assert.deepEqual(tenses(verb('regenen'))[0].rows, [{ who: 'het', form: 'regent' }]);
+  assert.equal(tenses(verb('regenen'))[5].spanish, 'llovería');
+  assert.equal(verb('eindigen').part, 'geëindigd');
+  assert.equal(verb('investeren').part, 'geïnvesteerd');
+  assert.equal(verb('ondertekenen').part, 'ondertekend');
+  assert.equal(verb('douchen').ik, 'douche');
+});
+
+test('los verbos están clasificados y sin repetir', () => {
+  assert.equal(new Set(VERBS.map((v) => v.id)).size, VERBS.length);
+  for (const l of VERB_LEVELS) assert.ok(VERBS.filter((v) => v.level === l).length >= 25, l);
+});
+
 test('el buscador entiende formas conjugadas y tildes', () => {
-  assert.deepEqual(findVerbs(VERBS, 'ging', 'todos').map((v) => v.inf), ['gaan']);
+  // También los compuestos: «ging weg», «ging mee».
+  assert.deepEqual(findVerbs(VERBS, 'ging', 'todos').map((v) => v.inf), ['gaan', 'meegaan', 'weggaan']);
+  assert.deepEqual(findVerbs(VERBS, 'zich verg', 'todos').map((v) => v.inf), ['vergissen']);
   assert.ok(findVerbs(VERBS, 'REIR', 'todos').some((v) => v.inf === 'lachen'));
   assert.ok(findVerbs(VERBS, '', 'regular').every((v) => v.kind === 'regular'));
 });
 
 test('las preguntas siempre tienen una sola respuesta correcta', () => {
-  for (const level of LEVELS)
+  for (const level of VERB_LEVELS)
     for (let i = 0; i < 200; i++) {
       const list = buildPractice(level);
       assert.equal(list.length, 12);
