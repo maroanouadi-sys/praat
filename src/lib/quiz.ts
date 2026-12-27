@@ -1,8 +1,8 @@
 import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
 import { VERBS } from '../data/verbs.ts';
-import { tenses, type Verb } from './conjugate.ts';
+import { nameOf, tenses, type Verb } from './conjugate.ts';
 import { shuffle } from './exercises.ts';
-import { LEVELS, upTo, type Level } from './levels.ts';
+import { LEVELS, upTo, type Level, type VerbLevel } from './levels.ts';
 
 export type Question = { ask: string; hint?: string; options: string[]; answer: string; why: string; say?: string };
 type Rng = () => number;
@@ -22,26 +22,29 @@ function formQuestion(v: Verb, rng: Rng): Question {
   const t = list[past ? 1 : 0];
   const i = pick([0, 2, 3], rng);
   const right = t.rows[i].form;
-  const suffix = v.prefix ? ` ${v.prefix}` : '';
-  const others = wrongForms(v, right.slice(0, right.length - suffix.length), [v.ik, v.hij, v.wij, v.pastSg, v.pastPl]).map((f) => f + suffix);
+  // Lo que sigue al verbo (me, op…) es igual en todas las opciones.
+  const suffix = right.includes(' ') ? right.slice(right.indexOf(' ')) : '';
+  const main = v.prefix ? ` ${v.prefix}` : '';
+  const others = wrongForms(v, right.split(' ')[0], [v.ik, v.hij, v.wij, v.pastSg, v.pastPl]).map((f) => f + suffix);
   return {
-    ask: `${t.rows[i].who.split(' /')[0]} … (${v.inf})`,
+    ask: `${t.rows[i].who.split(' /')[0]} … (${nameOf(v)})`,
     hint: `${t.nl}: ${t.es.toLowerCase()} de «${v.es}»`,
     options: shuffle([right, ...others.slice(0, 2)], rng),
     answer: right,
     why: v.kind === 'regular'
-      ? `Regular: ${v.inf}, ${v.pastSg}${suffix}, ${v.part}.`
-      : `${v.inf}, ${v.pastSg}${suffix}, ${v.part}. Hay que memorizarlo.`,
+      ? `Regular: ${v.inf}, ${v.pastSg}${main}, ${v.part}.`
+      : `${v.inf}, ${v.pastSg}${main}, ${v.part}. Hay que memorizarlo.`,
     say: `${t.rows[i].who.split(' /')[0]} ${right}`,
   };
 }
 
 function auxQuestion(v: Verb): Question {
-  const right = `Ik ${v.aux === 'zijn' ? 'ben' : 'heb'} ${v.part}`;
+  const tail = v.refl ? `me ${v.part}` : v.part;
+  const right = `Ik ${v.aux === 'zijn' ? 'ben' : 'heb'} ${tail}`;
   return {
-    ask: `¿Hebben o zijn? «${v.inf}»`,
+    ask: `¿Hebben o zijn? «${nameOf(v)}»`,
     hint: v.es,
-    options: [`Ik heb ${v.part}`, `Ik ben ${v.part}`],
+    options: [`Ik heb ${tail}`, `Ik ben ${tail}`],
     answer: right,
     why: v.aux === 'zijn' ? 'Con «zijn»: expresa un cambio de lugar o de estado (o es zijn / blijven).' : 'Con «hebben», como la mayoría de los verbos.',
     say: right,
@@ -50,14 +53,14 @@ function auxQuestion(v: Verb): Question {
 
 function kindQuestion(v: Verb): Question {
   return {
-    ask: `«${v.inf}» (${v.es}), ¿regular o irregular?`,
+    ask: `«${nameOf(v)}» (${v.es}), ¿regular o irregular?`,
     options: ['Regular', 'Irregular'],
     answer: v.kind === 'regular' ? 'Regular' : 'Irregular',
     why: `${v.inf}, ${v.pastSg}${v.prefix ? ` ${v.prefix}` : ''}, ${v.part}.`,
   };
 }
 
-function topicQuestions(levels: Level[]): Question[] {
+function topicQuestions(levels: VerbLevel[]): Question[] {
   return TOPICS.filter((t) => t.mistake && levels.includes(t.level)).map((t) => ({
     ask: t.mistake!.es ? `«${t.mistake!.es}»` : '¿Cuál es correcta?',
     hint: t.title,
@@ -69,14 +72,19 @@ function topicQuestions(levels: Level[]): Question[] {
 }
 
 /** Práctica mezclada hasta el nivel elegido. */
-export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): Question[] {
+export function buildPractice(level: VerbLevel, rng: Rng = Math.random, size = 12): Question[] {
   const levels = upTo(level);
-  const pool = shuffle(VERBS.filter((v) => levels.includes(v.level)), rng);
+  // La mitad son del nivel elegido; el resto repasa los anteriores.
+  const mixed = shuffle(VERBS.filter((v) => levels.includes(v.level)), rng);
+  const own = mixed.filter((v) => v.level === level);
+  const rest = mixed.filter((v) => v.level !== level);
+  const pool = rest.length ? own.flatMap((v, i) => (rest[i] ? [v, rest[i]] : [v])) : own;
   const topics = shuffle(topicQuestions(levels), rng).slice(0, 4).map((q) => ({ ...q, options: shuffle(q.options, rng) }));
   const out: Question[] = [...topics];
   for (const [i, v] of pool.entries()) {
     if (out.length >= size) break;
-    if (i % 4 === 1 && v.kind !== 'modal' && v.aux !== 'beide') out.push(auxQuestion(v));
+    if (v.impersonal) out.push(kindQuestion(v));
+    else if (i % 4 === 1 && v.kind !== 'modal' && v.aux !== 'beide') out.push(auxQuestion(v));
     else if (i % 4 === 3) out.push(kindQuestion(v));
     else out.push(formQuestion(v, rng));
   }

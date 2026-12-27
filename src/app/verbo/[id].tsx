@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlayButtons } from '../../components/SpeakPad';
 import { Button, Column, IconButton, T } from '../../components/ui';
 import { VERBS } from '../../data/verbs';
-import { imperative, isKofschip, tenses } from '../../lib/conjugate';
+import { imperative, isKofschip, nameOf, tenses } from '../../lib/conjugate';
 import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
 import { C } from '../../lib/theme';
@@ -39,9 +39,9 @@ export default function Verbo() {
       <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 8, paddingBottom: 22 }}>
         <Column style={{ gap: 12 }}>
           <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
-          <T heading bold size={40} lang="nl">{v.inf}</T>
+          <T heading bold size={40} lang="nl">{nameOf(v)}</T>
           <T size={19}>{v.es} · {v.level}</T>
-          <PlayButtons light text={`${v.inf}. ${v.pastSg}. ${v.part}`} rate={rate} />
+          <PlayButtons light text={`${nameOf(v)}. ${v.pastSg}. ${v.part}`} rate={rate} />
         </Column>
       </View>
       <Column style={{ paddingTop: 20, gap: 20 }}>
@@ -56,7 +56,7 @@ export default function Verbo() {
             : v.kind === 'modal' ? 'Se usa con otro infinitivo al final de la frase.'
             : v.pattern === 'único' ? 'No sigue un patrón: apréndelo de memoria.'
             : `Patrón: ${v.pattern}.`}
-          {` Auxiliar: ${AUX[v.aux]}.`}
+          {` Auxiliar: ${AUX[v.aux]}.`}{v.impersonal ? ' Solo se usa en tercera persona.' : ''}
         </T>
         {v.note && <View style={{ backgroundColor: '#FFE9D9', borderRadius: 14, padding: 16 }}><T>{v.note}</T></View>}
 
@@ -64,7 +64,7 @@ export default function Verbo() {
           <View key={t.id} style={{ gap: 8 }}>
             <View>
               <T heading bold size={20}>{t.es}</T>
-              <T size={15} color={C.soft}>{t.nl} · yo: {t.spanish}</T>
+              <T size={15} color={C.soft}>{t.nl} · {v.impersonal ? '' : 'yo: '}{t.spanish}</T>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 14, backgroundColor: C.mist, paddingVertical: 8 }}>
               {t.rows.map((r, i) => (
@@ -84,7 +84,7 @@ export default function Verbo() {
             <T heading bold size={20}>Siguen el mismo patrón</T>
             {same.map((x) => (
               <Pressable key={x.id} accessibilityRole="button" onPress={() => router.push(`/verbo/${x.id}`)} style={{ minHeight: 44, justifyContent: 'center' }}>
-                <T lang="nl"><T medium color={C.delft}>{x.inf}</T>, {x.pastSg}, {x.part}</T>
+                <T lang="nl"><T medium color={C.delft}>{nameOf(x)}</T>, {x.pastSg}, {x.part}</T>
               </Pressable>
             ))}
           </View>
