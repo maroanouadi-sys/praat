@@ -67,3 +67,10 @@ npx eas-cli@latest submit --platform all
 | `src/app/` | Pantallas |
 
 Comprobaciones: `npm test` y `npm run typecheck`.
+
+## Conversación con IA (prototipo)
+
+La pantalla `src/app/conversar.tsx` solo aparece cuando hay una IA disponible. Hoy eso ocurre únicamente en la vista previa de Claude (`src/lib/brain.ts`).
+Las situaciones, las instrucciones y la comprobación de respuestas están en `src/lib/tutor.ts`.
+
+Para llevarla a la app instalable faltan un servidor propio que guarde la clave y limite el gasto, el permiso de internet en Android y un botón para denunciar respuestas, que Google Play exige. La clave nunca debe ir dentro de la app.

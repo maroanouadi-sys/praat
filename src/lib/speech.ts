@@ -1,5 +1,6 @@
 import * as Speech from 'expo-speech';
 
+import { cloudVoice } from './brain';
 import { recognizer } from './recognizer';
 
 const LANG = 'nl-NL';
@@ -30,11 +31,31 @@ export async function loadVoice(): Promise<boolean> {
 }
 
 export function say(text: string, rate = 0.9) {
-  Speech.stop();
-  Speech.speak(text, { language: LANG, voice, rate });
+  hush();
+  const mine = ++turn;
+  if (voice) return Speech.speak(text, { language: LANG, voice, rate });
+  // Sin voz neerlandesa en el dispositivo, la vista previa puede usar la de Claude.
+  cloudVoice().then((cloud) => {
+    if (mine !== turn) return;
+    const local = () => mine === turn && Speech.speak(text, { language: LANG, rate });
+    if (!cloud) return void local();
+    stopCloud = cloud.stop;
+    cloud.speak(text, { language: 'nl', rate: Math.max(0.7, rate) }).catch((e: { code?: string }) => {
+      if (['not_granted', 'unsupported', 'rate_limited', 'busy'].includes(e?.code ?? '')) local();
+    });
+  });
 }
 
-export const hush = () => void Speech.stop();
+/** Cada frase nueva o silencio invalida la anterior, aunque aún no haya empezado a sonar. */
+let turn = 0;
+let stopCloud: (() => void) | undefined;
+
+export function hush() {
+  turn++;
+  stopCloud?.();
+  stopCloud = undefined;
+  Speech.stop();
+}
 
 export type ListenProblem = 'sin-permiso' | 'no-disponible' | 'sin-local' | 'sin-voz' | 'red' | 'otro';
 
@@ -53,7 +74,7 @@ type Handlers = {
 };
 
 /** Escucha una frase. Llama exactamente una vez a onDone o a onProblem, salvo si se cancela. */
-export function listen(target: string, h: Handlers): { stop: () => void; cancel: () => void } {
+export function listen(target: string, h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; cancel: () => void } {
   const mod = recognizer;
   let settled = false;
   let latest: string[] = [];
@@ -75,8 +96,7 @@ export function listen(target: string, h: Handlers): { stop: () => void; cancel:
     if (settled) return;
     if (!permission.granted) return settle(() => h.onProblem('sin-permiso'));
     if (localOnly && !mod.supportsOnDeviceRecognition()) return settle(() => h.onProblem('sin-local'));
-    await Speech.stop();
-    if (settled) return;
+    hush();
 
     subs = [
       mod.addListener('result', (e) => {
@@ -105,7 +125,7 @@ export function listen(target: string, h: Handlers): { stop: () => void; cancel:
     timer = setTimeout(() => {
       settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz')));
       mod.abort();
-    }, MAX_LISTEN_MS);
+    }, maxMs);
   };
 
   begin().catch(() => settle(() => h.onProblem('otro')));

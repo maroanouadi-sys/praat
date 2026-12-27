@@ -6,6 +6,7 @@ import { Chips } from '../../components/Chips';
 import { House } from '../../components/House';
 import { Button, Column, T, TextLink } from '../../components/ui';
 import { COURSE } from '../../data/course';
+import { useBrain } from '../../lib/brain';
 import { LEVELS, LEVEL_INFO } from '../../lib/levels';
 import { useProgress } from '../../lib/progress';
 import { streak } from '../../lib/srs';
@@ -24,6 +25,7 @@ export default function Curso() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
   const { done, days, level, setLevel } = useProgress();
+  const brain = useBrain();
   const units = COURSE.filter((u) => u.level === level);
   const lessons = units.flatMap((u) => u.lessons);
   const next = lessons.find((l) => !(l.id in done));
@@ -53,6 +55,7 @@ export default function Curso() {
                   <Button tone="white" icon="refresh" label="Ir al repaso" onPress={() => router.navigate('/repaso')} />
                 )}
                 <Button tone="white" icon="extension-puzzle" label="Construir frases" onPress={() => router.push('/leccion/bloques')} />
+                {brain && <Button tone="white" icon="chatbubbles" label="Hablar con la IA" onPress={() => router.push('/conversar')} />}
               </View>
             )}
             <T heading bold size={22} color={sky.fg}>{unit.title}</T>

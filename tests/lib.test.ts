@@ -5,6 +5,7 @@ import test from 'node:test';
 import { FRAMES } from '../src/data/frames.ts';
 import { TOPICS } from '../src/data/grammar.ts';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
+import { chatMessages, readReply, readReport, reportPrompt, SCENES } from '../src/lib/tutor.ts';
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
 import { LEVELS } from '../src/lib/levels.ts';
@@ -197,4 +198,19 @@ test('los bloques generan frases completas en cada nivel', () => {
 test('las fichas no se repiten y cada nivel tiene varias', () => {
   assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
   for (const l of LEVELS) assert.ok(TOPICS.filter((t) => t.level === l).length >= 6, l);
+});
+
+test('la conversación alterna turnos y no se fía de lo que responde la IA', () => {
+  const reply = { nl: 'Hallo!', es: '¡Hola!', hintNl: 'Hoi', hintEs: 'Hola' };
+  for (const level of LEVELS) {
+    const m = chatMessages(SCENES[0], level, [{ who: 'ia', reply }, { who: 'tu', text: 'een koffie' }]);
+    assert.deepEqual(m.map((x) => x.role), ['user', 'assistant', 'user']);
+    assert.deepEqual(readReply(JSON.parse(m[1].content)), reply);
+  }
+  assert.ok(reportPrompt(SCENES[0], 'A1', [{ who: 'tu', text: 'x"}]' }]).includes('x\\"}]'));
+  for (const bad of [null, 'Hallo', [], {}, { nl: 3 }, { nl: '  ' }]) assert.equal(readReply(bad), null);
+  assert.equal(readReport({ errors: [] }), null);
+  const e = { said: 'a', better: 'b', why: 'c' };
+  assert.equal(readReport({ good: 'Bien', errors: [e, e, e, e] })!.errors.length, 3);
+  assert.deepEqual(readReport({ good: 'Bien', errors: [null, { said: 'a', better: 'a' }, 'x'] })!.errors, []);
 });
