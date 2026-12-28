@@ -796,17 +796,17 @@ Deu-me uma branca | Me he quedado en blanco | déu-m úma bránka
 Agora é que me apanhaste | Ahí me has pillado | agóra é ke me apañásht
 Vamos ao que interessa | Vamos a lo que importa | vámush áu ke interésa
 Não tem importância nenhuma | No tiene ninguna importancia | nãu tãi importánsia neñúma
-Ele não bate bem da bola | Le falta un tornillo | el nãu bát bãi da bóla | «No le bate bien la pelota». Es coloquial.
+Ele não bate bem da cabeça | Le falta un tornillo | el nãu bát bãi da kabésa | «No le late bien la cabeza». Es coloquial.
 Perdi o fio à meada | He perdido el hilo | perdí u fíu a meáda | «El hilo de la madeja».
 > Un colega te propone un negocio extraño.
 < Pagas hoje e amanhã recebes o dobro. | Pagas hoy y mañana recibes el doble.
 - Isto cheira-me a esturro | Esto me huele a chamusquina
-< Que nada, é mesmo seguro! | ¡Qué va, es segurísimo!
+< Qual quê, é mesmo seguro! | ¡Qué va, es segurísimo!
 - Vamos ao que interessa: quem está por trás? | Vamos a lo que importa: ¿quién está detrás?
 < Agora é que me apanhaste. | Ahí me has pillado.
 - Então não contes comigo | Entonces no cuentes conmigo
 # Hablar formal | Escribir y hablar con distancia
-Exmos. Senhores | Estimados señores | eselentísimush señórish | Se lee «Excelentíssimos Senhores».
+Excelentíssimos Senhores | Estimados señores | shselentísimush señórish | Al escribir se abrevia: «Exmos. Senhores».
 Venho por este meio solicitar informações | Me dirijo a ustedes para solicitar información | véñu pur ésht máiu sulisitár informasõish | La fórmula clásica para empezar.
 Seria possível responder-me até sexta? | ¿Sería posible que me respondiera antes del viernes? | sería posível reshpondér-m até sáishta
 Pretendo rescindir o contrato | Deseo rescindir el contrato | preténdu reshsindír u kontrátu | «Pretender» aquí es tener intención de.
