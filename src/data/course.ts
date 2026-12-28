@@ -4,37 +4,13 @@
  * Los ids se derivan de la posición: añade frases al final de una lección, no en medio,
  * para no mezclar el progreso guardado de quienes ya usan la app.
  */
-import type { Level } from '../lib/levels.ts';
+import { LEVELS } from '../lib/levels.ts';
+import { lesson, type Lesson, type Phrase, type Unit } from './lesson.ts';
+import { VOCAB_UNITS } from './vocab.ts';
 
-type RawPhrase = [nl: string, es: string, pron: string, tip?: string];
+export type { DialogueLine, Lesson, Phrase, Unit } from './lesson.ts';
 
-export type Phrase = { id: string; nl: string; es: string; pron: string; tip?: string };
-export type DialogueLine = { who: 'otro' | 'tu'; nl: string; es: string };
-export type Lesson = {
-  id: string;
-  title: string;
-  goal: string;
-  phrases: Phrase[];
-  dialogue: { scene: string; lines: DialogueLine[] };
-};
-export type Unit = { id: string; level: Level; title: string; lessons: Lesson[] };
-
-const lesson = (
-  id: string,
-  title: string,
-  goal: string,
-  phrases: RawPhrase[],
-  scene: string,
-  lines: [who: 'otro' | 'tu', nl: string, es: string][],
-): Lesson => ({
-  id,
-  title,
-  goal,
-  phrases: phrases.map(([nl, es, pron, tip], i) => ({ id: `${id}-${i}`, nl, es, pron, tip })),
-  dialogue: { scene, lines: lines.map(([who, nl, es]) => ({ who, nl, es })) },
-});
-
-export const COURSE: Unit[] = [
+const MAIN: Unit[] = [
   {
     id: 'u1',
     level: 'A0',
@@ -1133,6 +1109,12 @@ export const COURSE: Unit[] = [
     ],
   },
 ];
+
+/** En cada nivel se alternan las calles de conversación con las de vocabulario. */
+export const COURSE: Unit[] = LEVELS.flatMap((level) => {
+  const words = VOCAB_UNITS.filter((u) => u.level === level);
+  return MAIN.filter((u) => u.level === level).flatMap((u, i) => (words[i] ? [u, words[i]] : [u]));
+});
 
 export const LESSONS: Lesson[] = COURSE.flatMap((u) => u.lessons);
 export const PHRASES: Phrase[] = LESSONS.flatMap((l) => l.phrases);

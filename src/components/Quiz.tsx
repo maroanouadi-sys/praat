@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useProgress } from '../lib/progress';
 import type { Question } from '../lib/quiz';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
@@ -11,6 +12,7 @@ import { Button, Column, IconButton, T } from './ui';
 export function Quiz({ questions, rate, onLeave, onEnd }: {
   questions: Question[]; rate: number; onLeave: () => void; onEnd: (results: boolean[]) => void;
 }) {
+  const { quiet } = useProgress();
   const insets = useSafeAreaInsets();
   const [results, setResults] = useState<boolean[]>([]);
   const [step, setStep] = useState(0);
@@ -21,7 +23,7 @@ export function Quiz({ questions, rate, onLeave, onEnd }: {
   const choose = (o: string) => {
     setPicked(o);
     setResults([...results, o === q.answer]);
-    if (q.say) say(q.say, rate);
+    if (q.say && !quiet) say(q.say, rate);
   };
   const next = () => {
     if (step + 1 === questions.length) return onEnd(results);

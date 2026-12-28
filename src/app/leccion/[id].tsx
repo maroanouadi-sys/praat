@@ -1,6 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
-import { ScrollView, View, type ScrollViewInstance } from 'react-native';
+import { KeyboardAvoidingView, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Dialogue, Listen, Order, Recall, Repeat } from '../../components/exercises';
@@ -41,9 +41,10 @@ export default function Leccion() {
   const ex = exercises[step];
   const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
+  const speaking = ex?.kind === 'repetir' || ex?.kind === 'recordar';
   const answer = (ok: boolean) => {
     results.current[step] = ok;
-    if (ex.kind === 'repetir' || ex.kind === 'recordar') spoken.current++;
+    if (speaking && !progress.quiet) spoken.current++;
     setAnswered(true);
   };
 
@@ -94,7 +95,7 @@ export default function Leccion() {
               {lesson ? `«${lesson.title}», completada` : drill ? 'Has construido tus propias frases' : 'Repaso terminado'}
             </T>
             <T color={C.paper} center>
-              {summary.score === null ? 'Esta vez no has practicado en alto.' : `${Math.round(summary.score * 100)} % de aciertos.`}
+              {summary.score === null ? 'Esta vez has saltado los ejercicios.' : `${Math.round(summary.score * 100)} % de aciertos.`}
               {drill ? '' : summary.weak
                 ? ` ${summary.weak} ${summary.weak === 1 ? 'frase te espera' : 'frases te esperan'} en Repaso.`
                 : ' Mañana las repasamos.'}
@@ -106,9 +107,8 @@ export default function Leccion() {
     );
   }
 
-  const speaking = ex.kind === 'repetir' || ex.kind === 'recordar';
   return (
-    <View style={{ flex: 1, paddingTop: insets.top }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1, paddingTop: insets.top }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 10 }}>
         <IconButton name="close" label="Salir de la lección" onPress={leave} />
         <View
@@ -117,9 +117,15 @@ export default function Leccion() {
           style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
           <View style={{ height: 10, borderRadius: 5, backgroundColor: C.delft, width: `${((step + (answered ? 1 : 0)) / exercises.length) * 100}%` }} />
         </View>
+        <IconButton
+          name={progress.quiet ? 'volume-mute' : 'volume-high'}
+          color={progress.quiet ? C.bad : C.ink}
+          label={progress.quiet ? 'Modo silencio activado. Volver a hablar' : 'Modo silencio: escribir en vez de hablar'}
+          onPress={() => { hush(); progress.setQuiet(!progress.quiet); }}
+        />
       </Column>
 
-      <ScrollView ref={scroll} contentContainerStyle={{ flexGrow: 1, paddingVertical: 16 }}>
+      <ScrollView ref={scroll} keyboardShouldPersistTaps="handled" contentContainerStyle={{ flexGrow: 1, paddingVertical: 16 }}>
         <Column style={{ flexGrow: 1 }}>
           {ex.kind === 'repetir' && <Repeat key={step} phrase={ex.phrase} rate={progress.rate} onResult={answer} />}
           {ex.kind === 'recordar' && <Recall key={step} phrase={ex.phrase} rate={progress.rate} onResult={answer} />}
@@ -130,7 +136,7 @@ export default function Leccion() {
               key={step}
               exercise={ex}
               rate={progress.rate}
-              onSpoken={() => spoken.current++}
+              onSpoken={() => { if (!progress.quiet) spoken.current++; }}
               onDone={() => setAnswered(true)}
               onGrow={() => scroll.current?.scrollToEnd({ animated: true })}
             />
@@ -144,11 +150,11 @@ export default function Leccion() {
             <Button label={step + 1 < exercises.length ? 'Continuar' : 'Terminar'} onPress={next} />
           ) : (
             <View style={{ minHeight: 54, justifyContent: 'center' }}>
-              <TextLink label={speaking ? 'Ahora no puedo hablar' : 'Saltar'} onPress={next} />
+              <TextLink label="Saltar" onPress={next} />
             </View>
           )}
         </Column>
       </View>
-    </View>
+    </KeyboardAvoidingView>
   );
 }

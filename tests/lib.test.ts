@@ -3,15 +3,16 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 import { FRAMES } from '../src/data/frames.ts';
+import { IDIOMS } from '../src/data/idioms.ts';
 import { TOPICS } from '../src/data/grammar.ts';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
 import { chatMessages, readReply, readReport, reportPrompt, SCENES } from '../src/lib/tutor.ts';
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
 import { LEVELS } from '../src/lib/levels.ts';
-import { buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
+import { buildIdioms, buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
-import { EMPTY, restore } from '../src/lib/storage.ts';
+import { EMPTY, exportCopy, importCopy, restore } from '../src/lib/storage.ts';
 import { buildDrill, buildLesson, isOrderRight } from '../src/lib/exercises.ts';
 import { ALMOST, PASS, normalize, score } from '../src/lib/score.ts';
 import { dayKey, dueIds, nextCard, streak } from '../src/lib/srs.ts';
@@ -74,8 +75,9 @@ test('la racha cuenta días seguidos, también en cambio de mes', () => {
 });
 
 test('el curso está bien formado', () => {
-  assert.equal(COURSE.length, 20);
-  for (const l of LEVELS) assert.equal(COURSE.filter((u) => u.level === l).flatMap((u) => u.lessons).length, 12, l);
+  assert.equal(COURSE.length, 28);
+  for (const l of LEVELS) assert.ok(COURSE.filter((u) => u.level === l).flatMap((u) => u.lessons).length >= 15, l);
+  assert.ok(COURSE.every((u) => u.lessons.length === 3));
   assert.equal(new Set(PHRASES.map((p) => p.id)).size, PHRASES.length);
   for (const l of LESSONS) {
     assert.equal(new Set(l.phrases.map((p) => p.es)).size, l.phrases.length, l.id);
@@ -126,6 +128,7 @@ test('conjuga reflexivos, impersonales y diéresis', () => {
   assert.deepEqual(tenses(verb('regenen'))[0].rows, [{ who: 'het', form: 'regent' }]);
   assert.equal(tenses(verb('regenen'))[5].spanish, 'llovería');
   assert.equal(verb('eindigen').part, 'geëindigd');
+  assert.equal(verb('ergeren').part, 'geërgerd');
   assert.equal(verb('investeren').part, 'geïnvesteerd');
   assert.equal(verb('ondertekenen').part, 'ondertekend');
   assert.equal(verb('douchen').ik, 'douche');
@@ -138,7 +141,7 @@ test('los verbos están clasificados y sin repetir', () => {
 
 test('el buscador entiende formas conjugadas y tildes', () => {
   // También los compuestos: «ging weg», «ging mee».
-  assert.deepEqual(findVerbs(VERBS, 'ging', 'todos').map((v) => v.inf), ['gaan', 'meegaan', 'weggaan']);
+  assert.deepEqual(findVerbs(VERBS, 'ging', 'todos').map((v) => v.inf), ['doorgaan', 'gaan', 'kapotgaan', 'meegaan', 'weggaan']);
   assert.deepEqual(findVerbs(VERBS, 'zich verg', 'todos').map((v) => v.inf), ['vergissen']);
   assert.ok(findVerbs(VERBS, 'REIR', 'todos').some((v) => v.inf === 'lachen'));
   assert.ok(findVerbs(VERBS, '', 'regular').every((v) => v.kind === 'regular'));
@@ -213,4 +216,38 @@ test('la conversación alterna turnos y no se fía de lo que responde la IA', ()
   const e = { said: 'a', better: 'b', why: 'c' };
   assert.equal(readReport({ good: 'Bien', errors: [e, e, e, e] })!.errors.length, 3);
   assert.deepEqual(readReport({ good: 'Bien', errors: [null, { said: 'a', better: 'a' }, 'x'] })!.errors, []);
+});
+
+test('el vocabulario lleva artículo y no se repite', () => {
+  const lessons = LESSONS.filter((l) => l.words);
+  assert.equal(lessons.length, 24);
+  const all = lessons.flatMap((l) => l.phrases.map((p) => p.nl));
+  assert.equal(new Set(all).size, all.length);
+  for (const l of lessons) {
+    assert.equal(l.phrases.length, 12, l.id);
+    // Escribir solo el artículo, o la palabra sin él, no basta.
+    for (const p of l.phrases) if (/^(de|het) /.test(p.nl)) assert.ok(score(p.nl, [p.nl.split(' ')[0]]).value < PASS, p.nl);
+  }
+});
+
+test('los modismos tienen una única respuesta en la práctica', () => {
+  assert.equal(new Set(IDIOMS.map((x) => x.id)).size, IDIOMS.length);
+  assert.equal(new Set(IDIOMS.map((x) => x.es)).size, IDIOMS.length);
+  for (const level of LEVELS)
+    for (let n = 0; n < 50; n++) for (const q of buildIdioms(level)) {
+      assert.equal(new Set(q.options).size, 3);
+      assert.ok(q.options.includes(q.answer));
+    }
+});
+
+test('la copia de seguridad va y vuelve, y rechaza lo ajeno', () => {
+  const p = { ...EMPTY, done: { u1l1: 1, u21l1: 0.5 }, cards: { 'u21l1-3': { box: 2, due: 9 } }, days: ['2026-12-28'], spoken: 4, level: 'A1' as const };
+  assert.deepEqual(importCopy(`texto de otra app ${exportCopy(p)}\n`), p);
+  for (const bad of ['', 'hola', '{}', 'PRAAT1:', 'PRAAT1:{}', 'PRAAT1:{"done":{"__proto__":1}}', `PRAAT1:${'x'.repeat(600_000)}`]) assert.equal(importCopy(bad), null);
+});
+
+test('la app solo pide micrófono y no se copia sola a la nube', () => {
+  const { expo } = JSON.parse(readFileSync('app.json', 'utf8'));
+  assert.equal(expo.android.allowBackup, false);
+  assert.deepEqual([...(expo.android.permissions ?? [])].filter((p: string) => !/RECORD_AUDIO|VIBRATE/.test(p)), []);
 });

@@ -4,6 +4,7 @@ import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Phrase } from '../data/course';
 import { isOrderRight, type Exercise } from '../lib/exercises';
+import { useProgress } from '../lib/progress';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
 import { PlayButtons, SpeakPad } from './SpeakPad';
@@ -12,12 +13,22 @@ import { Button, T, TextLink } from './ui';
 type Common = { rate: number; onResult: (ok: boolean) => void };
 type Of<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>;
 
+/** Lo que suena solo se calla en modo silencio; lo que se pide con un botón suena siempre. */
+function useAutoSay() {
+  const { quiet } = useProgress();
+  return (text: string, rate: number) => {
+    if (!quiet) say(text, rate);
+  };
+}
+
 export function Repeat({ phrase, rate, onResult }: Common & { phrase: Phrase }) {
-  useEffect(() => say(phrase.nl, rate), [phrase, rate]);
+  const { quiet } = useProgress();
+  const auto = useAutoSay();
+  useEffect(() => auto(phrase.nl, rate), [phrase, rate]);
   return (
     <View style={s.fill}>
       <View style={{ gap: 16 }}>
-        <T color={C.soft} medium>Escucha y repite</T>
+        <T color={C.soft} medium>{quiet ? 'Lee y escribe' : 'Escucha y repite'}</T>
         <View style={{ gap: 6 }}>
           <T heading bold size={34} lang="nl">{phrase.nl}</T>
           {!!phrase.pron && <T size={18} color={C.delft} medium>{phrase.pron}</T>}
@@ -32,12 +43,14 @@ export function Repeat({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
 }
 
 export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) {
+  const { quiet } = useProgress();
+  const auto = useAutoSay();
   const [shown, setShown] = useState(false);
   const [done, setDone] = useState(false);
   return (
     <View style={s.fill}>
       <View style={{ gap: 16 }}>
-        <T color={C.soft} medium>Dilo en neerlandés</T>
+        <T color={C.soft} medium>{quiet ? 'Escríbelo en neerlandés' : 'Dilo en neerlandés'}</T>
         <T heading bold size={34}>{phrase.es}</T>
         {shown || done ? (
           <View style={{ gap: 12 }}>
@@ -47,7 +60,7 @@ export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
           </View>
         ) : (
           <View style={{ alignItems: 'flex-start', marginLeft: -8 }}>
-            <TextLink label="No me acuerdo: ver la frase" onPress={() => { setShown(true); say(phrase.nl, rate); }} />
+            <TextLink label="No me acuerdo: ver la frase" onPress={() => { setShown(true); auto(phrase.nl, rate); }} />
           </View>
         )}
       </View>
@@ -59,11 +72,14 @@ export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
 
 export function Listen({ exercise, rate, onResult }: Common & { exercise: Of<'escuchar'> }) {
   const { phrase, options } = exercise;
+  const { quiet } = useProgress();
+  const auto = useAutoSay();
   const [pick, setPick] = useState<string | null>(null);
-  useEffect(() => say(phrase.nl, rate), [phrase, rate]);
+  useEffect(() => auto(phrase.nl, rate), [phrase, rate]);
   return (
     <View style={{ gap: 22 }}>
-      <T heading bold size={28}>¿Qué has oído?</T>
+      <T heading bold size={28}>{quiet ? '¿Qué significa?' : '¿Qué has oído?'}</T>
+      {quiet && <T bold size={26} color={C.delft} lang="nl">{phrase.nl}</T>}
       <PlayButtons text={phrase.nl} rate={rate} />
       <View style={{ gap: 10 }}>
         {options.map((o) => {
@@ -83,13 +99,14 @@ export function Listen({ exercise, rate, onResult }: Common & { exercise: Of<'es
           );
         })}
       </View>
-      {pick !== null && <T medium size={20} color={C.delft} lang="nl">{phrase.nl}</T>}
+      {pick !== null && !quiet && <T medium size={20} color={C.delft} lang="nl">{phrase.nl}</T>}
     </View>
   );
 }
 
 export function Order({ exercise, rate, onResult }: Common & { exercise: Of<'ordenar'> }) {
   const { phrase, tiles } = exercise;
+  const auto = useAutoSay();
   const [picked, setPicked] = useState<number[]>([]);
   const [right, setRight] = useState<boolean | null>(null);
   const full = picked.length === tiles.length;
@@ -97,7 +114,7 @@ export function Order({ exercise, rate, onResult }: Common & { exercise: Of<'ord
   const check = () => {
     const ok = isOrderRight(phrase, picked.map((i) => tiles[i]));
     setRight(ok);
-    say(phrase.nl, rate);
+    auto(phrase.nl, rate);
     onResult(ok);
   };
 
@@ -136,6 +153,9 @@ export function Dialogue({ exercise, rate, onSpoken, onDone, onGrow }: {
   exercise: Of<'dialogo'>; rate: number; onSpoken: () => void; onDone: () => void; onGrow: () => void;
 }) {
   const { scene, lines } = exercise;
+  const { quiet } = useProgress();
+  const auto = useAutoSay();
+  const [clue, setClue] = useState(false);
   // `at` es la primera línea que todavía no se ha dicho y que le toca al alumno.
   const firstTurn = (from: number) => {
     let i = from;
@@ -148,12 +168,13 @@ export function Dialogue({ exercise, rate, onSpoken, onDone, onGrow }: {
 
   useEffect(() => {
     const before = lines[at - 1];
-    if (before?.who === 'otro') say(before.nl, rate);
+    if (before?.who === 'otro') auto(before.nl, rate);
   }, [at, lines, rate]);
 
   const advance = () => {
     const nextAt = firstTurn(at + 1);
     setSaid(false);
+    setClue(false);
     setAt(nextAt);
     if (nextAt >= lines.length) onDone();
   };
@@ -175,13 +196,14 @@ export function Dialogue({ exercise, rate, onSpoken, onDone, onGrow }: {
       ))}
       {!over && (
         <View style={s.turn}>
-          <T size={15} color={C.soft}>Te toca. Di:</T>
+          <T size={15} color={C.soft}>{quiet ? 'Te toca. Escribe:' : 'Te toca. Di:'}</T>
           <T bold size={21} center>{lines[at].es}</T>
+          {clue && <T medium size={18} color={C.delft} center lang="nl">{lines[at].nl}</T>}
           <SpeakPad key={at} compact target={lines[at].nl} onResult={() => { setSaid(true); onSpoken(); }} />
           {said ? (
             <Button tone="quiet" label="Seguir la conversación" onPress={advance} style={{ alignSelf: 'stretch' }} />
           ) : (
-            <TextLink label="Dame una pista" onPress={() => say(lines[at].nl, 0.7)} />
+            <TextLink label="Dame una pista" onPress={() => { setClue(true); auto(lines[at].nl, 0.7); }} />
           )}
         </View>
       )}

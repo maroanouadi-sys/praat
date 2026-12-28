@@ -3,10 +3,12 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { useProgress } from '../lib/progress';
 import { ALMOST, PASS, score, type Score } from '../lib/score';
 import { canListen, hush, listen, say, type ListenProblem } from '../lib/speech';
 import { C } from '../lib/theme';
 import { Button, T, TextLink } from './ui';
+import { WritePad } from './WritePad';
 
 const PROBLEMS: Record<ListenProblem, string> = {
   'sin-permiso': 'No tengo permiso para usar el micrófono. Puedes puntuarte tú.',
@@ -24,6 +26,7 @@ let selfMode = false;
 export function SpeakPad({ target, onResult, compact }: {
   target: string; onResult: (ok: boolean) => void; compact?: boolean;
 }) {
+  const { quiet, setQuiet } = useProgress();
   const [phase, setPhase] = useState<'listo' | 'oyendo' | 'nota'>('listo');
   const [partial, setPartial] = useState('');
   const [result, setResult] = useState<Score | null>(null);
@@ -33,6 +36,13 @@ export function SpeakPad({ target, onResult, compact }: {
   const session = useRef<ReturnType<typeof listen> | null>(null);
 
   useEffect(() => () => session.current?.cancel(), []);
+
+  // En silencio, el micrófono se cierra aunque estuviera escuchando.
+  useEffect(() => {
+    if (!quiet) return;
+    session.current?.cancel();
+    setPhase('listo');
+  }, [quiet]);
 
   const start = () => {
     hush();
@@ -71,6 +81,8 @@ export function SpeakPad({ target, onResult, compact }: {
     onResult(ok);
   };
 
+  if (quiet) return <WritePad target={target} onResult={onResult} onSpeak={() => setQuiet(false)} />;
+
   if (self) {
     return (
       <View style={{ gap: 10, width: '100%' }}>
@@ -84,6 +96,7 @@ export function SpeakPad({ target, onResult, compact }: {
           <Button tone="quiet" label="Me cuesta" onPress={() => grade(false)} disabled={selfDone} style={{ flex: 1 }} />
           <Button tone="quiet" icon="checkmark" label="Me ha salido" onPress={() => grade(true)} disabled={selfDone} style={{ flex: 1 }} />
         </View>
+        <TextLink label="Prefiero escribirlo" onPress={() => setQuiet(true)} />
       </View>
     );
   }
@@ -128,6 +141,7 @@ export function SpeakPad({ target, onResult, compact }: {
         {problem && problem !== 'sin-permiso' && (
           <TextLink label="Puntuarme yo" onPress={() => setSelf(true)} />
         )}
+        {!listening && <TextLink label="No puedo hablar: escribir" onPress={() => { hush(); setQuiet(true); }} />}
       </View>
     </View>
   );

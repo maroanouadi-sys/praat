@@ -11,9 +11,11 @@ export type Progress = {
   level: Level;
   /** Reconocimiento de voz solo dentro del móvil, sin enviar audio a nadie. */
   localOnly: boolean;
+  /** Modo silencio: se escribe en vez de hablar y nada suena solo. */
+  quiet: boolean;
 };
 
-export const EMPTY: Progress = { done: {}, cards: {}, days: [], spoken: 0, rate: 0.9, level: 'A0', localOnly: false };
+export const EMPTY: Progress = { done: {}, cards: {}, days: [], spoken: 0, rate: 0.9, level: 'A0', localOnly: false, quiet: false };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const num = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && v >= min && v <= max;
@@ -37,5 +39,18 @@ export function restore(raw: string | null): Progress {
     rate: num(data.rate, 0.3, 1.5) ? data.rate : EMPTY.rate,
     level: LEVELS.includes(data.level as Level) ? (data.level as Level) : EMPTY.level,
     localOnly: data.localOnly === true,
+    quiet: data.quiet === true,
   };
+}
+
+const MARK = 'PRAAT1:';
+/** Copia para guardar o pasar a otro móvil. No lleva datos personales. */
+export const exportCopy = (p: Progress) => MARK + JSON.stringify({ done: p.done, cards: p.cards, days: p.days, spoken: p.spoken, level: p.level });
+
+/** Lee una copia pegada por el usuario. Devuelve null si no es de Praat o no trae nada válido. */
+export function importCopy(text: string): Progress | null {
+  const at = text.indexOf(MARK);
+  if (at < 0 || text.length > 500_000) return null;
+  const p = restore(text.slice(at + MARK.length).trim());
+  return Object.keys(p.done).length || Object.keys(p.cards).length || p.days.length ? p : null;
 }

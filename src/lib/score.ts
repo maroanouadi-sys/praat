@@ -91,6 +91,8 @@ function scoreOne(target: string, heard: string): Score {
 /** Un parecido por debajo de la mitad es otra palabra, no un intento. */
 function credit(a: string, b: string): number {
   const s = similarity(a, b);
+  // En palabras muy cortas una letra lo cambia todo: «oog» no es «oor».
+  if (s < 1 && Math.max(a.length, b.length) <= 3) return s >= 0.5 ? 0.5 : 0;
   return s >= 0.5 ? s : 0;
 }
 
