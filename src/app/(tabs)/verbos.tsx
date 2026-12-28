@@ -8,7 +8,9 @@ import { Chips } from '../../components/Chips';
 import { IdiomCard } from '../../components/IdiomCard';
 import { ThemeWords } from '../../components/ThemeWords';
 import { TopicCard } from '../../components/TopicCard';
+import { WordClasses } from '../../components/WordClasses';
 import { Button, Column, T } from '../../components/ui';
+import { CLASSES, CLASS_INFO, WORDS_BY_CLASS, type WordClass } from '../../data/classes';
 import { COURSE } from '../../data/course';
 import { STRUCTURES, TENSES, WORDS } from '../../data/grammar';
 import { IDIOMS } from '../../data/idioms';
@@ -19,10 +21,10 @@ import { useProgress } from '../../lib/progress';
 import { findVerbs, plain, type Filter } from '../../lib/search';
 import { C, F } from '../../lib/theme';
 
-type Tab = 'tiempos' | 'verbos' | 'frases' | 'palabras' | 'vocabulario' | 'modismos';
+type Tab = 'tiempos' | 'verbos' | 'frases' | 'palabras' | 'vocabulario' | 'modismos' | 'clases';
 const TABS: { value: Tab; label: string }[] = [
   { value: 'tiempos', label: 'Tiempos' }, { value: 'verbos', label: 'Verbos' }, { value: 'frases', label: 'Frases' },
-  { value: 'vocabulario', label: 'Vocabulario' }, { value: 'modismos', label: 'Modismos' }, { value: 'palabras', label: 'Comparar palabras' },
+  { value: 'clases', label: 'Tipos de palabras' }, { value: 'vocabulario', label: 'Vocabulario' }, { value: 'modismos', label: 'Modismos' }, { value: 'palabras', label: 'Comparar palabras' },
 ];
 const THEMES = COURSE.flatMap((u) => u.lessons.filter((l) => l.words).map((l) => ({ ...l, level: u.level })));
 const FILTERS: { value: Filter; label: string }[] = [
@@ -46,6 +48,7 @@ export default function Verbos() {
   const [tab, setTab] = useState<Tab>('tiempos');
   const [shown, setShown] = useState<Level | 'todos'>('todos');
   const [filter, setFilter] = useState<Filter>('todos');
+  const [kind, setKind] = useState<WordClass>('sustantivo');
   const [text, setText] = useState('');
   const inLevel = <X extends { level: Level }>(list: X[]) => (shown === 'todos' ? list : list.filter((x) => x.level === shown));
   const verbs = inLevel(findVerbs(VERBS, text, filter));
@@ -53,6 +56,11 @@ export default function Verbos() {
   const has = (...fields: string[]) => !found || fields.some((f) => plain(f).includes(found));
   const themes = inLevel(THEMES).map((l) => ({ ...l, phrases: l.phrases.filter((w) => has(w.nl, w.es)) })).filter((l) => l.phrases.length);
   const idioms = inLevel(IDIOMS).filter((x) => has(x.nl, x.es, x.literal));
+  const byClass = inLevel(kind === 'verbo' ? VERBS.map((v) => ({ nl: nameOf(v), es: v.es, level: v.level, verbId: v.id })) : WORDS_BY_CLASS[kind])
+    .filter((w) => has(w.nl, w.es)).sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const practice = tab === 'modismos' ? { label: 'modismos', query: '&tipo=modismos' }
+    : tab === 'clases' && kind !== 'verbo' ? { label: CLASS_INFO[kind].title.toLowerCase(), query: `&tipo=clases&clase=${encodeURIComponent(kind)}` }
+    : { label: 'verbos', query: '' };
   const target = shown === 'todos' ? level : shown;
 
   return (
@@ -60,13 +68,21 @@ export default function Verbos() {
       <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
           <T heading bold size={34}>Español y neerlandés</T>
-          <Button tone="white" icon="barbell" label={tab === 'modismos' ? `Practicar modismos hasta ${target}` : `Practicar verbos hasta ${target}`}
-            onPress={() => router.push(`/practica?nivel=${target}${tab === 'modismos' ? '&tipo=modismos' : ''}`)} />
+          <Button tone="white" icon="barbell" label={`Practicar ${practice.label} hasta ${target}`}
+            onPress={() => router.push(`/practica?nivel=${target}${practice.query}`)} />
+          {tab === 'clases' && <Button tone="white" icon="shuffle" label="¿Qué tipo de palabra es?" onPress={() => router.push(`/practica?nivel=${target}&tipo=clases`)} />}
           <Chips value={tab} onChange={(t) => { setTab(t); setText(''); }} options={TABS} />
         </Column>
       </View>
       <Column style={{ paddingTop: 18, gap: 14 }}>
         <Chips stretch value={shown} onChange={setShown} options={[{ value: 'todos', label: 'Todo' }, ...LEVELS.map((l) => ({ value: l, label: l }))]} />
+        {tab === 'clases' && (
+          <>
+            <Chips value={kind} onChange={(k) => { setKind(k); setText(''); }} options={CLASSES.map((k) => ({ value: k, label: CLASS_INFO[k].title }))} />
+            <Search value={text} onChange={setText} label="Buscar una palabra" hint="en español o neerlandés" />
+            <WordClasses key={`${kind}${shown}`} kind={kind} words={byClass} rate={rate} />
+          </>
+        )}
         {(tab === 'vocabulario' || tab === 'modismos') && (
           <>
             <Search value={text} onChange={setText} label={tab === 'modismos' ? 'Buscar un modismo' : 'Buscar una palabra'} hint={tab === 'modismos' ? 'gato, kat…' : 'manzana, appel…'} />
