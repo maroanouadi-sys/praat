@@ -2,7 +2,7 @@ import { nameOf, type Kind, type Verb } from './conjugate.ts';
 
 export type Filter = 'todos' | 'regular' | 'irregular' | 'modal' | 'separable' | 'reflexivo' | 'zijn';
 
-const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+export const plain = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
 const IRREGULAR: Kind[] = ['irregular', 'mixto', 'modal'];
 
 /** Busca por infinitivo, traducción o cualquier forma: «ging» encuentra gaan. */

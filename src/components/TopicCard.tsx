@@ -40,6 +40,7 @@ export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
               <T medium size={15}>Error típico al pensar en español</T>
               <T color={C.bad} style={{ textDecorationLine: 'line-through' }}>{topic.mistake.wrong}</T>
               <T medium color={C.ok} lang="nl">{topic.mistake.right}</T>
+              <T size={15}>{topic.mistake.es}</T>
             </View>
           )}
         </View>

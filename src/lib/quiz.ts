@@ -1,4 +1,5 @@
 import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
+import { IDIOMS } from '../data/idioms.ts';
 import { VERBS } from '../data/verbs.ts';
 import { nameOf, tenses, type Verb } from './conjugate.ts';
 import { shuffle } from './exercises.ts';
@@ -62,7 +63,7 @@ function kindQuestion(v: Verb): Question {
 
 function topicQuestions(levels: Level[]): Question[] {
   return TOPICS.filter((t) => t.mistake && levels.includes(t.level)).map((t) => ({
-    ask: t.mistake!.es ? `«${t.mistake!.es}»` : '¿Cuál es correcta?',
+    ask: `«${t.mistake!.es}»`,
     hint: t.title,
     options: [t.mistake!.wrong, t.mistake!.right],
     answer: t.mistake!.right,
@@ -89,6 +90,21 @@ export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): 
     else out.push(formQuestion(v, rng));
   }
   return shuffle(out, rng);
+}
+
+/** Modismos: se ve el original y se elige el equivalente español. */
+export function buildIdioms(level: Level, rng: Rng = Math.random, size = 10): Question[] {
+  const levels = upTo(level);
+  const mixed = shuffle(IDIOMS.filter((x) => levels.includes(x.level)), rng);
+  const chosen = [...mixed.filter((x) => x.level === level), ...mixed.filter((x) => x.level !== level)].slice(0, size);
+  return shuffle(chosen, rng).map((x) => ({
+    ask: `«${x.nl}»`,
+    hint: '¿Cómo lo dirías en español?',
+    options: shuffle([x.es, ...shuffle(IDIOMS.filter((o) => o.id !== x.id), rng).slice(0, 2).map((o) => o.es)], rng),
+    answer: x.es,
+    why: `Palabra por palabra: «${x.literal}». ${x.use}`,
+    say: x.nl,
+  }));
 }
 
 export type LevelQuestion = Question & { level: Level };

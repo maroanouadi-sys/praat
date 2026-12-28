@@ -28,7 +28,7 @@ export default function TabsLayout() {
         sceneStyle: { backgroundColor: C.paper },
       }}>
       <Tabs.Screen name="index" options={{ title: 'Curso', tabBarIcon: icon('home') }} />
-      <Tabs.Screen name="verbos" options={{ title: 'Verbos', tabBarIcon: icon('swap-horizontal') }} />
+      <Tabs.Screen name="verbos" options={{ title: 'Consulta', tabBarIcon: icon('book') }} />
       <Tabs.Screen name="sonidos" options={{ title: 'Sonidos', tabBarIcon: icon('mic') }} />
       <Tabs.Screen name="repaso" options={{ title: 'Repaso', tabBarIcon: icon('refresh'), tabBarBadge: due || undefined, tabBarBadgeStyle: { backgroundColor: C.orange, color: C.ink } }} />
       <Tabs.Screen name="ajustes" options={{ title: 'Ajustes', tabBarIcon: icon('settings') }} />

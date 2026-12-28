@@ -10,6 +10,7 @@ import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
 import { C } from '../../lib/theme';
 
+const WHO: Record<string, string> = { ik: 'yo', jij: 'tú', 'hij / zij': 'él / ella', wij: 'nosotros', jullie: 'vosotros', zij: 'ellos', het: 'impersonal' };
 const AUX = { hebben: 'hebben', zijn: 'zijn', beide: 'hebben o zijn' };
 
 export default function Verbo() {
@@ -70,7 +71,7 @@ export default function Verbo() {
               {t.rows.map((r, i) => (
                 <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Escuchar: ${r.who} ${r.form}`} onPress={() => say(`${r.who.split(' /')[0]} ${r.form}`, rate)}
                   style={{ width: '50%', paddingHorizontal: 14, paddingVertical: 7 }}>
-                  <T size={14} color={C.soft} lang="nl">{r.who}</T>
+                  <T size={14} color={C.soft} lang="nl">{r.who} · {WHO[r.who]}</T>
                   <T medium size={17} lang="nl">{r.form}</T>
                 </Pressable>
               ))}
@@ -84,7 +85,7 @@ export default function Verbo() {
             <T heading bold size={20}>Siguen el mismo patrón</T>
             {same.map((x) => (
               <Pressable key={x.id} accessibilityRole="button" onPress={() => router.push(`/verbo/${x.id}`)} style={{ minHeight: 44, justifyContent: 'center' }}>
-                <T lang="nl"><T medium color={C.delft}>{nameOf(x)}</T>, {x.pastSg}, {x.part}</T>
+                <T lang="nl"><T medium color={C.delft}>{nameOf(x)}</T>, {x.pastSg}, {x.part} · {x.es}</T>
               </Pressable>
             ))}
           </View>

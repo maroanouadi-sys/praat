@@ -5,9 +5,10 @@ App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praa
 ## Qué hace
 
 - **Niveles**: A0, A1, A2, B1 y B2, con una prueba de nivel orientativa.
-- **Curso**: 20 temas, 60 lecciones y 420 frases útiles. Cada lección es una casa de canal que se ilumina al terminarla.
+- **Curso**: 28 temas y 84 lecciones: 60 de conversación, con 420 frases, y 24 de vocabulario, con 288 palabras (comida, casa, ropa, cuerpo…). Cada lección es una casa de canal que se ilumina al terminarla.
 - **Hablar**: escuchas la frase, la dices y la app marca qué palabras se han entendido.
-- **Verbos**: 16 tiempos, 35 estructuras y 23 fichas de vocabulario, más 120 frases por bloques comparados con el español, 320 verbos conjugados y clasificados de A0 a B2, y práctica.
+- **Modo silencio**: escribes en vez de hablar y nada suena solo.
+- **Consulta**: vocabulario por temas, 56 modismos, 16 tiempos, 35 estructuras y 23 fichas de palabras, más 120 frases por bloques comparados con el español, 458 verbos conjugados y clasificados de A0 a B2, y práctica.
 - **Diálogos**: cada lección acaba con una conversación real.
 - **Sonidos**: 9 grupos de sonidos explicados desde el español.
 - **Repaso**: las frases vuelven a los 1, 3, 7, 14 y 30 días; las que fallas, el mismo día.
@@ -58,6 +59,8 @@ npx eas-cli@latest submit --platform all
 | Ruta | Contenido |
 | --- | --- |
 | `src/data/course.ts` | Lecciones, frases y diálogos |
+| `src/data/vocab.ts` | Casas de vocabulario |
+| `src/data/idioms.ts` | Modismos |
 | `src/data/verbs.ts` | Lista de verbos |
 | `src/data/grammar.ts` | Tiempos y estructuras comparados |
 | `src/data/sounds.ts` | Guía de sonidos |

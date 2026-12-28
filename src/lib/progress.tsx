@@ -13,6 +13,9 @@ type Ctx = Progress & {
   setRate: (rate: number) => void;
   setLevel: (level: Level) => void;
   setPrivate: (localOnly: boolean) => void;
+  setQuiet: (quiet: boolean) => void;
+  /** Sustituye el progreso por el de una copia, sin tocar los ajustes del móvil. */
+  load: (copy: Progress) => void;
   reset: () => void;
 };
 
@@ -63,7 +66,12 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setLocalOnly(localOnly);
       save({ ...current.current, localOnly });
     },
-    reset: () => save({ ...EMPTY, rate: current.current.rate, localOnly: current.current.localOnly }),
+    setQuiet: (quiet) => save({ ...current.current, quiet }),
+    load: ({ done, cards, days, spoken, level }) => save({ ...current.current, done, cards, days, spoken, level }),
+    reset: () => {
+      const { rate, localOnly, quiet } = current.current;
+      save({ ...EMPTY, rate, localOnly, quiet });
+    },
   };
 
   return <Context.Provider value={value}>{children}</Context.Provider>;

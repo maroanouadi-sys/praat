@@ -41,13 +41,15 @@ function order(phrase: Phrase, rng: Rng): Exercise {
 export function buildLesson(lesson: Lesson, rng: Rng = Math.random): Exercise[] {
   const out: Exercise[] = [];
   const p = lesson.phrases;
+  // Con palabras sueltas, grupos de tres: la lección tiene más elementos y no debe hacerse larga.
+  const size = lesson.words ? 3 : 2;
   const longest = [...p].sort((a, b) => words(b).length - words(a).length).slice(0, 2);
-  for (let i = 0; i < p.length; i += 2) {
-    const pair = p.slice(i, i + 2);
+  for (let i = 0; i < p.length; i += size) {
+    const pair = p.slice(i, i + size);
     pair.forEach((phrase) => out.push({ kind: 'repetir', phrase }));
     out.push(listen(pair[0], p, rng));
     pair.filter((x) => longest.includes(x) && words(x).length > 2).forEach((x) => out.push(order(x, rng)));
-    if (pair[1]) out.push({ kind: 'recordar', phrase: pair[1] });
+    pair.slice(1).forEach((phrase) => out.push({ kind: 'recordar', phrase }));
   }
   out.push({ kind: 'dialogo', scene: lesson.dialogue.scene, lines: lesson.dialogue.lines });
   return out;

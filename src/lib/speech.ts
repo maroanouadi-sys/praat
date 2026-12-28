@@ -1,4 +1,5 @@
 import * as Speech from 'expo-speech';
+import { AppState } from 'react-native';
 
 import { cloudVoice } from './brain';
 import { recognizer } from './recognizer';
@@ -120,6 +121,12 @@ export function listen(target: string, h: Handlers, maxMs = MAX_LISTEN_MS): { st
         settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz'))),
       ),
     ];
+    // El micrófono nunca sigue abierto si sales de la app.
+    subs.push(AppState.addEventListener('change', (state) => {
+      if (state !== 'background') return;
+      settle(() => h.onProblem('sin-voz'));
+      mod.abort();
+    }));
     // Sin contextualStrings a propósito: sesgarían al reconocedor hacia la respuesta correcta.
     mod.start({ lang: LANG, interimResults: true, maxAlternatives: 3, continuous: false, requiresOnDeviceRecognition: localOnly });
     timer = setTimeout(() => {
