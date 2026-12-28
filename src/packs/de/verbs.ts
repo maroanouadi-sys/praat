@@ -258,4 +258,228 @@ B2|fördern|fomentar
 B2|gewährleisten|garantizar
 B2|genießen|disfrutar|= genoss genossen
 B2|leiden|sufrir|= litt gelitten||Con «unter»; de una enfermedad, «an».
+A0|danken|agradecer|||Con dativo: ich danke dir.
+A0|buchstabieren|deletrear|||Muy útil para decir tu apellido.
+A0|rennen|correr|= rannte gerannt|s
+A0|küssen|besar
+A0|springen|saltar|= sprang gesprungen|s
+A0|hassen|odiar
+A0|grüßen|saludar
+A0|rufen|llamar|= rief gerufen||A voces. Por teléfono es «anrufen».
+A0|malen|pintar|||Un cuadro. Una pared se «streicht».
+A1|hin·setzen|sentarse||r
+A1|ein·schalten|encender|||Aparatos y luces.
+A1|aus·schalten|apagar
+A1|wandern|hacer senderismo||s
+A1|trainieren|entrenar
+A1|frühstücken|desayunar
+A1|schneien|nevar||i||nieva,nevó,nevaba,nevado,nevará
+A1|rauchen|fumar
+A1|fotografieren|fotografiar
+A1|parken|aparcar
+A1|dauern|durar|||También es «tardar».|dura,duró,duraba,durado,durará
+A1|zeichnen|dibujar
+A1|heiraten|casarse|||Sin «sich»: ich heirate.
+A1|holen|traer|||Ir a buscar algo y volver.
+A1|schicken|enviar
+A1|unterrichten|dar clase|||Como profesor.
+A1|wiegen|pesar|= wog gewogen
+A1|frieren|pasar frío|= fror gefroren
+A1|braten|freír|brät briet gebraten||También es asar.
+A1|schälen|pelar
+A1|mischen|mezclar
+A1|rühren|remover
+A1|decken|poner la mesa|||Con «den Tisch».
+A1|trocknen|secar
+A1|bügeln|planchar
+A1|fegen|barrer
+A1|auf·wärmen|calentar|||Comida ya hecha.
+A1|mit·nehmen|llevarse|nimmt nahm genommen
+A1|zurück·geben|devolver|gibt gab gegeben
+A1|vor·bereiten|preparar
+A1|ab·biegen|girar|= bog gebogen|s|En una calle.
+A1|überqueren|cruzar
+A1|folgen|seguir||s|Con dativo: folgen Sie mir.
+A1|reservieren|reservar
+A1|packen|hacer la maleta
+A1|plaudern|charlar
+A1|telefonieren|hablar por teléfono|||Con «mit».
+A2|fehlen|faltar|||«Du fehlst mir» es «te echo de menos».|falta,faltó,faltaba,faltado,faltará
+A2|mit·machen|participar
+A2|auf·laden|cargar|lädt lud geladen||El móvil o una tarjeta.
+A2|herunter·laden|descargar|lädt lud geladen
+A2|löschen|borrar|||También es apagar un fuego.
+A2|speichern|guardar|||Un archivo.
+A2|drucken|imprimir
+A2|klicken|hacer clic
+A2|installieren|instalar
+A2|ab·sagen|cancelar|||Una cita o un plan.
+A2|verschieben|aplazar|= verschob verschoben
+A2|verlängern|alargar|||También es renovar un contrato o un libro.
+A2|verpassen|perder|||El tren o una ocasión.
+A2|ab·geben|entregar|gibt gab gegeben
+A2|zurück·rufen|devolver la llamada|= rief gerufen
+A2|auf·passen|tener cuidado|||«Pass auf!»: ¡cuidado!
+A2|nach·denken|reflexionar|= dachte gedacht||Con «über».
+A2|kennen·lernen|conocer|||Por primera vez.
+A2|gratulieren|felicitar|||Con dativo.
+A2|feiern|celebrar
+A2|klopfen|llamar a la puerta
+A2|klingeln|llamar al timbre
+A2|teilen|compartir
+A2|tauschen|intercambiar
+A2|bauen|construir
+A2|bohren|taladrar
+A2|streichen|pintar|= strich gestrichen||Paredes y puertas.
+A2|pflanzen|plantar
+A2|gießen|regar|= goss gegossen||También es verter.
+A2|füttern|dar de comer|||A un animal o un bebé.
+A2|bellen|ladrar||||ladra,ladró,ladraba,ladrado,ladrará
+A2|beißen|morder|= biss gebissen
+A2|stechen|picar|sticht stach gestochen
+A2|husten|toser
+A2|niesen|estornudar
+A2|atmen|respirar
+A2|schwitzen|sudar
+A2|bluten|sangrar
+A2|stolpern|tropezar||s
+A2|verschlafen|quedarse dormido|verschläft verschlief verschlafen||No oír el despertador.
+A2|überraschen|sorprender
+A2|umarmen|abrazar
+A2|übernachten|pasar la noche
+A2|auf·hängen|colgar
+A2|saugen|pasar la aspiradora
+A2|spülen|fregar|||Los platos.
+A2|sammeln|coleccionar|||También es recoger.
+A2|klettern|escalar||s
+A2|reiten|montar a caballo|= ritt geritten|s
+A2|zelten|acampar
+A2|grillen|hacer una barbacoa
+A2|kontrollieren|controlar
+A2|landen|aterrizar||s
+A2|verreisen|salir de viaje||s
+A2|trennen|separar|||La basura se «trennt».
+A2|schreien|gritar|= schrie geschrien
+A2|schlagen|golpear|schlägt schlug geschlagen
+B1|wählen|elegir|||También es votar y marcar un número.
+B1|warnen|advertir|||Con «vor»: de un peligro.
+B1|raten|aconsejar|rät riet geraten||Con dativo. También es adivinar.
+B1|bedrohen|amenazar
+B1|schützen|proteger
+B1|retten|salvar
+B1|bestrafen|castigar
+B1|belohnen|recompensar
+B1|verletzen|herir
+B1|trösten|consolar
+B1|ermutigen|animar
+B1|bewundern|admirar
+B1|respektieren|respetar
+B1|vertrauen|confiar|||Con dativo.
+B1|zweifeln|dudar|||Con «an».
+B1|langweilen|aburrirse||r
+B1|auf·regen|alterarse||r|Con «über».
+B1|beruhigen|calmarse||r
+B1|konzentrieren|concentrarse||r|Con «auf».
+B1|schämen|avergonzarse||r|Con «für».
+B1|benehmen|comportarse|benimmt benahm benommen|r
+B1|ein·mischen|entrometerse||r|Con «in».
+B1|wundern|extrañarse||r|Con «über».
+B1|entspannen|relajarse||r
+B1|verabschieden|despedirse||r|Con «von».
+B1|erholen|recuperarse||r|Con «von».
+B1|versichern|asegurar
+B1|vermieten|alquilar|||El dueño. El inquilino «mietet».
+B1|erziehen|educar|= erzog erzogen
+B1|entlassen|despedir|entlässt entließ entlassen||De un trabajo.
+B1|ein·stellen|contratar|||También es ajustar un aparato.
+B1|verschwenden|malgastar
+B1|erkennen|reconocer|= erkannte erkannt
+B1|verwechseln|confundir
+B1|entdecken|descubrir
+B1|erfinden|inventar|= erfand erfunden
+B1|untersuchen|examinar
+B1|behandeln|tratar
+B1|impfen|vacunar
+B1|operieren|operar
+B1|beantragen|solicitar
+B1|erledigen|resolver|||Gestiones y tareas.
+B1|nach·schlagen|consultar|schlägt schlug geschlagen||En un diccionario.
+B1|zu·hören|escuchar|||Con dativo: hör mir zu!
+B1|auf·geben|abandonar|gibt gab gegeben||También es rendirse.
+B1|ab·lenken|distraer
+B1|nach·geben|ceder|gibt gab gegeben
+B1|demonstrieren|manifestarse
+B1|stehlen|robar|stiehlt stahl gestohlen
+B1|fliehen|huir|= floh geflohen|s
+B1|verfolgen|perseguir
+B1|treten|pisar|tritt trat getreten||También es dar una patada.
+B1|kleben|pegar|||Con pegamento.
+B1|messen|medir|misst maß gemessen
+B1|erfahren|enterarse|erfährt erfuhr erfahren||Sin «sich» y con «von».
+B1|verraten|revelar|verrät verriet verraten||También es traicionar.
+B1|ab·hängen|depender|= hing gehangen||Con «von».
+B1|bedeuten|significar||||significa,significó,significaba,significado,significará
+B1|dienen|servir
+B2|ab·wägen|sopesar|= wog gewogen
+B2|erwägen|considerar|= erwog erwogen
+B2|ein·sehen|admitir|sieht sah gesehen||Darse cuenta de que otro tenía razón.
+B2|bestätigen|confirmar
+B2|leugnen|negar
+B2|belegen|demostrar|||Con datos.
+B2|widerlegen|refutar
+B2|hinterfragen|cuestionar
+B2|bezweifeln|poner en duda
+B2|verteidigen|defender
+B2|beschuldigen|acusar
+B2|verurteilen|condenar
+B2|ernennen|nombrar|= ernannte ernannt||Con «zu».
+B2|ersetzen|sustituir
+B2|erwerben|adquirir|erwirbt erwarb erworben
+B2|aus·weichen|esquivar|= wich gewichen|s|Con dativo.
+B2|aus·schließen|excluir|= schloss geschlossen
+B2|ein·beziehen|incluir|= bezog bezogen
+B2|integrieren|integrarse||r
+B2|investieren|invertir
+B2|analysieren|analizar
+B2|um·setzen|llevar a la práctica
+B2|aus·führen|ejecutar
+B2|fest·stellen|constatar
+B2|bei·tragen|contribuir|trägt trug getragen||Con «zu».
+B2|erfüllen|cumplir
+B2|leiten|dirigir
+B2|begleiten|acompañar
+B2|folgern|deducir
+B2|streben|aspirar|||Con «nach».
+B2|kürzen|recortar
+B2|vergrößern|ampliar
+B2|verringern|reducir
+B2|ein·schränken|limitar
+B2|verbinden|unir|= verband verbunden
+B2|zwingen|obligar|= zwang gezwungen
+B2|vernachlässigen|descuidar
+B2|vermitteln|mediar|||También es transmitir conocimientos.
+B2|an·sprechen|abordar|spricht sprach gesprochen||Un tema o a una persona.
+B2|zurück·führen|atribuir|||Con «auf».
+B2|kritisieren|criticar
+B2|entmutigen|desanimar
+B2|an·schließen|sumarse|= schloss geschlossen|r|Con dativo.
+B2|beheben|solucionar|= behob behoben
+B2|behindern|obstaculizar
+B2|an·regen|estimular
+B2|zögern|vacilar
+B2|schwächen|debilitar
+B2|stärken|reforzar
+B2|aus·nutzen|aprovechar|||También es aprovecharse de alguien.
+B2|fort·setzen|continuar
+B2|untergraben|socavar|untergräbt untergrub untergraben
+B2|schweigen|callarse|= schwieg geschwiegen
+B2|loben|elogiar
+B2|spenden|donar
+B2|täuschen|engañar
+B2|veröffentlichen|publicar
+B2|verfassen|redactar
+B2|ein·leiten|iniciar
+B2|ab·schaffen|suprimir
+B2|bewältigen|superar
+B2|verfügen|disponer|||Con «über».
 `.trim().split('\n').map(parseVerb);

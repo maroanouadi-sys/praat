@@ -277,4 +277,169 @@ die Schwäche | la debilidad | di shvéje
 - Zuverlässig, aber ein bisschen schüchtern | De fiar, pero un poco tímida
 < Und ihre Schwäche? | ¿Y su punto débil?
 - Manchmal ist sie stur | A veces es terca
+== u26 | A0 | Tu gente y tus cosas
+# La gente | Nombrar a la familia y a la gente
+die Mutter | la madre | di múta
+der Vater | el padre | dea fáata | La v suena como una f.
+die Eltern | los padres | di éltean | El padre y la madre.
+das Kind | el niño | das kint | Plural: die Kinder.
+der Sohn | el hijo | dea soon
+die Tochter | la hija | di tójta
+der Bruder | el hermano | dea brúda
+die Schwester | la hermana | di shvésta
+die Oma | la abuela | di óoma
+der Opa | el abuelo | dea óopa
+der Freund | el amigo | dea froint | «Mein Freund» suele ser mi novio; un amigo, «ein Freund von mir».
+das Baby | el bebé | das béebi
+> Enseñas fotos de tu familia.
+< Ist das dein Bruder? | ¿Es tu hermano?
+- Nein, das ist mein Vater! | ¡No, es mi padre!
+< Und das Baby? | ¿Y el bebé?
+- Der Sohn meiner Schwester | El hijo de mi hermana
+# Los muebles | Amueblar tu habitación
+das Sofa | el sofá | das sóofa
+die Lampe | la lámpara | di lámpe
+das Regal | la estantería | das regáal | No es un regalo: eso es «Geschenk».
+der Teppich | la alfombra | dea tépij
+der Spiegel | el espejo | dea shpíiguel
+das Kissen | la almohada, el cojín | das kísen
+die Decke | la manta, el techo | di déke
+der Vorhang | la cortina | dea fóajang
+der Schreibtisch | el escritorio | dea shráiptish | «Mesa de escribir».
+die Schublade | el cajón | di shúuplaade
+das Bild | el cuadro, la foto | das bilt
+der Sessel | el sillón | dea sésel
+> Amueblas tu piso nuevo.
+< Was brauchst du noch? | ¿Qué te falta todavía?
+- Eine Lampe und ein Regal | Una lámpara y una estantería
+< Und ein Sofa? | ¿Y un sofá?
+- Ein Sofa habe ich schon | Sofá ya tengo
+# Cosas de diario | Lo que llevas siempre encima
+das Handy | el móvil | das jéndi | Parece inglés, pero solo se dice así en alemán.
+die Tasche | el bolso, el bolsillo | di táshe
+das Geld | el dinero | das guelt
+die Brille | las gafas | di bríle | En singular.
+die Uhr | el reloj, la hora | di úua
+das Buch | el libro | das buuj
+der Stift | el bolígrafo, el lápiz | dea shtift
+das Papier | el papel | das papíia
+der Ausweis | el documento de identidad | dea áusvais
+die Karte | la tarjeta | di kárte | También es mapa, entrada y carta de restaurante.
+der Regenschirm | el paraguas | dea réeguenshiam
+das Ladegerät | el cargador | das láadegueréet
+> Vas a salir de casa.
+< Hast du alles? | ¿Lo tienes todo?
+- Ja, das Handy und die Karte | Sí, el móvil y la tarjeta
+< Und den Regenschirm? | ¿Y el paraguas?
+- Nein! Wo ist er? | ¡No! ¿Dónde está?
+== u27 | A1 | Moverse y llenar la despensa
+# La despensa | Llenar la cocina de lo básico
+die Nudeln | la pasta | di núudeln | Casi siempre en plural.
+der Reis | el arroz | dea rais
+die Bohne | la judía, el grano de café | di bóone
+die Linse | la lenteja | di línse
+der Essig | el vinagre | dea ésij
+die Soße | la salsa | di sóose
+der Senf | la mostaza | dea senf
+die Suppe | la sopa | di súpe
+die Schokolade | el chocolate | di shokoláade
+der Kuchen | el pastel, la tarta | dea kúujen
+der Pilz | la seta | dea pilts
+die Nuss | el fruto seco, la nuez | di nus | Plural: die Nüsse.
+> Haces la lista de la compra.
+< Haben wir noch Nudeln? | ¿Nos queda pasta?
+- Ja, aber keinen Reis | Sí, pero no arroz
+< Und für die Soße? | ¿Y para la salsa?
+- Wir brauchen Pilze und Senf | Necesitamos setas y mostaza
+# Medios de transporte | Moverte por tierra, mar y aire
+das Auto | el coche | das áuto
+der Zug | el tren | dea tsuuk
+der Bus | el autobús | dea bus
+das Fahrrad | la bicicleta | das fáarat
+die U-Bahn | el metro | di úubaan
+die Straßenbahn | el tranvía | di shtráasenbaan
+das Flugzeug | el avión | das flúuktsoik
+das Schiff | el barco | das shif
+die Fahrkarte | el billete | di fáakarte
+der Führerschein | el carné de conducir | dea füürashain
+die Tankstelle | la gasolinera | di tánkshtele
+der Stau | el atasco | dea shtau
+> Decidís cómo ir a una boda.
+< Nehmen wir das Auto? | ¿Cogemos el coche?
+- Nein, es gibt immer Stau | No, siempre hay atasco
+< Also den Zug? | ¿Entonces el tren?
+- Ja, die Fahrkarte ist billig | Sí, el billete es barato
+# Tiempo libre y deporte | Hablar de planes y aficiones
+das Kino | el cine | das kíino
+der Film | la película | dea film
+das Spiel | el juego, el partido | das shpiil
+der Ball | la pelota | dea bal
+die Mannschaft | el equipo | di mánshaft
+das Schwimmbad | la piscina | das shvímbaat
+die Ausstellung | la exposición | di áus-shtelung
+das Konzert | el concierto | das kontséat
+die Reise | el viaje | di ráise
+der Verein | la asociación, el club | dea feaáin | Casi todo se hace en un «Verein»: deporte, coro, huerto…
+die Eintrittskarte | la entrada | di áintritskarte
+das Hobby | la afición | das jóbi
+> Buscáis plan para el sábado.
+< Gehen wir ins Kino? | ¿Vamos al cine?
+- Welcher Film läuft? | ¿Qué película ponen?
+< Keine Ahnung. Oder ins Konzert? | Ni idea. ¿O al concierto?
+- Hast du schon Eintrittskarten? | ¿Ya tienes entradas?
+== u28 | A2 | Mundo propio
+# Los animales | Hablar de mascotas y animales
+der Hund | el perro | dea junt
+die Katze | el gato | di kátse | En femenino para la especie.
+der Vogel | el pájaro | dea fóoguel
+das Pferd | el caballo | das pféeat
+die Kuh | la vaca | di kuu
+das Schwein | el cerdo | das shvain
+das Schaf | la oveja | das shaaf
+das Huhn | la gallina | das juun
+die Maus | el ratón | di maus
+der Bär | el oso | dea béea
+die Biene | la abeja | di bíine
+die Mücke | el mosquito | di müke
+> Paseáis por el campo.
+< Magst du Tiere? | ¿Te gustan los animales?
+- Ja, ich habe einen Hund | Sí, tengo un perro
+< Schau, ein Pferd! | ¡Mira, un caballo!
+- Schön! Aber hier sind viele Mücken | ¡Qué bonito! Pero aquí hay muchos mosquitos
+# Salud | Entenderte en la consulta y la farmacia
+die Tablette | la pastilla | di tabléte
+das Medikament | el medicamento | das medikamént
+das Fieber | la fiebre | das fíiba
+der Husten | la tos | dea júusten
+der Schnupfen | el resfriado, los mocos | dea shnúpfen
+die Kopfschmerzen | el dolor de cabeza | di kópfshmeatsen | En plural.
+die Wunde | la herida | di vúnde
+das Pflaster | la tirita | das pflásta
+der Verband | la venda | dea feabánt
+die Impfung | la vacuna | di ímpfung
+die Krankenkasse | el seguro médico | di kránkenkase | Obligatorio para vivir en Alemania.
+der Termin | la cita | dea teamíin
+> Pides cita por teléfono.
+< Haben Sie Fieber? | ¿Tiene fiebre?
+- Nein, aber Husten und Kopfschmerzen | No, pero sí tos y dolor de cabeza
+< Welche Krankenkasse haben Sie? | ¿Qué seguro médico tiene?
+- Moment… Haben Sie heute einen Termin? | Un momento… ¿Tiene cita para hoy?
+# Estudiar y trabajar | Las cosas de clase y de oficina
+die Schule | el colegio | di shúule
+der Lehrer | el profesor | dea léera | La profesora: die Lehrerin.
+der Kurs | el curso | dea kuas
+die Prüfung | el examen | di prüüfung
+die Hausaufgabe | los deberes | di jáusaufgaabe | Plural: die Hausaufgaben.
+der Fehler | el error | dea féela
+das Heft | el cuaderno | das jeft
+das Wörterbuch | el diccionario | das vöatabuuj
+der Drucker | la impresora | dea drúka
+der Bildschirm | la pantalla | dea bíltshiam
+die Datei | el archivo | di datái
+das Büro | la oficina | das büróo
+> Antes de una clase de alemán.
+< Hast du die Hausaufgaben gemacht? | ¿Has hecho los deberes?
+- Ja, aber mit vielen Fehlern | Sí, pero con muchos errores
+< Wann ist die Prüfung? | ¿Cuándo es el examen?
+- Am Freitag. Hast du ein Wörterbuch? | El viernes. ¿Tienes un diccionario?
 `, true);

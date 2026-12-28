@@ -7,8 +7,8 @@ App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praa
 | App | Idioma | `APP_LANG` | Identificador | Curso |
 |---|---|---|---|---|
 | **Praat** | neerlandés | `nl` (por defecto) | `com.praatapp.neerlandes` | 84 lecciones, 458 verbos |
-| **Sprich** | alemán | `de` | `com.praatapp.aleman` | 45 lecciones, 256 verbos |
-| **Fala** | portugués de Portugal | `pt` | `com.praatapp.portugues` | 45 lecciones, 249 verbos |
+| **Sprich** | alemán | `de` | `com.praatapp.aleman` | 84 lecciones, 480 verbos |
+| **Fala** | portugués de Portugal | `pt` | `com.praatapp.portugues` | 84 lecciones, 468 verbos |
 
 Cada idioma vive en `src/packs/xx`: frases, verbos, gramática, exámenes y reglas de conjugación. Las pantallas son comunes.
 En esos archivos, el campo `nl` significa siempre «texto en el idioma que se aprende». Para arrancar otra app:

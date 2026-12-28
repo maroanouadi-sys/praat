@@ -84,6 +84,18 @@ B2|der Vorteil|la ventaja|Das hat einen Vorteil|Eso tiene una ventaja
 B2|der Nachteil|la desventaja|Der Nachteil ist der Preis|La desventaja es el precio
 B2|die Folge|la consecuencia|Das hat Folgen|Eso tiene consecuencias
 B2|der Zusammenhang|la relación, el contexto|Ich sehe keinen Zusammenhang|No veo la relación
+A1|die Wohnung|el piso|Die Wohnung ist hell|El piso es luminoso
+A1|die Stadt|la ciudad|Die Stadt ist groß|La ciudad es grande
+A1|das Wochenende|el fin de semana|Schönes Wochenende!|¡Buen fin de semana!
+A1|der Morgen|la mañana|Der Morgen ist kalt|La mañana está fría
+A2|die Hilfe|la ayuda|Danke für die Hilfe|Gracias por la ayuda
+A2|das Gespräch|la conversación|Das Gespräch war gut|La conversación estuvo bien
+A2|die Antwort|la respuesta|Ich warte auf eine Antwort|Espero una respuesta
+A2|die Frage|la pregunta|Ich habe eine Frage|Tengo una pregunta
+B1|die Entscheidung|la decisión|Das ist deine Entscheidung|Es decisión tuya
+B1|der Grund|el motivo|Es gibt einen Grund|Hay un motivo
+B2|die Voraussetzung|el requisito|Das ist die Voraussetzung|Ese es el requisito
+B2|die Auswirkung|la repercusión|Die Auswirkungen sind groß|Las repercusiones son grandes
 `);
 const ADJECTIVES = parseWords(`
 A0|gut|bueno|Der Kaffee ist gut|El café está bueno
@@ -125,6 +137,42 @@ B2|zufällig|casual|Das war rein zufällig|Fue pura casualidad
 B2|umstritten|controvertido|Das Thema ist umstritten|El tema es controvertido
 B2|eindeutig|inequívoco|Die Antwort ist eindeutig|La respuesta es inequívoca
 B2|nachhaltig|sostenible|Das Projekt ist nachhaltig|El proyecto es sostenible
+A0|gelb|amarillo|Die Banane ist gelb|El plátano es amarillo
+A0|grün|verde|Der Salat ist grün|La lechuga es verde
+A0|schwarz|negro|Der Kaffee ist schwarz|El café es negro
+A0|weiß|blanco|Das Hemd ist weiß|La camisa es blanca
+A0|braun|marrón|Der Hund ist braun|El perro es marrón
+A0|satt|lleno, sin hambre|Ich bin satt|Estoy lleno
+A1|offen|abierto|Die Tür ist offen|La puerta está abierta
+A1|voll|lleno|Der Bus ist voll|El autobús está lleno
+A1|leer|vacío|Die Flasche ist leer|La botella está vacía
+A1|dick|gordo, grueso|Das Buch ist dick|El libro es gordo
+A1|dünn|delgado, fino|Das Papier ist dünn|El papel es fino
+A1|lang|largo|Der Film ist lang|La película es larga
+A1|kurz|corto|Der Rock ist kurz|La falda es corta
+A1|süß|dulce, mono|Der Kuchen ist süß|El pastel es dulce
+A1|scharf|picante, afilado|Die Soße ist scharf|La salsa es picante
+A2|nass|mojado|Die Schuhe sind nass|Los zapatos están mojados
+A2|trocken|seco|Das Handtuch ist trocken|La toalla está seca
+A2|hell|claro, luminoso|Die Wohnung ist hell|El piso es luminoso
+A2|dunkel|oscuro|Es ist schon dunkel|Ya es de noche
+A2|stark|fuerte|Der Wind ist stark|El viento es fuerte
+A2|schwach|débil, flojo|Der Kaffee ist schwach|El café está flojo
+A2|pünktlich|puntual|Der Zug ist pünktlich|El tren es puntual
+A2|fleißig|trabajador|Du bist aber fleißig!|¡Qué trabajador eres!
+A2|faul|vago, perezoso|Heute bin ich faul|Hoy estoy vago
+A2|lustig|gracioso|Der Film ist lustig|La película es graciosa
+A2|bequem|cómodo|Das Sofa ist bequem|El sofá es cómodo
+B1|höflich|educado|Sei bitte höflich|Sé educado, por favor
+B1|ehrlich|sincero|Sei ehrlich!|¡Sé sincero!
+B1|neugierig|curioso|Das Kind ist neugierig|El niño es curioso
+B1|geduldig|paciente|Die Lehrerin ist geduldig|La profesora es paciente
+B1|notwendig|necesario|Das ist nicht notwendig|No es necesario
+B1|gewöhnlich|habitual, corriente|Ein ganz gewöhnlicher Tag|Un día de lo más corriente
+B2|angemessen|adecuado|Der Preis ist angemessen|El precio es adecuado
+B2|vielfältig|variado|Das Angebot ist vielfältig|La oferta es variada
+B2|glaubwürdig|creíble|Der Zeuge ist glaubwürdig|El testigo es creíble
+B2|gründlich|minucioso|Er arbeitet gründlich|Trabaja a conciencia
 `);
 const DETERMINERS = parseWords(`
 A0|der|el, con masculinos|der Kaffee|el café
@@ -154,6 +202,9 @@ B1|solche|tales, así|solche Leute|gente así
 B2|des|del, con genitivo|am Ende des Jahres|al final del año
 B2|jeglicher|cualquier, todo tipo de|jeglicher Zweifel|cualquier duda
 B2|sämtliche|la totalidad de|sämtliche Unterlagen|la totalidad de los papeles
+B1|irgendein|algún, cualquiera|irgendein Buch|un libro cualquiera
+B1|solcher|semejante|solche Leute|gente así
+B2|derselbe|el mismo|derselbe Mann|el mismo hombre
 `);
 const PRONOUNS = parseWords(`
 A0|ich|yo|Ich bin Ana|Yo soy Ana
@@ -188,6 +239,9 @@ B1|womit|con qué|Womit schreibst du?|¿Con qué escribes?
 B2|derjenige|aquel, el|Derjenige, der fragt, lernt|El que pregunta aprende
 B2|meinesgleichen|la gente como yo|Hier bin ich unter meinesgleichen|Aquí estoy entre gente como yo
 B2|irgendjemand|alguien, quien sea|Irgendjemand muss es tun|Alguien tiene que hacerlo
+A2|alles|todo|Alles ist fertig|Todo está listo
+B1|irgendwas|algo, lo que sea|Sag irgendwas!|¡Di algo!
+B2|jener|aquel|dieser und jener|este y aquel
 `);
 const ADVERBS = parseWords(`
 A0|heute|hoy|Heute ist Montag|Hoy es lunes
@@ -225,6 +279,24 @@ B2|allerdings|eso sí, sin embargo|Es ist gut, allerdings teuer|Es bueno; eso s�
 B2|ohnehin|de todas formas|Ich muss ohnehin hin|Tengo que ir de todas formas
 B2|keineswegs|en absoluto|Das ist keineswegs sicher|No es seguro en absoluto
 B2|inzwischen|entretanto|Inzwischen geht es besser|Entretanto va mejor
+A0|dort|allí|Der Bus ist dort|El autobús está allí
+A1|oben|arriba|Das Bad ist oben|El baño está arriba
+A1|unten|abajo|Ich warte unten|Espero abajo
+A1|drinnen|dentro|Drinnen ist es warm|Dentro hace calor
+A1|geradeaus|todo recto|Gehen Sie geradeaus|Vaya todo recto
+A1|selten|rara vez|Er ruft selten an|Llama rara vez
+A1|allein|solo|Ich wohne allein|Vivo solo
+A2|plötzlich|de repente|Plötzlich war es dunkel|De repente se hizo de noche
+A2|endlich|por fin|Endlich Wochenende!|¡Por fin es fin de semana!
+A2|ungefähr|más o menos|Ungefähr zehn Euro|Unos diez euros
+A2|zuerst|primero|Zuerst esse ich|Primero como
+A2|überall|en todas partes|Überall liegt Schnee|Hay nieve por todas partes
+A2|vorgestern|anteayer|Vorgestern war Montag|Anteayer fue lunes
+A2|übermorgen|pasado mañana|Übermorgen habe ich frei|Pasado mañana libro
+B1|hoffentlich|ojalá, espero que|Hoffentlich regnet es nicht|Espero que no llueva
+B1|außerdem|además|Außerdem ist es billig|Además, es barato
+B1|sogar|incluso|Sogar mein Opa tanzt|Baila hasta mi abuelo
+B2|gewissermaßen|en cierto modo|Er ist gewissermaßen der Chef|En cierto modo es el jefe
 `);
 const PREPOSITIONS = parseWords(`
 A0|in|en, dentro de|Ich wohne in Bonn|Vivo en Bonn
@@ -258,6 +330,8 @@ B2|laut|según|laut Gesetz|según la ley
 B2|aufgrund|debido a|aufgrund des Streiks|debido a la huelga
 B2|hinsichtlich|respecto a|hinsichtlich der Kosten|respecto a los costes
 B2|mithilfe|mediante, con ayuda de|mithilfe einer App|con ayuda de una app
+A2|gegenüber|enfrente de|gegenüber der Schule|enfrente del colegio
+B2|anhand|a partir de, mediante|anhand eines Beispiels|mediante un ejemplo
 `);
 const CONJUNCTIONS = parseWords(`
 A0|und|y|Brot und Käse|pan y queso
@@ -281,6 +355,8 @@ B2|indem|cuando expresa el modo: haciendo|Man lernt, indem man spricht|Se aprend
 B2|sodass|de modo que|Es war laut, sodass ich ging|Había ruido, de modo que me fui
 B2|weder … noch|ni… ni…|weder warm noch kalt|ni caliente ni frío
 B2|zumal|sobre todo porque|Ich bleibe, zumal es regnet|Me quedo, sobre todo porque llueve
+B1|während|mientras|während ich koche|mientras cocino
+B1|solange|mientras, tanto tiempo como|solange es regnet|mientras llueva
 `);
 const INTERJECTIONS = parseWords(`
 A0|hallo|hola|Hallo, Eva!|¡Hola, Eva!
@@ -308,6 +384,8 @@ B2|von wegen|¡qué va!|Von wegen, er lügt!|¡Qué va, miente!
 B2|meine Güte|¡madre mía!|Meine Güte, wie teuer!|¡Madre mía, qué caro!
 B2|na also|¿ves?, por fin|Na also, es geht doch!|¿Ves? ¡Sí que funciona!
 B2|ach was|¡anda ya!|Ach was, das stimmt nicht|¡Anda ya, eso no es verdad!
+A1|achtung|¡cuidado!|Achtung, Stufe!|¡Cuidado, escalón!
+A1|super|¡genial!|Super, danke!|¡Genial, gracias!
 `);
 
 const all = themed(VOCAB_UNITS);

@@ -85,6 +85,22 @@ B2|a vantagem|la ventaja|Isso tem uma vantagem|Eso tiene una ventaja
 B2|a desvantagem|la desventaja|A desvantagem é o preço|La desventaja es el precio
 B2|a consequência|la consecuencia|Isso tem consequências|Eso tiene consecuencias
 B2|o contexto|el contexto|Depende do contexto|Depende del contexto
+A1|a casa|la casa|A casa é grande|La casa es grande
+A1|a cidade|la ciudad|A cidade é bonita|La ciudad es bonita
+A1|o fim de semana|el fin de semana|Bom fim de semana!|¡Buen fin de semana!
+A1|a manhã|la mañana|A manhã está fria|La mañana está fría
+A1|a tarde|la tarde|Passei a tarde em casa|Pasé la tarde en casa
+A2|a ajuda|la ayuda|Obrigado pela ajuda|Gracias por la ayuda
+A2|a conversa|la conversación|A conversa foi boa|La conversación estuvo bien
+A2|a resposta|la respuesta|Espero uma resposta|Espero una respuesta
+A2|a pergunta|la pregunta|Tenho uma pergunta|Tengo una pregunta
+B1|a decisão|la decisión|A decisão é tua|La decisión es tuya
+B1|o motivo|el motivo|Há um motivo|Hay un motivo
+B1|o sonho|el sueño|É o meu sonho|Es mi sueño
+B2|o requisito|el requisito|É um requisito|Es un requisito
+B2|o impacto|la repercusión, el impacto|O impacto é grande|El impacto es grande
+B2|o desafio|el desafío|É um grande desafio|Es un gran desafío
+B2|a escolha|la elección|Foi uma boa escolha|Fue una buena elección
 `);
 const ADJECTIVES = parseWords(`
 A0|bom|bueno|O café é bom|El café es bueno
@@ -125,6 +141,44 @@ B2|polémico|polémico|O tema é polémico|El tema es polémico
 B2|evidente|evidente|A resposta é evidente|La respuesta es evidente
 B2|sustentável|sostenible|O projeto é sustentável|El proyecto es sostenible
 B2|casual|casual|Foi um encontro casual|Fue un encuentro casual
+A0|amarelo|amarillo|A banana é amarela|El plátano es amarillo
+A0|verde|verde|A alface é verde|La lechuga es verde
+A0|preto|negro|O café é preto|El café es negro
+A0|branco|blanco|A camisa é branca|La camisa es blanca
+A0|castanho|marrón|O cão é castanho|El perro es marrón
+A0|cor de laranja|naranja|A bola é cor de laranja|La pelota es naranja
+A1|cheio|lleno|O autocarro está cheio|El autobús está lleno
+A1|vazio|vacío|A garrafa está vazia|La botella está vacía
+A1|barulhento|ruidoso|A rua é barulhenta|La calle es ruidosa
+A1|gordo|gordo|O gato é gordo|El gato es gordo
+A1|magro|delgado|Ele é magro|Es delgado
+A1|curto|corto|A saia é curta|La falda es corta
+A1|largo|ancho|A rua é larga|La calle es ancha
+A1|doce|dulce|O bolo é doce|El pastel es dulce
+A1|picante|picante|O molho é picante|La salsa es picante
+A1|fechado|cerrado|A loja está fechada|La tienda está cerrada
+A2|molhado|mojado|Os sapatos estão molhados|Los zapatos están mojados
+A2|seco|seco|A toalha está seca|La toalla está seca
+A2|claro|claro, luminoso|O quarto é claro|La habitación es luminosa
+A2|escuro|oscuro|Já está escuro|Ya está oscuro
+A2|forte|fuerte|O vento é forte|El viento es fuerte
+A2|fraco|débil, flojo|O café está fraco|El café está flojo
+A2|pontual|puntual|O comboio é pontual|El tren es puntual
+A2|trabalhador|trabajador|És tão trabalhador!|¡Qué trabajador eres!
+A2|preguiçoso|vago, perezoso|Hoje estou preguiçoso|Hoy estoy vago
+A2|engraçado|gracioso|O filme é engraçado|La película es graciosa
+A2|confortável|cómodo|O sofá é confortável|El sofá es cómodo
+B1|educado|educado|Sê educado, por favor|Sé educado, por favor
+B1|sincero|sincero|Sê sincero!|¡Sé sincero!
+B1|curioso|curioso|A menina é curiosa|La niña es curiosa
+B1|paciente|paciente|A professora é paciente|La profesora es paciente
+B1|necessário|necesario|Não é necessário|No es necesario
+B1|embaraçoso|embarazoso|Que situação embaraçosa!|¡Qué situación tan embarazosa!
+B1|zangado|enfadado|Ela está zangada|Está enfadada
+B2|adequado|adecuado|O preço é adequado|El precio es adecuado
+B2|variado|variado|A oferta é variada|La oferta es variada
+B2|credível|creíble|A testemunha é credível|El testigo es creíble
+B2|minucioso|minucioso|O trabalho é minucioso|El trabajo es minucioso
 `);
 const DETERMINERS = parseWords(`
 A0|o|el|o café|el café
@@ -157,6 +211,13 @@ B1|tal|tal, semejante|tal coisa|tal cosa
 B2|cujo|cuyo|o homem cujo carro ardeu|el hombre cuyo coche ardió
 B2|determinado|cierto, concreto|em determinado momento|en cierto momento
 B2|quantos|cuantos|todos quantos vieram|todos cuantos vinieron
+A1|muito|mucho|muito trabalho|mucho trabajo
+A1|pouco|poco|pouco tempo|poco tiempo
+A1|vosso|vuestro|o vosso cão|vuestro perro
+A2|todo|todo|todo o dia|todo el día
+A2|tanto|tanto|tanto barulho|tanto ruido
+B1|certo|cierto|um certo dia|cierto día
+B2|demasiado|demasiado|demasiada gente|demasiada gente
 `);
 const PRONOUNS = parseWords(`
 A0|eu|yo|Eu sou a Ana|Yo soy Ana
@@ -188,6 +249,14 @@ B1|a gente|nosotros, informal|A gente vai já|Nosotros vamos ya
 B2|o qual|el cual|o motivo pelo qual vim|el motivo por el cual vine
 B2|lho|se lo|Digo-lho amanhã|Se lo digo mañana
 B2|mo|me lo|Ela deu-mo ontem|Me lo dio ayer
+A1|mim|mí|Isto é para mim|Esto es para mí
+A1|ti|ti|Penso em ti|Pienso en ti
+A2|contigo|contigo|Vou contigo|Voy contigo
+A2|isso|eso|Isso é verdade|Eso es verdad
+A2|aquilo|aquello|O que é aquilo?|¿Qué es aquello?
+B1|outrem|otra persona|em nome de outrem|en nombre de otra persona
+B1|cada um|cada uno|Cada um paga o seu|Cada uno paga lo suyo
+B2|quem quer que|quienquiera que|quem quer que seja|quienquiera que sea
 `);
 const ADVERBS = parseWords(`
 A0|hoje|hoy|Hoje é domingo|Hoy es domingo
@@ -225,6 +294,30 @@ B2|entretanto|mientras tanto|Entretanto, faço o jantar|Mientras tanto, hago la 
 B2|aliás|es más, de hecho|Aliás, já o conheço|De hecho, ya lo conozco
 B2|de todo|en absoluto|Não gosto de todo|No me gusta en absoluto
 B2|sobretudo|sobre todo|Gosto sobretudo do mar|Me gusta sobre todo el mar
+A0|lá|allí, allá|O autocarro está lá|El autobús está allí
+A0|bem|bien|Estou bem|Estoy bien
+A0|mal|mal|Durmo mal|Duermo mal
+A1|em cima|arriba|O quarto é em cima|La habitación está arriba
+A1|em baixo|abajo|Espero em baixo|Espero abajo
+A1|lá dentro|dentro|Lá dentro está calor|Dentro hace calor
+A1|em frente|todo recto|Siga em frente|Siga todo recto
+A1|raramente|rara vez|Ele liga raramente|Llama rara vez
+A1|juntos|juntos|Comemos juntos|Comemos juntos
+A1|sozinho|solo|Moro sozinho|Vivo solo
+A2|de repente|de repente|De repente ficou escuro|De repente se hizo de noche
+A2|finalmente|por fin|Finalmente é fim de semana!|¡Por fin es fin de semana!
+A2|mais ou menos|más o menos|São mais ou menos dez euros|Son más o menos diez euros
+A2|primeiro|primero|Primeiro vou comer|Primero voy a comer
+A2|em todo o lado|en todas partes|Há neve em todo o lado|Hay nieve en todas partes
+A2|anteontem|anteayer|Anteontem foi segunda|Anteayer fue lunes
+A2|depressa|deprisa|Não fales tão depressa|No hables tan deprisa
+B1|além disso|además|Além disso, é barato|Además, es barato
+B1|até|incluso, hasta|Até o meu avô dança|Baila hasta mi abuelo
+B1|felizmente|por suerte|Felizmente não choveu|Por suerte no llovió
+B1|sinceramente|sinceramente|Sinceramente, não gosto|Sinceramente, no me gusta
+B2|de certo modo|en cierto modo|De certo modo é o chefe|En cierto modo es el jefe
+B2|designadamente|en concreto|Vários países, designadamente Espanha|Varios países, en concreto España
+B2|porventura|acaso, quizá|Sabe porventura a resposta?|¿Sabe acaso la respuesta?
 `);
 const PREPOSITIONS = parseWords(`
 A0|de|de|Sou de Vigo|Soy de Vigo
@@ -256,6 +349,17 @@ B2|segundo|según|segundo a lei|según la ley
 B2|devido a|debido a|devido à greve|debido a la huelga
 B2|perante|ante|perante o juiz|ante el juez
 B2|através de|a través de|através de uma aplicação|a través de una aplicación
+A1|dentro de|dentro de|dentro da caixa|dentro de la caja
+A1|em cima de|encima de|em cima da mesa|encima de la mesa
+A1|perto de|cerca de|perto de casa|cerca de casa
+A1|longe de|lejos de|longe do mar|lejos del mar
+A2|à volta de|alrededor de|à volta da mesa|alrededor de la mesa
+A2|antes de|antes de|antes do almoço|antes de comer
+A2|depois de|después de|depois das aulas|después de las clases
+B1|fora de|fuera de|fora de casa|fuera de casa
+B1|em relação a|en cuanto a|em relação ao preço|en cuanto al precio
+B2|mediante|mediante|mediante pagamento|previo pago
+B2|consoante|según|consoante o caso|según el caso
 `);
 const CONJUNCTIONS = parseWords(`
 A0|e|y|pão e queijo|pan y queso
@@ -278,6 +382,13 @@ B2|a não ser que|a no ser que|a não ser que venhas|a no ser que vengas
 B2|de modo que|de modo que|Havia barulho, de modo que saí|Había ruido, de modo que salí
 B2|no entanto|sin embargo|É caro; no entanto, é bom|Es caro; sin embargo, es bueno
 B2|portanto|por lo tanto|Está frio, portanto fico|Hace frío, por lo tanto me quedo
+B1|caso|en caso de que|caso chova|en caso de que llueva
+B1|sempre que|siempre que|sempre que posso|siempre que puedo
+B1|até que|hasta que|até que ele venha|hasta que venga
+B2|contudo|sin embargo|É caro; contudo, vale a pena|Es caro; sin embargo, vale la pena
+B2|visto que|dado que|visto que está a chover|dado que está lloviendo
+B2|ainda que|aunque|ainda que seja tarde|aunque sea tarde
+B2|quer … quer|tanto si … como si|quer chova, quer faça sol|tanto si llueve como si hace sol
 `);
 const INTERJECTIONS = parseWords(`
 A0|olá|hola|Olá, Eva!|¡Hola, Eva!
@@ -303,6 +414,14 @@ B2|qual quê|¡qué va!|Qual quê, é mentira!|¡Qué va, es mentira!
 B2|valha-me Deus|¡madre mía!|Valha-me Deus, que caro!|¡Madre mía, qué caro!
 B2|ora bem|bueno, a ver|Ora bem, vamos começar|Bueno, vamos a empezar
 B2|tomara|¡ojalá!|Tomara que seja verdade!|¡Ojalá sea verdad!
+A1|cuidado|¡cuidado!|Cuidado com o degrau!|¡Cuidado con el escalón!
+A1|ótimo|¡genial!|Ótimo, obrigado!|¡Genial, gracias!
+A1|então|¿y qué tal?, venga|Então, tudo bem?|Bueno, ¿qué tal?
+A2|que pena|¡qué pena!|Que pena, já fechou|Qué pena, ya ha cerrado
+A2|coitado|pobrecito|Coitado, está doente|Pobrecito, está enfermo
+B1|a sério|¿en serio?|A sério? Não acredito!|¿En serio? ¡No me lo creo!
+B2|paciência|qué se le va a hacer|Perdemos. Paciência!|Hemos perdido. ¡Qué se le va a hacer!
+B2|caramba|¡caramba!|Caramba, que caro!|¡Caramba, qué caro!
 `);
 
 const all = themed(VOCAB_UNITS);
