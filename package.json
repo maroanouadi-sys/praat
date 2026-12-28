@@ -35,6 +35,7 @@
     "android": "expo start --android",
     "ios": "expo start --ios",
     "web": "expo start --web",
+    "web:build": "node scripts/web.mjs",
     "test": "node scripts/test.mjs",
     "typecheck": "tsc --noEmit"
   },

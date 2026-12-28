@@ -23,6 +23,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   icon: `${app.assets}/icon.png`,
   ios: { ...config.ios, bundleIdentifier: `com.praatapp.${app.id}` },
   web: { ...config.web, favicon: `${app.assets}/favicon.png` },
+  // Carpeta de la web donde vive cada app. La pone scripts/web.mjs; en las apps instalables no hay ninguna.
+  experiments: { ...config.experiments, ...(process.env.WEB_BASE ? { baseUrl: process.env.WEB_BASE } : {}) },
   plugins: [
     ...(config.plugins ?? []),
     ['expo-splash-screen', { image: `${app.assets}/splash-icon.png`, imageWidth: 180, backgroundColor: app.color }],

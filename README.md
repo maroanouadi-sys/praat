@@ -59,7 +59,20 @@ Para probar el micrófono en Android, crea un APK instalable (requiere una cuent
 npx eas-cli@latest build --profile preview --platform android
 ```
 
-## Publicarla
+## Versión web
+
+Las tres apps se publican en GitHub Pages con una portada para elegir idioma: https://maroanouadi-sys.github.io/praat/
+
+La acción `.github/workflows/web.yml` la actualiza con cada cambio en `main`. La primera vez hay que activar
+Settings > Pages > Source > «GitHub Actions». Para construirla en tu ordenador, en `web-build/`:
+
+```bash
+npm run web:build
+```
+
+La portada y la página de error están en `web/`. Si cambias el nombre del repositorio, cambia también `SITE` en `scripts/web.mjs`.
+
+## Publicarla en las tiendas
 
 1. Decide el nombre y el identificador (`com.praatapp.neerlandes` en `app.config.ts`). **No se puede cambiar después de publicar.**
 2. Abre cuenta de desarrollador en Google Play (pago único) y en Apple (cuota anual).
