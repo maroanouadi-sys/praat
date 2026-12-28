@@ -36,7 +36,7 @@ export default function Sonidos() {
                     setWordIndex(0);
                   }}
                   style={[s.tile, on && { backgroundColor: C.delft }]}>
-                  <T bold size={21} color={on ? C.paper : C.ink} lang="nl">{x.letters}</T>
+                  <T bold center size={x.letters.length > 7 ? 15 : 21} color={on ? C.paper : C.ink} lang="nl">{x.letters}</T>
                 </Pressable>
               );
             })}
@@ -79,6 +79,6 @@ export default function Sonidos() {
 
 const s = StyleSheet.create({
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tile: { flexGrow: 1, flexBasis: '30%', minHeight: 56, borderRadius: 12, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' },
+  tile: { flexGrow: 1, flexBasis: '30%', minHeight: 56, paddingHorizontal: 6, paddingVertical: 6, borderRadius: 12, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' },
   word: { minHeight: 46, borderRadius: 23, borderWidth: 2, borderColor: C.line, paddingHorizontal: 18, justifyContent: 'center' },
 });

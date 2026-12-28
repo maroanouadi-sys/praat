@@ -20,5 +20,5 @@ export const info: Info = {
     B2: ['Debatir, conceder y rebatir con matices', 'Entender y usar toch, wel, hoor o eigenlijk', 'Negociar, presentar y resolver conflictos', 'Hablar de impuestos, política y matices de sabor'],
   },
   tutor: { variety: 'neerlandés estándar de Países Bajos', city: 'Utrecht', a2: 'perfectum, imperfectum', b2: 'toch, wel, hoor, eigenlijk' },
-  exam: 'En el móvil, ponlo en horizontal.',
+  exam: '',
 };

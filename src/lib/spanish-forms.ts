@@ -265,4 +265,6 @@ export const FORMS: Record<string, string> = {
   esforzar: 'esfuerzo,esforcé',
   forzar: 'fuerzo,forcé',
   sonreír: 'sonrío,sonreí,sonreía,sonreído,sonreiré',
+  arrepentir: 'arrepiento',
+  satisfacer: 'satisfago,satisfice,satisfacía,satisfecho,satisfaré',
 };

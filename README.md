@@ -2,6 +2,25 @@
 
 App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praat» significa «habla».
 
+## Tres apps, un solo código
+
+| App | Idioma | `APP_LANG` | Identificador | Curso |
+|---|---|---|---|---|
+| **Praat** | neerlandés | `nl` (por defecto) | `com.praatapp.neerlandes` | 84 lecciones, 458 verbos |
+| **Sprich** | alemán | `de` | `com.praatapp.aleman` | 45 lecciones, 256 verbos |
+| **Fala** | portugués de Portugal | `pt` | `com.praatapp.portugues` | 45 lecciones, 249 verbos |
+
+Cada idioma vive en `src/packs/xx`: frases, verbos, gramática, exámenes y reglas de conjugación. Las pantallas son comunes.
+En esos archivos, el campo `nl` significa siempre «texto en el idioma que se aprende». Para arrancar otra app:
+
+```bash
+APP_LANG=de npx expo start --clear
+```
+
+En Windows (cmd), escribe antes `set APP_LANG=de`. Con `eas build`, define `APP_LANG` como variable del perfil; cada app necesita su propio proyecto de EAS.
+
+Lo que sigue describe Praat.
+
 ## Qué hace
 
 - **Niveles**: A0, A1, A2, B1 y B2, con una prueba de nivel orientativa.
@@ -42,10 +61,10 @@ npx eas-cli@latest build --profile preview --platform android
 
 ## Publicarla
 
-1. Decide el nombre y el identificador (`com.praatapp.neerlandes` en `app.json`). **No se puede cambiar después de publicar.**
+1. Decide el nombre y el identificador (`com.praatapp.neerlandes` en `app.config.ts`). **No se puede cambiar después de publicar.**
 2. Abre cuenta de desarrollador en Google Play (pago único) y en Apple (cuota anual).
 3. Publica una política de privacidad en una web; ambas tiendas la piden. Usa `PRIVACY.md`.
-4. Haz que una persona nativa revise las frases de `src/data/`.
+4. Haz que una persona nativa revise las frases de `src/packs/`.
 5. Compila y envía:
 
 ```bash
@@ -60,14 +79,14 @@ npx eas-cli@latest submit --platform all
 
 | Ruta | Contenido |
 | --- | --- |
-| `src/data/course.ts` | Lecciones, frases y diálogos |
-| `src/data/vocab.ts` | Casas de vocabulario |
-| `src/data/exams.ts` | Simulacros y enlaces oficiales |
-| `src/data/classes.ts` | Tipos de palabras |
-| `src/data/idioms.ts` | Modismos |
-| `src/data/verbs.ts` | Lista de verbos |
-| `src/data/grammar.ts` | Tiempos y estructuras comparados |
-| `src/data/sounds.ts` | Guía de sonidos |
+| `src/packs/xx/course.ts` | Lecciones, frases y diálogos |
+| `src/packs/xx/vocab.ts` | Casas de vocabulario |
+| `src/packs/xx/exams.ts` | Simulacros y enlaces oficiales |
+| `src/packs/xx/classes.ts` | Tipos de palabras |
+| `src/packs/xx/idioms.ts` | Modismos |
+| `src/packs/xx/verbs.ts` | Lista de verbos |
+| `src/packs/xx/grammar.ts` | Tiempos y estructuras comparados |
+| `src/packs/xx/sounds.ts` | Guía de sonidos |
 | `src/lib/score.ts` | Compara lo dicho con la frase |
 | `src/lib/speech.ts` | Voz y micrófono |
 | `src/lib/srs.ts` | Repaso espaciado y racha |

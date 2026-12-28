@@ -32,7 +32,7 @@ export default function Practica() {
     );
   }
   return (
-    <View style={{ flex: 1, justifyContent: 'center', backgroundColor: '#FFD88A' }}>
+    <View style={{ flex: 1, justifyContent: 'center', backgroundColor: C.head }}>
       <Column style={{ gap: 16 }}>
         <T heading bold size={44} center>{right} de {round.questions.length}</T>
         <T center>{right / round.questions.length >= 0.8 ? 'Muy bien. Prueba con el siguiente nivel cuando quieras.' : idioms ? 'Repasa las fichas de modismos y vuelve a intentarlo.' : classes ? 'Repasa la lista y vuelve a intentarlo.' : 'Repasa las fichas de tiempos y vuelve a intentarlo.'}</T>
