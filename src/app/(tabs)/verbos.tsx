@@ -15,10 +15,11 @@ import { COURSE } from '../../data/course';
 import { STRUCTURES, TENSES, WORDS } from '../../data/grammar';
 import { IDIOMS } from '../../data/idioms';
 import { VERBS } from '../../data/verbs';
-import { nameOf, type Verb } from '../../lib/conjugate';
+import { chief, FILTERS, nameOf, type Verb } from '../../data/engine';
+import { info } from '../../data/info';
 import { LEVELS, type Level } from '../../lib/levels';
 import { useProgress } from '../../lib/progress';
-import { findVerbs, plain, type Filter } from '../../lib/search';
+import { findVerbs, plain } from '../../lib/search';
 import { C, F } from '../../lib/theme';
 
 type Tab = 'tiempos' | 'verbos' | 'frases' | 'palabras' | 'vocabulario' | 'modismos' | 'clases';
@@ -27,19 +28,6 @@ const TABS: { value: Tab; label: string }[] = [
   { value: 'clases', label: 'Tipos de palabras' }, { value: 'vocabulario', label: 'Vocabulario' }, { value: 'modismos', label: 'Modismos' }, { value: 'palabras', label: 'Comparar palabras' },
 ];
 const THEMES = COURSE.flatMap((u) => u.lessons.filter((l) => l.words).map((l) => ({ ...l, level: u.level })));
-const FILTERS: { value: Filter; label: string }[] = [
-  { value: 'todos', label: 'Todos' }, { value: 'regular', label: 'Regulares' }, { value: 'irregular', label: 'Irregulares' },
-  { value: 'modal', label: 'Modales' }, { value: 'separable', label: 'Separables' }, { value: 'reflexivo', label: 'Reflexivos' }, { value: 'zijn', label: 'Con zijn' },
-];
-const ABOUT: Record<Filter, string> = {
-  todos: 'Busca en español o en neerlandés, también por una forma conjugada: «ging», «gegeten».',
-  regular: 'Raíz + te o de, y ge- + raíz + t o d. Llevan t si el infinitivo sin -en acaba en una consonante de ’t kofschip (t, k, f, s, ch, p). Si no, d.',
-  irregular: 'Cambian la vocal, y el participio suele acabar en -en. Muchos siguen un patrón: schrijven, schreef, geschreven.',
-  modal: 'Llevan otro verbo en infinitivo al final, sin «te». Ik y hij tienen la misma forma.',
-  separable: 'El prefijo se va al final: opbellen, ik bel je op. En el participio, «ge» queda en medio.',
-  reflexivo: 'Llevan me, je, zich, ons, je, zich: ik vergis me. No siempre coinciden con los reflexivos del español.',
-  zijn: 'Forman el perfectum con zijn, siempre o cuando hay destino o cambio de estado.',
-};
 const KIND = { regular: 'regular', irregular: 'irregular', mixto: 'irregular mixto', modal: 'modal' };
 
 export default function Verbos() {
@@ -47,7 +35,7 @@ export default function Verbos() {
   const { rate, level } = useProgress();
   const [tab, setTab] = useState<Tab>('tiempos');
   const [shown, setShown] = useState<Level | 'todos'>('todos');
-  const [filter, setFilter] = useState<Filter>('todos');
+  const [filter, setFilter] = useState('todos');
   const [kind, setKind] = useState<WordClass>('sustantivo');
   const [text, setText] = useState('');
   const inLevel = <X extends { level: Level }>(list: X[]) => (shown === 'todos' ? list : list.filter((x) => x.level === shown));
@@ -67,7 +55,7 @@ export default function Verbos() {
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
-          <T heading bold size={34}>Español y neerlandés</T>
+          <T heading bold size={34}>Español y {info.name}</T>
           <Button tone="white" icon="barbell" label={`Practicar ${practice.label} hasta ${target}`}
             onPress={() => router.push(`/practica?nivel=${target}${practice.query}`)} />
           {tab === 'clases' && <Button tone="white" icon="shuffle" label="¿Qué tipo de palabra es?" onPress={() => router.push(`/practica?nivel=${target}&tipo=clases`)} />}
@@ -79,13 +67,13 @@ export default function Verbos() {
         {tab === 'clases' && (
           <>
             <Chips value={kind} onChange={(k) => { setKind(k); setText(''); }} options={CLASSES.map((k) => ({ value: k, label: CLASS_INFO[k].title }))} />
-            <Search value={text} onChange={setText} label="Buscar una palabra" hint="en español o neerlandés" />
+            <Search value={text} onChange={setText} label="Buscar una palabra" hint={`en español o ${info.name}`} />
             <WordClasses key={`${kind}${shown}`} kind={kind} words={byClass} rate={rate} />
           </>
         )}
         {(tab === 'vocabulario' || tab === 'modismos') && (
           <>
-            <Search value={text} onChange={setText} label={tab === 'modismos' ? 'Buscar un modismo' : 'Buscar una palabra'} hint={tab === 'modismos' ? 'gato, kat…' : 'manzana, appel…'} />
+            <Search value={text} onChange={setText} label={tab === 'modismos' ? 'Buscar un modismo' : 'Buscar una palabra'} hint={tab === 'modismos' ? info.hints.idiom : info.hints.word} />
             <View>
               {tab === 'vocabulario'
                 ? themes.map((l) => <ThemeWords key={l.id} lesson={l} level={l.level} rate={rate} forceOpen={!!found} />)
@@ -101,9 +89,9 @@ export default function Verbos() {
         )}
         {tab === 'verbos' && (
           <>
-            <Search value={text} onChange={setText} label="Buscar un verbo" hint="ir, gaan, ging…" />
+            <Search value={text} onChange={setText} label="Buscar un verbo" hint={info.hints.verb} />
             <Chips value={filter} onChange={setFilter} options={FILTERS} />
-            <T color={C.soft} size={15}>{ABOUT[filter]}</T>
+            <T color={C.soft} size={15}>{FILTERS.find((f) => f.value === filter)!.about}</T>
             <View>
               {LEVELS.map((l) => {
                 const group = verbs.filter((v) => v.level === l);
@@ -143,7 +131,7 @@ const VerbRow = memo(function VerbRow({ v }: { v: Verb }) {
           style={{ paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={{ flex: 1 }}>
         <T><T bold size={18} lang="nl">{nameOf(v)}</T>  {v.es}</T>
-        <T size={15} color={C.soft} lang="nl">{v.pastSg}{v.prefix ? ` ${v.prefix}` : ''} · {v.part}</T>
+        <T size={15} color={C.soft} lang="nl">{chief(v)}</T>
           </View>
           <View style={{ borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4, backgroundColor: v.kind === 'regular' ? C.okBg : C.almostBg }}>
         <T medium size={13} color={v.kind === 'regular' ? C.ok : C.almost}>{KIND[v.kind]}</T>

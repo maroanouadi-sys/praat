@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { Pressable, View } from 'react-native';
 
 import type { Topic } from '../data/grammar';
+import { info } from '../data/info';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
 import { T } from './ui';
@@ -20,7 +21,7 @@ export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
         </View>
         <View style={{ flexDirection: 'row', gap: 10 }}>
           <Side label="Español" text={topic.es} bg="#FFE9D9" />
-          <Side label="Neerlandés" text={topic.nl} bg={C.mist} strong />
+          <Side label={info.Name} text={topic.nl} bg={C.mist} strong />
         </View>
       </Pressable>
       {open && (

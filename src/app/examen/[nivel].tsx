@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Linking, Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { info } from '../../data/info';
 import { OpenAnswer } from '../../components/OpenAnswer';
 import { PlayButtons } from '../../components/SpeakPad';
 import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
@@ -67,7 +68,7 @@ export default function Examen() {
           <Column style={{ gap: 14 }}>
             <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={leave} /></View>
             <T heading bold size={34}>Examen de {level}</T>
-            <T>Simulacro de Praat: 20 preguntas en cuatro partes. Apruebas con un {EXAM_PASS * 100} % en cada una.</T>
+            <T>Simulacro de {info.app}: 20 preguntas en cuatro partes. Apruebas con un {EXAM_PASS * 100} % en cada una.</T>
             {best !== undefined && <T medium>{best >= EXAM_PASS ? 'Ya lo has aprobado.' : 'Aún no lo has aprobado.'} Tu parte más floja: {Math.round(best * 100)} %.</T>}
             <Button tone="white" icon="school" label={best === undefined ? 'Empezar el simulacro' : 'Repetir el simulacro'} onPress={start} />
           </Column>

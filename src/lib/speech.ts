@@ -2,9 +2,10 @@ import * as Speech from 'expo-speech';
 import { AppState } from 'react-native';
 
 import { cloudVoice } from './brain';
+import { info } from '../data/info';
 import { recognizer } from './recognizer';
 
-const LANG = 'nl-NL';
+const LANG = info.lang;
 /** Algunos sistemas no avisan nunca si el reconocedor se cuelga. */
 const MAX_LISTEN_MS = 12_000;
 let voice: string | undefined;
@@ -13,16 +14,16 @@ export const setLocalOnly = (on: boolean) => {
   localOnly = on;
 };
 
-/** Busca una voz neerlandesa. Devuelve false si el dispositivo no tiene ninguna. */
+/** Busca una voz del idioma. Devuelve false si el dispositivo no tiene ninguna. */
 export async function loadVoice(): Promise<boolean> {
   // En web y en algunos Android la lista llega vacía la primera vez.
   for (let attempt = 0; attempt < 4; attempt++) {
     const voices = await Speech.getAvailableVoicesAsync().catch(() => []);
-    const dutch = voices.filter((v) => v.language.replace('_', '-').toLowerCase().startsWith('nl'));
-    if (dutch.length) {
+    const mine = voices.filter((v) => v.language.replace('_', '-').toLowerCase().startsWith(info.base));
+    if (mine.length) {
       const rank = (v: Speech.Voice) =>
         (v.language.replace('_', '-') === LANG ? 2 : 0) + (v.quality === Speech.VoiceQuality.Enhanced ? 1 : 0);
-      voice = dutch.sort((a, b) => rank(b) - rank(a))[0].identifier;
+      voice = mine.sort((a, b) => rank(b) - rank(a))[0].identifier;
       return true;
     }
     if (voices.length) return false;
@@ -35,13 +36,13 @@ export function say(text: string, rate = 0.9) {
   hush();
   const mine = ++turn;
   if (voice) return Speech.speak(text, { language: LANG, voice, rate });
-  // Sin voz neerlandesa en el dispositivo, la vista previa puede usar la de Claude.
+  // Sin voz del idioma en el dispositivo, la vista previa puede usar la de Claude.
   cloudVoice().then((cloud) => {
     if (mine !== turn) return;
     const local = () => mine === turn && Speech.speak(text, { language: LANG, rate });
     if (!cloud) return void local();
     stopCloud = cloud.stop;
-    cloud.speak(text, { language: 'nl', rate: Math.max(0.7, rate) }).catch((e: { code?: string }) => {
+    cloud.speak(text, { language: info.base, rate: Math.max(0.7, rate) }).catch((e: { code?: string }) => {
       if (['not_granted', 'unsupported', 'rate_limited', 'busy'].includes(e?.code ?? '')) local();
     });
   });

@@ -1,3 +1,5 @@
+import { info } from '../data/info.ts';
+
 /** Compara lo que ha entendido el reconocedor con la frase objetivo, palabra por palabra. */
 export type WordResult = { word: string; state: 'bien' | 'casi' | 'falta' };
 export type Score = { value: number; words: WordResult[] };
@@ -5,29 +7,20 @@ export type Score = { value: number; words: WordResult[] };
 export const PASS = 0.8;
 export const ALMOST = 0.5;
 
-// Los reconocedores suelen devolver cifras ("10 uur"), así que las pasamos a palabras.
-const NUMBERS: Record<string, string> = {
-  '1': 'een', '2': 'twee', '3': 'drie', '4': 'vier', '5': 'vijf', '6': 'zes', '7': 'zeven',
-  '8': 'acht', '9': 'negen', '10': 'tien', '11': 'elf', '12': 'twaalf', '30': 'dertig', '0': 'nul', '06': 'nul zes', '€5': 'vijf euro',
-  '7:30': 'half acht', '07:30': 'half acht', '9:00': 'negen uur', '09:00': 'negen uur', '10:00': 'tien uur',
-};
-
 export function normalize(text: string): string[] {
-  return text
+  const flat = text
     .toLowerCase()
+    .replace(/ß/g, 'ss')
     .split(/\s+/)
     .map((t) => {
       const bare = t.replace(/[.,!?]+$/, '');
-      return NUMBERS[bare.replace('.', ':')] ?? bare;
+      return info.numbers[bare.replace('.', ':')] ?? bare;
     })
     .join(' ')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, '')
-    // «negen uur uur»: la hora en cifras ya incluye «uur».
-    .replace(/\buur uur\b/g, 'uur')
-    .split(/\s+/)
-    .filter(Boolean);
+    .replace(/[^a-z0-9\s]/g, '');
+  return info.tidy(flat).split(/\s+/).filter(Boolean);
 }
 
 export function distance(a: string, b: string): number {
@@ -51,7 +44,7 @@ function scoreOne(target: string, heard: string): Score {
   const n = want.length;
   const m = got.length;
 
-  // El neerlandés une palabras y los reconocedores las separan («goede morgen»):
+  // El neerlandés y el alemán unen palabras y los reconocedores las separan («goede morgen»):
   // si junto suena casi igual, vale.
   if (m !== n) {
     const joined = similarity(want.join(''), got.join(''));
