@@ -10,5 +10,6 @@ Las tres apps comparten código y funcionan igual. Donde pone «Praat», vale ta
 - **Modo privado.** Actívalo en Ajustes para que el reconocimiento se haga solo dentro del móvil. Necesita el idioma descargado.
 - **Conversación con IA (prototipo).** Solo existe en la vista previa de Claude, no en la app instalable. Lo que dices se convierte en texto y se envía a Claude, con la cuenta de quien la abre. Praat no guarda la conversación. No des datos personales.
 - **Sin internet.** Las versiones publicadas para Android no piden permiso de internet.
+- **Versión web.** Tu progreso se guarda solo en tu navegador y se borra al borrar los datos del sitio. La corrección de voz usa el reconocimiento del navegador, que puede enviar el audio a su fabricante. La web está alojada en GitHub Pages: GitHub recibe tu dirección IP al cargarla, según su propia política.
 
-Contacto: _añade aquí un correo antes de publicar_.
+Contacto: https://github.com/maroanouadi-sys/praat/issues. Es público: no escribas ahí datos personales. _Añade un correo antes de publicar en las tiendas._
