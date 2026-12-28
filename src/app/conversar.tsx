@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { info } from '../data/info';
 import { Button, Column, IconButton, T, TextLink } from '../components/ui';
 import { problemText, useBrain } from '../lib/brain';
 import { useProgress } from '../lib/progress';
@@ -89,7 +90,7 @@ export default function Conversar() {
         if (p === 'sin-voz') return setProblem('No te he oído. Prueba otra vez.');
         if (p === 'red' || p === 'otro') return setProblem('El micrófono ha fallado. Prueba otra vez o escribe.');
         setMic(false);
-        setProblem('Aquí no puedo usar el micrófono. Escribe, o usa el dictado de tu teclado en neerlandés.');
+        setProblem(`Aquí no puedo usar el micrófono. Escribe, o usa el dictado de tu teclado en ${info.name}.`);
       },
     }, 30_000);
   };
@@ -129,8 +130,8 @@ export default function Conversar() {
         <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 28 }}>
           <Column style={{ gap: 16 }}>
             <T heading bold size={34}>Habla con la IA</T>
-            <T>Conversa en neerlandés en una situación real. Al terminar verás tus errores más útiles, explicados en español.</T>
-            {!brain && <T color={C.bad}>La IA no está disponible aquí. Abre la vista previa de Praat con tu cuenta de Claude.</T>}
+            <T>Conversa en {info.name} en una situación real. Al terminar verás tus errores más útiles, explicados en español.</T>
+            {!brain && <T color={C.bad}>La IA no está disponible aquí. Abre la vista previa de {info.app} con tu cuenta de Claude.</T>}
             {SCENES.map((s) => (
               <Pressable key={s.id} accessibilityRole="button" accessibilityLabel={`${s.title}. ${s.goal}`} disabled={!brain} onPress={() => begin(s)}
                 style={({ pressed }) => [css.scene, !brain && { opacity: 0.4 }, pressed && { opacity: 0.75 }]}>
@@ -143,7 +144,7 @@ export default function Conversar() {
             ))}
             <T size={15} color={C.soft}>
               Lo que dices se convierte en texto y se envía a Claude para responderte. No des datos personales. La IA puede
-              equivocarse y no oye tu acento. Praat no guarda la conversación.
+              equivocarse y no oye tu acento. {info.app} no guarda la conversación.
             </T>
           </Column>
         </ScrollView>
@@ -216,7 +217,7 @@ export default function Conversar() {
             <>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
                 <TextInput value={text} onChangeText={setText} editable={!listening} maxLength={MAX_TEXT} onSubmitEditing={() => send(text)} submitBehavior="submit"
-                  placeholder={listening ? 'Te escucho…' : mic ? 'Habla o escribe' : 'Escribe en neerlandés'} placeholderTextColor={C.soft} accessibilityLabel="Tu respuesta en neerlandés"
+                  placeholder={listening ? 'Te escucho…' : mic ? 'Habla o escribe' : `Escribe en ${info.name}`} placeholderTextColor={C.soft} accessibilityLabel={`Tu respuesta en ${info.name}`}
                   autoCorrect={false} style={css.input} />
                 {text && !listening ? (
                   <Round icon="send" label="Enviar" onPress={() => send(text)} disabled={!!busy || !reply} />

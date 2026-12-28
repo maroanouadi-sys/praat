@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Platform, Pressable, ScrollView, Share, Switch, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { info } from '../../data/info';
 import { Button, Column, T, TextLink } from '../../components/ui';
 import { useProgress } from '../../lib/progress';
 import { canListen, loadVoice, say } from '../../lib/speech';
@@ -32,7 +33,7 @@ export default function Ajustes() {
       <Column style={{ gap: 28 }}>
         <View style={{ gap: 6 }}>
           <T heading bold size={34}>Ajustes</T>
-          <T color={C.soft}>Has dicho {spoken} {spoken === 1 ? 'frase' : 'frases'} en neerlandés.</T>
+          <T color={C.soft}>Has dicho {spoken} {spoken === 1 ? 'frase' : 'frases'} en {info.name}.</T>
         </View>
 
         <View style={{ gap: 12 }}>
@@ -47,7 +48,7 @@ export default function Ajustes() {
                   accessibilityState={{ selected: on }}
                   onPress={() => {
                     setRate(r.value);
-                    say('Hoe gaat het?', r.value);
+                    say(info.hello, r.value);
                   }}
                   style={{ flex: 1, minHeight: 50, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: on ? C.delft : C.mist }}>
                   <T medium size={15} color={on ? C.paper : C.ink}>{r.label}</T>
@@ -68,9 +69,9 @@ export default function Ajustes() {
         <View style={{ gap: 8 }}>
           <T heading bold size={20}>Tu dispositivo</T>
           <T>
-            {voice === null ? 'Buscando una voz neerlandesa…'
-              : voice ? 'Voz neerlandesa: instalada.'
-              : 'No encuentro una voz neerlandesa. Instálala en los ajustes del móvil, en «Texto a voz» (Android) o «Contenido leído» (iPhone).'}
+            {voice === null ? `Buscando una ${info.voice}…`
+              : voice ? `V${info.voice.slice(1)}: instalada.`
+              : `No encuentro una ${info.voice}. Instálala en los ajustes del móvil, en «Texto a voz» (Android) o «Contenido leído» (iPhone).`}
           </T>
           <T>
             {canListen()
@@ -82,7 +83,7 @@ export default function Ajustes() {
         <View style={{ gap: 8 }}>
           <T heading bold size={20}>Privacidad</T>
           <T>
-            Praat es gratis y libre: sin anuncios, sin cuentas, sin rastreo y con el código abierto. Tu progreso se guarda
+            {info.app} es gratis y libre: sin anuncios, sin cuentas, sin rastreo y con el código abierto. Tu progreso se guarda
             solo en este dispositivo y tus grabaciones no se guardan en ningún sitio.
           </T>
           <T>
@@ -92,7 +93,7 @@ export default function Ajustes() {
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 50 }}>
             <View style={{ flex: 1 }}>
               <T medium>Modo privado</T>
-              <T size={15} color={C.soft}>Necesita el neerlandés descargado en el móvil.</T>
+              <T size={15} color={C.soft}>Necesita el {info.name} descargado en el móvil.</T>
             </View>
             <Switch accessibilityLabel="Modo privado" value={localOnly} onValueChange={setPrivate} trackColor={{ true: C.delft, false: C.line }} thumbColor={C.paper} />
           </View>

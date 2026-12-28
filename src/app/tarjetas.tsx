@@ -4,6 +4,7 @@ import { useMemo, useState } from 'react';
 import { FlatList, Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { info } from '../data/info';
 import { Chips } from '../components/Chips';
 import { Button, Column, IconButton, T, TextLink } from '../components/ui';
 import { COURSE, type Phrase } from '../data/course';
@@ -47,7 +48,7 @@ export default function Tarjetas() {
             <Chips stretch value={level} onChange={setLevel} options={[{ value: 'todo', label: 'Todo' }, ...LEVELS.map((l) => ({ value: l, label: l }))]} />
             <Chips value={kind} onChange={setKind} options={[{ value: 'todo', label: 'Todas' }, { value: 'palabras', label: 'Palabras' }, { value: 'frases', label: 'Frases' }]} />
             <View style={{ alignItems: 'flex-start', marginLeft: -8 }}>
-              <TextLink label={spanishFirst ? 'Ver primero el neerlandés' : 'Ver primero el español'} onPress={() => setSpanishFirst(!spanishFirst)} />
+              <TextLink label={spanishFirst ? `Ver primero el ${info.name}` : 'Ver primero el español'} onPress={() => setSpanishFirst(!spanishFirst)} />
             </View>
           </Column>
         </View>
@@ -65,21 +66,21 @@ export default function Tarjetas() {
 
 function Card({ phrase, level, spanishFirst, onSay, auto }: { phrase: Phrase; level: Level; spanishFirst: boolean; onSay: () => void; auto: boolean }) {
   const [turned, setTurned] = useState(false);
-  const dutch = turned === spanishFirst;
-  const text = dutch ? phrase.nl : phrase.es;
+  const front = turned === spanishFirst;
+  const text = front ? phrase.nl : phrase.es;
   const turn = () => {
     setTurned(!turned);
-    if (!dutch && auto) onSay();
+    if (!front && auto) onSay();
   };
   return (
-    <View style={{ flex: 1, maxWidth: '50%', minHeight: 140, borderRadius: 18, backgroundColor: dutch ? C.delft : TINT[level] }}>
+    <View style={{ flex: 1, maxWidth: '50%', minHeight: 140, borderRadius: 18, backgroundColor: front ? C.delft : TINT[level] }}>
       <Pressable accessibilityRole="button" accessibilityLabel={`${text}. Girar tarjeta`} onPress={turn} style={{ flex: 1, padding: 14, paddingBottom: 48, justifyContent: 'center' }}>
-        <T medium center size={text.length > 28 ? 15 : 18} color={dutch ? C.paper : C.ink} lang={dutch ? 'nl' : undefined}>{text}</T>
+        <T medium center size={text.length > 28 ? 15 : 18} color={front ? C.paper : C.ink} lang={front ? 'nl' : undefined}>{text}</T>
       </Pressable>
       <View pointerEvents="box-none" style={{ position: 'absolute', left: 14, right: 4, bottom: 4, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' }}>
-        <T size={14} medium color={dutch ? '#D8E1F7' : C.soft}>{level}</T>
+        <T size={14} medium color={front ? '#D8E1F7' : C.soft}>{level}</T>
         <Pressable accessibilityRole="button" accessibilityLabel={`Escuchar ${phrase.nl}`} onPress={onSay} style={{ width: 44, height: 44, alignItems: 'center', justifyContent: 'center' }}>
-          <Ionicons name="volume-high" size={20} color={dutch ? C.paper : C.delft} />
+          <Ionicons name="volume-high" size={20} color={front ? C.paper : C.delft} />
         </Pressable>
       </View>
     </View>

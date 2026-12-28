@@ -5,13 +5,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { PlayButtons } from '../../components/SpeakPad';
 import { Button, Column, IconButton, T } from '../../components/ui';
 import { VERBS } from '../../data/verbs';
-import { imperative, isKofschip, nameOf, tenses } from '../../lib/conjugate';
+import { chief, explain, extra, imperative, nameOf, spoken, tenses, WHO } from '../../data/engine';
+import { info } from '../../data/info';
 import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
 import { C } from '../../lib/theme';
 
-const WHO: Record<string, string> = { ik: 'yo', jij: 'tú', 'hij / zij': 'él / ella', wij: 'nosotros', jullie: 'vosotros', zij: 'ellos', het: 'impersonal' };
-const AUX = { hebben: 'hebben', zijn: 'zijn', beide: 'hebben o zijn' };
 
 export default function Verbo() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -30,8 +29,6 @@ export default function Verbo() {
   }
 
   const regular = v.kind === 'regular';
-  const base = v.inf.slice(v.prefix.length);
-  const root = base.replace(/en$/, '');
   const order = imperative(v);
   const same = v.pattern && !['único', 'modal', 'mixto'].includes(v.pattern) ? VERBS.filter((x) => x.pattern === v.pattern && x.id !== v.id) : [];
 
@@ -42,22 +39,16 @@ export default function Verbo() {
           <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
           <T heading bold size={40} lang="nl">{nameOf(v)}</T>
           <T size={19}>{v.es} · {v.level}</T>
-          <PlayButtons light text={`${nameOf(v)}. ${v.pastSg}. ${v.part}`} rate={rate} />
+          <PlayButtons light text={spoken(v)} rate={rate} />
         </Column>
       </View>
       <Column style={{ paddingTop: 20, gap: 20 }}>
         <View style={{ flexDirection: 'row', gap: 10 }}>
-          <Fact label="En neerlandés" value={regular ? 'Regular' : v.kind === 'modal' ? 'Modal, irregular' : 'Irregular'} good={regular} />
+          <Fact label={`En ${info.name}`} value={regular ? 'Regular' : v.kind === 'modal' ? 'Modal, irregular' : 'Irregular'} good={regular} />
           <Fact label="En español" value={v.spanish.irregular ? 'Irregular' : 'Regular'} good={!v.spanish.irregular} />
         </View>
         <T>
-          {regular
-            ? `Raíz «${root}-»: ${isKofschip(base) ? 'acaba en consonante de ’t kofschip, así que lleva t.' : 'no acaba en consonante de ’t kofschip, así que lleva d.'}`
-            : v.kind === 'mixto' ? 'Mezcla formas regulares e irregulares.'
-            : v.kind === 'modal' ? 'Se usa con otro infinitivo al final de la frase.'
-            : v.pattern === 'único' ? 'No sigue un patrón: apréndelo de memoria.'
-            : `Patrón: ${v.pattern}.`}
-          {` Auxiliar: ${AUX[v.aux]}.`}{v.impersonal ? ' Solo se usa en tercera persona.' : ''}
+          {explain(v)}
         </T>
         {v.note && <View style={{ backgroundColor: '#FFE9D9', borderRadius: 14, padding: 16 }}><T>{v.note}</T></View>}
 
@@ -78,14 +69,14 @@ export default function Verbo() {
             </View>
           </View>
         ))}
-        {v.kind === 'modal' && <T color={C.soft}>Con otro verbo, el perfectum usa dos infinitivos: «ik heb {v.inf} werken».</T>}
+        {extra(v) && <T color={C.soft}>{extra(v)}</T>}
         {order && <T>Imperativo: <T bold lang="nl">{order}!</T></T>}
         {same.length > 0 && (
           <View style={{ gap: 8 }}>
             <T heading bold size={20}>Siguen el mismo patrón</T>
             {same.map((x) => (
               <Pressable key={x.id} accessibilityRole="button" onPress={() => router.push(`/verbo/${x.id}`)} style={{ minHeight: 44, justifyContent: 'center' }}>
-                <T lang="nl"><T medium color={C.delft}>{nameOf(x)}</T>, {x.pastSg}, {x.part} · {x.es}</T>
+                <T lang="nl"><T medium color={C.delft}>{nameOf(x)}</T> · {chief(x)} · {x.es}</T>
               </Pressable>
             ))}
           </View>

@@ -1,4 +1,5 @@
 import type { Level } from '../lib/levels.ts';
+import type { LevelQuestion } from './types.ts';
 
 export type Pair = { es: string; nl: string };
 /** `wrong` es el calco típico del español; `right`, lo correcto. */
@@ -12,3 +13,6 @@ export type Topic = {
 
 export const p = (es: string, nl: string): Pair => ({ es, nl });
 export const m = (wrong: string, right: string, es: string): Mistake => ({ wrong, right, es });
+
+/** Pregunta de la prueba de nivel. */
+export const placement = (level: Level, ask: string, answer: string, wrong: [string, string], why: string): LevelQuestion => ({ level, ask, answer, options: [answer, ...wrong], why });

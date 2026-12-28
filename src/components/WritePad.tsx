@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
 import { TextInput, View } from 'react-native';
 
+import { info } from '../data/info';
 import { ALMOST, PASS, score, type Score } from '../lib/score';
 import { C, F } from '../lib/theme';
 import { Button, T, TextLink } from './ui';
@@ -33,9 +34,9 @@ export function WritePad({ target, onResult, onSpeak }: { target: string; onResu
         onSubmitEditing={check}
         submitBehavior="submit"
         returnKeyType="done"
-        placeholder="Escríbelo en neerlandés"
+        placeholder={`Escríbelo en ${info.name}`}
         placeholderTextColor={C.soft}
-        accessibilityLabel="Escríbelo en neerlandés"
+        accessibilityLabel={`Escríbelo en ${info.name}`}
         autoCorrect={false}
         autoCapitalize="none"
         spellCheck={false}

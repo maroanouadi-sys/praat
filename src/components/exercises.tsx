@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import type { Phrase } from '../data/course';
+import { info } from '../data/info';
 import { isOrderRight, type Exercise } from '../lib/exercises';
 import { useProgress } from '../lib/progress';
 import { say } from '../lib/speech';
@@ -50,7 +51,7 @@ export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
   return (
     <View style={s.fill}>
       <View style={{ gap: 16 }}>
-        <T color={C.soft} medium>{quiet ? 'Escríbelo en neerlandés' : 'Dilo en neerlandés'}</T>
+        <T color={C.soft} medium>{quiet ? `Escríbelo en ${info.name}` : `Dilo en ${info.name}`}</T>
         <T heading bold size={34}>{phrase.es}</T>
         {shown || done ? (
           <View style={{ gap: 12 }}>

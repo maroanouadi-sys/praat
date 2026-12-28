@@ -1,22 +1,21 @@
-import type { Verb } from './conjugate.ts';
+import { info } from '../data/info.ts';
+import type { Spanish } from './spanish.ts';
+
+type Verb = { inf: string; es: string; spanish: Spanish };
 
 /** Verbos que en la práctica solo tienen sentido con una cosa como sujeto: «cuesta», «sabe bien». */
-const THINGS = ['kosten', 'smaken'];
-export const isThing = (v: Verb) => THINGS.includes(v.inf);
+export const isThing = (v: Verb) => info.things.includes(v.inf);
 
-/** Presente irregular: él y nosotros. El resto sale de la forma «yo». */
+/** Familias irregulares: valen también para sus compuestos (mantener, proponer). Presente: él, nosotros. */
 const PRES: Record<string, [string, string]> = {
-  ser: ['es', 'somos'], tener: ['tiene', 'tenemos'], ir: ['va', 'vamos'], venir: ['viene', 'venimos'], hacer: ['hace', 'hacemos'],
-  dar: ['da', 'damos'], ver: ['ve', 'vemos'], estar: ['está', 'estamos'], decir: ['dice', 'decimos'], saber: ['sabe', 'sabemos'],
-  conocer: ['conoce', 'conocemos'], poner: ['pone', 'ponemos'], oír: ['oye', 'oímos'], conducir: ['conduce', 'conducimos'],
+  ser: ['es', 'somos'], ir: ['va', 'vamos'], dar: ['da', 'damos'], ver: ['ve', 'vemos'], estar: ['está', 'estamos'], 'oír': ['oye', 'oímos'], haber: ['ha', 'hemos'],
 };
-/** Indefinido irregular: él y nosotros. */
+const PRES_FAMILY: [RegExp, string][] = [
+  [/tener$/, 'tiene'], [/venir$/, 'viene'], [/decir$/, 'dice'], [/(hacer|poner|traer|caer|valer|salir|saber|caber)$/, ''], [/(cer|cir)$/, ''],
+];
+/** Indefinido irregular: él y nosotros. El resto sale por reglas. */
 const PRET: Record<string, [string, string]> = {
-  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], tener: ['tuvo', 'tuvimos'], venir: ['vino', 'vinimos'], hacer: ['hizo', 'hicimos'],
-  dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], estar: ['estuvo', 'estuvimos'], decir: ['dijo', 'dijimos'], saber: ['supo', 'supimos'],
-  poner: ['puso', 'pusimos'], poder: ['pudo', 'pudimos'], querer: ['quiso', 'quisimos'], oír: ['oyó', 'oímos'], leer: ['leyó', 'leímos'],
-  conducir: ['condujo', 'condujimos'], dormir: ['durmió', 'dormimos'], pedir: ['pidió', 'pedimos'], repetir: ['repitió', 'repetimos'],
-  servir: ['sirvió', 'servimos'], seguir: ['siguió', 'seguimos'],
+  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], 'reír': ['rio', 'reímos'], 'sonreír': ['sonrió', 'sonreímos'],
 };
 const WHO = ['yo', 'él', 'nosotros'];
 const SELF = ['me', 'se', 'nos'];
@@ -24,7 +23,7 @@ const LE = ['me', 'le', 'nos'];
 
 type Person = 0 | 1 | 2;
 
-/** Lo que significa una forma en español: «él trabajaba» o «él trabajó». Persona: 0 ik, 1 hij, 2 wij. */
+/** Lo que significa una forma en español: «él trabajaba» o «él trabajó». Persona: 0 yo, 1 él, 2 nosotros. */
 export function meaning(v: Verb, past: boolean, person: Person): string[] {
   const s = v.spanish;
   const quote = (f: string) => `«${f}»`;
@@ -44,6 +43,9 @@ export function meaning(v: Verb, past: boolean, person: Person): string[] {
     if (person === 0) return verbOf(s.pres);
     if (PRES[inf]) return PRES[inf][person - 1];
     if (person === 2) return root + { ar: 'amos', er: 'emos', ir: 'imos' }[end];
+    const family = PRES_FAMILY.find(([r]) => r.test(inf));
+    // «Convenzo» y «conozco» pierden su letra; «cuezo» y «tuerzo» conservan el cambio de vocal.
+    if (family && !/^(coc|torc|retorc)/.test(inf)) return family[1] ? inf.replace(family[0], family[1]) : `${root}e`;
     // La raíz del yo ya trae el cambio de vocal: duermo → duerme. «Sigo» y «recojo» recuperan su letra.
     const stem = verbOf(s.pres).slice(0, -1);
     const spelled = inf.endsWith('guir') ? `${stem}u` : /g[ei]r$/.test(inf) ? stem.replace(/j$/, 'g') : stem;
@@ -58,8 +60,18 @@ export function meaning(v: Verb, past: boolean, person: Person): string[] {
     const f = verbOf(s.pret);
     if (person === 0) return f;
     if (PRET[inf]) return PRET[inf][person - 1];
-    if (person === 2) return root + (end === 'ar' ? 'amos' : 'imos');
-    return end === 'ar' ? `${root}ó` : f.replace(/í$/, 'ió');
+    // Ya viene en tercera persona: hizo viento, estuvo vigente.
+    if (person === 1 && /[aeiou][^aeiou]+o$/.test(f)) return f;
+    // Fuertes: puse → puso, hice → hizo, traje → trajo.
+    if (/[^é]e$/.test(f)) return person === 1 ? `${f.slice(0, -1).replace(/^(.*)hic$/, '$1hiz')}o` : `${f.slice(0, -1)}imos`;
+    if (person === 2) return root + (end === 'ar' ? 'amos' : /[aeo]$/.test(root) ? 'ímos' : 'imos');
+    if (end === 'ar') return `${root}ó`;
+    if (/[aeou]$/.test(root) && !/[gq]u$/.test(root)) return `${root}yó`;
+    // Los que cambian la vocal en presente y acaban en -ir la cierran aquí: siento → sintió, muero → murió.
+    const now = verbOf(s.pres);
+    const shifted = end === 'ir' && /(ie|ue|i)[^aeiou]+[oa]?$/.test(now.slice(0, -1) + 'x') && now.slice(0, -1).replace(/j$/, 'g') !== root.replace(/gu$/, 'g');
+    const closed = shifted ? root.replace(/e(?=[^aeiou]*u?$)/, 'i').replace(/o(?=[^aeiou]*$)/, 'u') : root;
+    return `${closed}ió`;
   };
   return (past ? [impf(), pret()] : [pres()]).map((f) => quote(`${WHO[person]} ${self ? `${SELF[person]} ` : ''}${f}${rest}`));
 }

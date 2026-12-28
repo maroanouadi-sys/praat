@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { TextInput, View } from 'react-native';
 
 import type { Open } from '../data/exams';
+import { info } from '../data/info';
 import { useProgress } from '../lib/progress';
 import { canListen, hush, listen } from '../lib/speech';
 import { C, F } from '../lib/theme';
@@ -49,7 +50,7 @@ export function OpenAnswer({ open, spoken, rate, onMark }: { open: Open; spoken:
       <T heading bold size={24}>{open.ask}</T>
       {spoken && <PlayButtons text={open.ask} rate={rate} />}
       {typing ? (
-        <TextInput value={text} onChangeText={setText} editable={!shown} multiline placeholder="Escribe tu respuesta en neerlandés" placeholderTextColor={C.soft}
+        <TextInput value={text} onChangeText={setText} editable={!shown} multiline placeholder={`Escribe tu respuesta en ${info.name}`} placeholderTextColor={C.soft}
           accessibilityLabel="Tu respuesta" autoCorrect={false} spellCheck={false} maxLength={2000}
           style={{ minHeight: spoken ? 90 : 160, borderWidth: 2, borderColor: C.line, borderRadius: 14, padding: 14, fontFamily: F.body, fontSize: 17, color: C.ink, textAlignVertical: 'top' }} />
       ) : (

@@ -1,3 +1,4 @@
+import { info } from '../data/info.ts';
 import type { Card } from './srs';
 import { LEVELS, type Level } from './levels.ts';
 
@@ -46,11 +47,11 @@ export function restore(raw: string | null): Progress {
   };
 }
 
-const MARK = 'PRAAT1:';
+const MARK = info.mark;
 /** Copia para guardar o pasar a otro móvil. No lleva datos personales. */
 export const exportCopy = (p: Progress) => MARK + JSON.stringify({ done: p.done, cards: p.cards, exams: p.exams, days: p.days, spoken: p.spoken, level: p.level });
 
-/** Lee una copia pegada por el usuario. Devuelve null si no es de Praat o no trae nada válido. */
+/** Lee una copia pegada por el usuario. Devuelve null si no es de esta app o no trae nada válido. */
 export function importCopy(text: string): Progress | null {
   const at = text.indexOf(MARK);
   if (at < 0 || text.length > 500_000) return null;

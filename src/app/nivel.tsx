@@ -4,7 +4,8 @@ import { View } from 'react-native';
 
 import { Quiz } from '../components/Quiz';
 import { Button, Column, T } from '../components/ui';
-import { LEVEL_INFO, type Level } from '../lib/levels';
+import { LEVEL_INFO } from '../lib/level-info';
+import type { Level } from '../lib/levels';
 import { useProgress } from '../lib/progress';
 import { buildPlacement, placementLevel } from '../lib/quiz';
 

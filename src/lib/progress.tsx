@@ -1,12 +1,13 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 
+import { info } from '../data/info';
 import type { Level } from './levels';
 import { setLocalOnly } from './speech';
 import { dayKey, nextCard } from './srs';
 import { EMPTY, restore, type Progress } from './storage';
 
-const KEY = 'praat.progreso.v1';
+const KEY = info.key;
 
 type Ctx = Progress & {
   finish: (r: { lessonId?: string; score: number; phrases: Record<string, boolean>; spoken: number }) => void;

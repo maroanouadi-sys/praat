@@ -3,6 +3,7 @@ import * as Haptics from 'expo-haptics';
 import { useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
+import { info } from '../data/info';
 import { useProgress } from '../lib/progress';
 import { ALMOST, PASS, score, type Score } from '../lib/score';
 import { canListen, hush, listen, say, type ListenProblem } from '../lib/speech';
@@ -12,8 +13,8 @@ import { WritePad } from './WritePad';
 
 const PROBLEMS: Record<ListenProblem, string> = {
   'sin-permiso': 'No tengo permiso para usar el micrófono. Puedes puntuarte tú.',
-  'no-disponible': 'Aquí no hay reconocimiento de voz en neerlandés. Dilo en alto y puntúate tú.',
-  'sin-local': 'Tu móvil no reconoce neerlandés sin conexión. Desactiva el modo privado en Ajustes o puntúate tú.',
+  'no-disponible': `Aquí no hay reconocimiento de voz en ${info.name}. Dilo en alto y puntúate tú.`,
+  'sin-local': `Tu móvil no reconoce ${info.name} sin conexión. Desactiva el modo privado en Ajustes o puntúate tú.`,
   'sin-voz': 'No te he oído. Acércate un poco y prueba otra vez.',
   red: 'El reconocimiento de voz necesita conexión. Prueba otra vez o puntúate tú.',
   otro: 'El micrófono ha fallado. Prueba otra vez o puntúate tú.',
