@@ -43,7 +43,10 @@ export function Quiz({ questions, rate, onLeave, onEnd }: {
       <ScrollView contentContainerStyle={{ paddingVertical: 16 }}>
         <Column style={{ gap: 18 }}>
           {q.hint && <T color={C.soft} medium>{q.hint}</T>}
-          <T heading bold size={28}>{q.ask}</T>
+          <View style={{ gap: 6 }}>
+            <T heading bold size={28}>{q.ask}</T>
+            {q.es && <T medium size={20} color={C.delft}>{q.es}</T>}
+          </View>
           <View style={{ gap: 10 }}>
             {q.options.map((o) => {
               const right = picked !== null && o === q.answer;

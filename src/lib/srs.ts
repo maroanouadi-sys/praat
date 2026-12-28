@@ -9,6 +9,9 @@ export function nextCard(card: Card | undefined, ok: boolean, now: number): Card
   return { box, due: now + GAPS[box] * DAY };
 }
 
+/** Aprendida: la última vez salió bien. Si la fallas, vuelve a la primera caja y deja de contar. */
+export const isLearned = (card: Card | undefined): boolean => (card?.box ?? 0) >= 1;
+
 export function dueIds(cards: Record<string, Card>, now: number): string[] {
   return Object.keys(cards)
     .filter((id) => cards[id].due <= now)

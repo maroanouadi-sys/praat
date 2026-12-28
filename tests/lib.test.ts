@@ -3,6 +3,9 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 import { FRAMES } from '../src/data/frames.ts';
+import { EXAMS } from '../src/data/exams.ts';
+import { EXAM_PASS, buildExam, gradeExam } from '../src/lib/exam.ts';
+import { meaning } from '../src/lib/meaning.ts';
 import { IDIOMS } from '../src/data/idioms.ts';
 import { TOPICS } from '../src/data/grammar.ts';
 import { COURSE, LESSONS, PHRASES } from '../src/data/course.ts';
@@ -15,7 +18,7 @@ import { findVerbs } from '../src/lib/search.ts';
 import { EMPTY, exportCopy, importCopy, restore } from '../src/lib/storage.ts';
 import { buildDrill, buildLesson, isOrderRight } from '../src/lib/exercises.ts';
 import { ALMOST, PASS, normalize, score } from '../src/lib/score.ts';
-import { dayKey, dueIds, nextCard, streak } from '../src/lib/srs.ts';
+import { dayKey, dueIds, nextCard, streak, isLearned } from '../src/lib/srs.ts';
 
 test('cada frase dicha tal cual obtiene la nota máxima', () => {
   for (const p of PHRASES) {
@@ -178,7 +181,12 @@ test('los datos guardados dañados o manipulados no rompen la app', () => {
 
 test('la app no contiene llamadas de red', () => {
   const walk = (d: string): string[] => readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${d}/${e.name}`) : [`${d}/${e.name}`]));
-  for (const f of walk('src')) assert.doesNotMatch(readFileSync(f, 'utf8'), /\bfetch\(|XMLHttpRequest|WebSocket|https?:\/\//, f);
+  for (const f of walk('src')) {
+    const text = readFileSync(f, 'utf8');
+    assert.doesNotMatch(text, /\bfetch\(|XMLHttpRequest|WebSocket/, f);
+    // Las únicas direcciones son los exámenes oficiales: se abren en el navegador, no desde la app.
+    if (!f.endsWith('data/exams.ts')) assert.doesNotMatch(text, /https?:\/\//, f);
+  }
 });
 
 test('los bloques generan frases completas en cada nivel', () => {
@@ -250,4 +258,48 @@ test('la app solo pide micrófono y no se copia sola a la nube', () => {
   const { expo } = JSON.parse(readFileSync('app.json', 'utf8'));
   assert.equal(expo.android.allowBackup, false);
   assert.deepEqual([...(expo.android.permissions ?? [])].filter((p: string) => !/RECORD_AUDIO|VIBRATE/.test(p)), []);
+});
+
+test('la práctica de verbos enseña la frase en español en A0 y A1', () => {
+  const m = (id: string, past: boolean, p: 0 | 1 | 2) => meaning(VERBS.find((v) => v.id === id)!, past, p).join(' ');
+  assert.equal(m('werken', true, 1), '«él trabajaba» «él trabajó»');
+  assert.equal(m('betalen', true, 1), '«él pagaba» «él pagó»');
+  assert.equal(m('zoeken', true, 0), '«yo buscaba» «yo busqué»');
+  assert.equal(m('weten', false, 0), '«yo sé»');
+  assert.equal(m('zitten', false, 2), '«nosotros estamos sentados»');
+  assert.equal(m('gaan', true, 2), '«nosotros íbamos» «nosotros fuimos»');
+  assert.equal(m('slapen', false, 1), '«él duerme»');
+  assert.equal(m('slapen', true, 1), '«él dormía» «él durmió»');
+  assert.equal(m('opstaan', false, 2), '«nosotros nos levantamos»');
+  assert.equal(m('volgen', false, 1), '«él sigue»');
+  assert.equal(m('ophalen', false, 1), '«él recoge»');
+  assert.equal(m('lusten', true, 1), '«le gustaba» «le gustó»');
+  assert.equal(m('kosten', false, 1), '«cuesta»');
+  for (let n = 0; n < 200; n++) for (const q of [...buildPractice('A0'), ...buildPractice('A1')])
+    if (q.ask.includes('…') || q.ask.includes('Hebben o zijn')) assert.ok(q.ask.includes('…') && !q.ask.includes('(') || q.es, q.ask);
+});
+
+test('los simulacros están completos y se corrigen por partes', () => {
+  assert.deepEqual(EXAMS.map((e) => e.level), [...LEVELS]);
+  for (const e of EXAMS) {
+    const items = buildExam(e);
+    assert.equal(items.length, 20, e.level);
+    for (const x of items) if ('q' in x) {
+      assert.equal(new Set(x.options).size, 3, x.q.ask);
+      assert.ok(x.options.includes(x.q.options[0]) && x.q.why);
+    }
+    for (const x of e.official) assert.match(x.url, /^https:\/\/(oefenexamensduo\.optimumassessment\.com|www\.inburgeren\.nl|www\.naarnederland\.nl|www\.staatsexamensnt2\.nl|oefenexamensnt2\.nl)(\/|$)/);
+    assert.equal(gradeExam(items, items.map(() => 1)).weakest, 1);
+    // Fallar todo lo de escribir suspende, aunque lo demás esté perfecto.
+    assert.ok(gradeExam(items, items.map((x) => (x.part === 'escribir' ? 0 : 1))).weakest < EXAM_PASS);
+  }
+});
+
+test('los exámenes se guardan, se copian y se validan', () => {
+  const p = { ...EMPTY, days: ['2026-12-28'], exams: { A1: 0.8 } };
+  assert.deepEqual(importCopy(exportCopy(p)), p);
+  assert.deepEqual(restore('{"exams":{"A1":3,"X":1,"A2":0.5}}').exams, { A2: 0.5 });
+  assert.equal(isLearned({ box: 0, due: 0 }), false);
+  assert.equal(isLearned({ box: 1, due: 0 }), true);
+  assert.equal(isLearned(undefined), false);
 });

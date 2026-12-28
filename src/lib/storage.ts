@@ -6,6 +6,8 @@ export type Progress = {
   done: Record<string, number>;
   cards: Record<string, Card>;
   days: string[];
+  /** Mejor simulacro de cada nivel: la nota de su parte más floja, de 0 a 1. */
+  exams: Partial<Record<Level, number>>;
   spoken: number;
   rate: number;
   level: Level;
@@ -15,7 +17,7 @@ export type Progress = {
   quiet: boolean;
 };
 
-export const EMPTY: Progress = { done: {}, cards: {}, days: [], spoken: 0, rate: 0.9, level: 'A0', localOnly: false, quiet: false };
+export const EMPTY: Progress = { done: {}, cards: {}, exams: {}, days: [], spoken: 0, rate: 0.9, level: 'A0', localOnly: false, quiet: false };
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 const num = (v: unknown, min: number, max: number): v is number => typeof v === 'number' && v >= min && v <= max;
@@ -34,6 +36,7 @@ export function restore(raw: string | null): Progress {
   return {
     done: keep(data.done, (x): x is number => num(x, 0, 1)),
     cards: keep(data.cards, (x): x is Card => isObj(x) && Number.isInteger(x.box) && num(x.box, 0, 5) && num(x.due, 0, 8.64e15)),
+    exams: isObj(data.exams) ? Object.fromEntries(Object.entries(data.exams).filter(([k, x]) => LEVELS.includes(k as Level) && num(x, 0, 1))) : {},
     days: Array.isArray(data.days) ? data.days.filter((d): d is string => typeof d === 'string' && /^\d{4}-\d\d-\d\d$/.test(d)) : [],
     spoken: num(data.spoken, 0, 1e9) ? data.spoken : 0,
     rate: num(data.rate, 0.3, 1.5) ? data.rate : EMPTY.rate,
@@ -45,7 +48,7 @@ export function restore(raw: string | null): Progress {
 
 const MARK = 'PRAAT1:';
 /** Copia para guardar o pasar a otro móvil. No lleva datos personales. */
-export const exportCopy = (p: Progress) => MARK + JSON.stringify({ done: p.done, cards: p.cards, days: p.days, spoken: p.spoken, level: p.level });
+export const exportCopy = (p: Progress) => MARK + JSON.stringify({ done: p.done, cards: p.cards, exams: p.exams, days: p.days, spoken: p.spoken, level: p.level });
 
 /** Lee una copia pegada por el usuario. Devuelve null si no es de Praat o no trae nada válido. */
 export function importCopy(text: string): Progress | null {

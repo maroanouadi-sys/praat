@@ -6,6 +6,7 @@ import { Chips } from '../../components/Chips';
 import { House } from '../../components/House';
 import { Button, Column, T, TextLink } from '../../components/ui';
 import { COURSE } from '../../data/course';
+import { EXAM_PASS } from '../../lib/exam';
 import { useBrain } from '../../lib/brain';
 import { LEVELS, LEVEL_INFO } from '../../lib/levels';
 import { useProgress } from '../../lib/progress';
@@ -24,7 +25,7 @@ const SKIES = {
 export default function Curso() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { done, days, level, setLevel } = useProgress();
+  const { done, days, exams, level, setLevel } = useProgress();
   const brain = useBrain();
   const units = COURSE.filter((u) => u.level === level);
   const lessons = units.flatMap((u) => u.lessons);
@@ -33,6 +34,7 @@ export default function Curso() {
   const run = streak(days, new Date());
   const house = Math.min((Math.min(width, MAX) - 40 - 16) / 3, 130);
   const sky = SKIES[level];
+  const passed = (exams[level] ?? 0) >= EXAM_PASS;
   const after = LEVELS[LEVELS.indexOf(level) + 1];
 
   return (
@@ -49,6 +51,8 @@ export default function Curso() {
                 </T>
                 {next ? (
                   <Button tone="white" icon="mic" label={`${count ? 'Seguir' : 'Empezar'}: ${next.title}`} onPress={() => router.push(`/leccion/${next.id}`)} />
+                ) : !passed ? (
+                  <Button tone="white" icon="school" label={`Hacer el examen de ${level}`} onPress={() => router.push(`/examen/${level}`)} />
                 ) : after ? (
                   <Button tone="white" icon="arrow-forward" label={`Pasar a ${after}`} onPress={() => setLevel(after)} />
                 ) : (
@@ -82,7 +86,18 @@ export default function Curso() {
           </View>
         </View>
       ))}
-      <Column style={{ gap: 8, paddingTop: 18, paddingBottom: 28 }}>
+      <Column style={{ paddingTop: 18 }}>
+        <View style={{ backgroundColor: C.paper, borderRadius: 18, padding: 20, gap: 12 }}>
+          <T heading bold size={22}>Examen de {level}</T>
+          <T>
+            {passed ? 'Simulacro aprobado. Puedes repetirlo cuando quieras.'
+              : next ? `Para el final del nivel: te faltan ${lessons.length - count} lecciones. Si ya sabes ${level}, puedes hacerlo ahora.`
+              : 'Has terminado las lecciones. Comprueba lo que sabes: leer, escuchar, hablar y escribir.'}
+          </T>
+          <Button tone={next || passed ? 'quiet' : 'main'} icon="school" label={level === 'A0' ? 'Ver el examen' : 'Simulacro y exámenes oficiales'} onPress={() => router.push(`/examen/${level}`)} />
+        </View>
+      </Column>
+      <Column style={{ gap: 8, paddingTop: 22, paddingBottom: 28 }}>
         <T heading bold size={22} color={C.paper}>Al terminar {level} podrás</T>
         {LEVEL_INFO[level].can.map((c) => <T key={c} color={C.paper}>{c}</T>)}
         {(level === 'B1' || level === 'B2') && <T size={15} color="#D8E1F7">Esto es una base de {level}. Para el examen oficial necesitarás además leer, escribir y mucha conversación.</T>}
