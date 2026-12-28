@@ -59,7 +59,7 @@ export const VERBS: Verb[] = [
   R('A1', 'studeren', 'studeer', 'estudiar'),
   R('A1', 'gebruiken', 'gebruik', 'usar'),
   R('A1', 'huren', 'huur', 'alquilar'),
-  R('A1', 'kosten', 'kost', 'costar', 'cuesto'),
+  R('A1', 'kosten', 'kost', 'costar', 'cuesta,costó,,,costará'),
   R('A1', 'reizen', 'reis', 'viajar', undefined, { aux: 'beide', note: `La raíz es «reiz-», por eso hace «reisde» y no «reiste». ${MOVE}` }),
   R('A1', 'opbellen', 'bel', 'llamar', undefined, { prefix: 'op' }),
 
@@ -370,7 +370,7 @@ export const VERBS: Verb[] = [
   I('B2', 'dwingen', 'dwing dwingt dwong dwongen gedwongen', 'i – o – o', 'obligar', '~,obligué'),
 
   // Ampliación: casa, compras, salud, trabajo y registro formal
-  R('A0', 'lusten', 'lust', 'gustar', undefined, { note: 'Solo para comida y bebida: «Ik lust geen vis», no me gusta el pescado.' }),
+  R('A0', 'lusten', 'lust', 'gustar', '~me gusta,me gustó,me gustaba,gustado,me gustará', { note: 'Solo para comida y bebida: «Ik lust geen vis», no me gusta el pescado.' }),
   R('A0', 'tellen', 'tel', 'contar', 'cuento', { note: 'Contar números. Contar una historia es «vertellen».' }),
   R('A0', 'spellen', 'spel', 'deletrear'),
   R('A0', 'haten', 'haat', 'odiar'),
@@ -388,7 +388,7 @@ export const VERBS: Verb[] = [
   R('A1', 'vullen', 'vul', 'llenar'),
   R('A1', 'opwarmen', 'warm', 'calentar', 'caliento', { prefix: 'op' }),
   R('A1', 'klaarmaken', 'maak', 'preparar', undefined, { prefix: 'klaar', note: 'Muy usado con la comida: «eten klaarmaken».' }),
-  R('A1', 'smaken', 'smaak', 'saber', 'sé,supe,sabía,sabido,sabré', { note: 'De sabor, no de conocimiento: «Het smaakt goed», sabe bien.' }),
+  R('A1', 'smaken', 'smaak', 'saber', 'sabe,supo,sabía,sabido,sabrá', { note: 'De sabor, no de conocimiento: «Het smaakt goed», sabe bien.' }),
   I('A1', 'braden', 'braad braadt braadde braadden gebraden', 'mixto', 'asar', undefined, { kind: 'mixto' }),
   I('A1', 'schenken', 'schenk schenkt schonk schonken geschonken', 'e – o – o', 'servir', 'sirvo', { note: 'Servir una bebida. También es regalar, en registro formal.' }),
   R('A1', 'dekken', 'dek', 'cubrir', ',,,cubierto', { note: '«De tafel dekken»: poner la mesa.' }),

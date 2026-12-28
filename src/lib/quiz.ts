@@ -2,10 +2,11 @@ import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
 import { IDIOMS } from '../data/idioms.ts';
 import { VERBS } from '../data/verbs.ts';
 import { nameOf, tenses, type Verb } from './conjugate.ts';
+import { isThing, meaning } from './meaning.ts';
 import { shuffle } from './exercises.ts';
 import { LEVELS, upTo, type Level } from './levels.ts';
 
-export type Question = { ask: string; hint?: string; options: string[]; answer: string; why: string; say?: string };
+export type Question = { ask: string; /** Lo que hay que decir, en español. */ es?: string; hint?: string; options: string[]; answer: string; why: string; say?: string };
 type Rng = () => number;
 
 const pick = <T>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)];
@@ -21,21 +22,24 @@ function formQuestion(v: Verb, rng: Rng): Question {
   const list = tenses(v);
   const past = rng() < 0.6;
   const t = list[past ? 1 : 0];
-  const i = pick([0, 2, 3], rng);
+  const person = isThing(v) ? 1 : pick([0, 1, 2] as const, rng);
+  const i = [0, 2, 3][person];
+  const who = isThing(v) ? 'het' : t.rows[i].who.split(' /')[0];
   const right = t.rows[i].form;
   // Lo que sigue al verbo (me, op…) es igual en todas las opciones.
   const suffix = right.includes(' ') ? right.slice(right.indexOf(' ')) : '';
   const main = v.prefix ? ` ${v.prefix}` : '';
   const others = wrongForms(v, right.split(' ')[0], [v.ik, v.hij, v.wij, v.pastSg, v.pastPl]).map((f) => f + suffix);
   return {
-    ask: `${t.rows[i].who.split(' /')[0]} … (${nameOf(v)})`,
+    ask: `${who} … (${nameOf(v)})`,
+    es: v.level === 'A0' || v.level === 'A1' ? meaning(v, past, person).join(' o ') : undefined,
     hint: `${t.nl}: ${t.es.toLowerCase()} de «${v.es}»`,
     options: shuffle([right, ...others.slice(0, 2)], rng),
     answer: right,
     why: v.kind === 'regular'
       ? `Regular: ${v.inf}, ${v.pastSg}${main}, ${v.part}.`
       : `${v.inf}, ${v.pastSg}${main}, ${v.part}. Hay que memorizarlo.`,
-    say: `${t.rows[i].who.split(' /')[0]} ${right}`,
+    say: `${who} ${right}`,
   };
 }
 
@@ -44,6 +48,7 @@ function auxQuestion(v: Verb): Question {
   const right = `Ik ${v.aux === 'zijn' ? 'ben' : 'heb'} ${tail}`;
   return {
     ask: `¿Hebben o zijn? «${nameOf(v)}»`,
+    es: v.level === 'A0' || v.level === 'A1' ? `«${tenses(v)[2].spanish.split(' · ')[0]}»` : undefined,
     hint: v.es,
     options: [`Ik heb ${tail}`, `Ik ben ${tail}`],
     answer: right,
@@ -84,7 +89,7 @@ export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): 
   const out: Question[] = [...topics];
   for (const [i, v] of pool.entries()) {
     if (out.length >= size) break;
-    if (v.impersonal) out.push(kindQuestion(v));
+    if (v.impersonal || (isThing(v) && i % 4 === 1)) out.push(kindQuestion(v));
     else if (i % 4 === 1 && v.kind !== 'modal' && v.aux !== 'beide') out.push(auxQuestion(v));
     else if (i % 4 === 3) out.push(kindQuestion(v));
     else out.push(formQuestion(v, rng));

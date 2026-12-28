@@ -92,7 +92,7 @@ export function tenses(v: Verb): Tense[] {
   const out: Tense[] = [
     { id: 'pres', nl: 'Presens', es: 'Presente', spanish: s.pres, rows: rows((i) => join([v.ik, v.jij, v.hij, v.wij, v.wij, v.wij][i], self(i), v.prefix)) },
     { id: 'impf', nl: 'Imperfectum', es: 'Imperfecto o indefinido', spanish: `${s.impf} · ${s.pret}`, rows: rows((i) => join(i < 3 ? v.pastSg : v.pastPl, self(i), v.prefix)) },
-    { id: 'perf', nl: 'Perfectum', es: 'Perfecto o indefinido', spanish: `${me}${v.impersonal ? 'ha' : 'he'} ${s.part} · ${s.pret}`, rows: rows((i) => join(aux[i], self(i), v.part)) },
+    { id: 'perf', nl: 'Perfectum', es: 'Perfecto o indefinido', spanish: `${me}${/á( |$)/.test(s.fut) ? 'ha' : 'he'} ${s.part} · ${s.pret}`, rows: rows((i) => join(aux[i], self(i), v.part)) },
     { id: 'plus', nl: 'Plusquamperfectum', es: 'Pluscuamperfecto', spanish: `${me}había ${s.part}`, rows: rows((i) => join(auxPast[i < 3 ? 0 : 1], self(i), v.part)) },
     { id: 'fut', nl: 'Futurum', es: 'Futuro', spanish: s.fut, rows: rows((i) => join(['zal', 'zult', 'zal', 'zullen', 'zullen', 'zullen'][i], self(i), v.inf)) },
     { id: 'cond', nl: 'Conditionalis', es: 'Condicional', spanish: s.fut.replace(/[éá]( |$)/, 'ía$1'), rows: rows((i) => join(i < 3 ? 'zou' : 'zouden', self(i), v.inf)) },

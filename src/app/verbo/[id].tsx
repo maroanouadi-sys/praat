@@ -65,7 +65,7 @@ export default function Verbo() {
           <View key={t.id} style={{ gap: 8 }}>
             <View>
               <T heading bold size={20}>{t.es}</T>
-              <T size={15} color={C.soft}>{t.nl} · {v.impersonal ? '' : 'yo: '}{t.spanish}</T>
+              <T size={15} color={C.soft}>{t.nl} · {/á( |$)/.test(v.spanish.fut) ? '' : 'yo: '}{t.spanish}</T>
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 14, backgroundColor: C.mist, paddingVertical: 8 }}>
               {t.rows.map((r, i) => (

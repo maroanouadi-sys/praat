@@ -6,7 +6,7 @@ import { Button, Column, IconButton, T } from '../../components/ui';
 import { PHRASES } from '../../data/course';
 import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
-import { dueIds } from '../../lib/srs';
+import { dueIds, isLearned } from '../../lib/srs';
 import { C } from '../../lib/theme';
 
 export default function Repaso() {
@@ -14,6 +14,8 @@ export default function Repaso() {
   const { cards, rate } = useProgress();
   const due = dueIds(cards, Date.now()).length;
   const known = PHRASES.filter((p) => cards[p.id]);
+  const learned = known.filter((p) => isLearned(cards[p.id]));
+  const hard = known.filter((p) => !isLearned(cards[p.id]));
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
@@ -34,12 +36,13 @@ export default function Repaso() {
           ) : (
             !known.length && <Button tone="white" label="Ir al curso" onPress={() => router.navigate('/')} />
           )}
+          {learned.length > 0 && <Button tone="white" icon="albums" label={`Mis tarjetas: ${learned.length} ${learned.length === 1 ? 'aprendida' : 'aprendidas'}`} onPress={() => router.push('/tarjetas')} />}
         </Column>
       </View>
-      {known.length > 0 && (
+      {hard.length > 0 && (
         <Column style={{ paddingTop: 22 }}>
-          <T heading bold size={22}>Tus frases</T>
-          {known.map((p) => (
+          <T heading bold size={22}>Las que aún te cuestan</T>
+          {hard.map((p) => (
             <View key={p.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, borderBottomWidth: 1, borderColor: C.line }}>
               <View style={{ flex: 1 }}>
                 <T medium lang="nl">{p.nl}</T>
