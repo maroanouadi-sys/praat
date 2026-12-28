@@ -16,11 +16,11 @@ import { C, MAX } from '../../lib/theme';
 
 /** El cielo avanza con el nivel: amanecer, mañana, tarde, noche y un nuevo amanecer. */
 const SKIES = {
-  A0: { bg: '#FFB27A', fg: C.ink },
-  A1: { bg: '#A9DBF0', fg: C.ink },
-  A2: { bg: '#FFC4CF', fg: C.ink },
-  B1: { bg: '#26479E', fg: C.paper },
-  B2: { bg: '#D9C7F2', fg: C.ink },
+  A0: { bg: C.a0, fg: C.ink },
+  A1: { bg: C.a1, fg: C.ink },
+  A2: { bg: C.a2, fg: C.ink },
+  B1: { bg: C.deep, fg: C.paper },
+  B2: { bg: C.b2, fg: C.ink },
 };
 
 export default function Curso() {

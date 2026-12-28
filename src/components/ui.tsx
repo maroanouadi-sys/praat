@@ -2,6 +2,7 @@ import Ionicons from '@expo/vector-icons/Ionicons';
 import type { ComponentProps, ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
+import { info } from '../data/info';
 import { C, F, MAX } from '../lib/theme';
 
 export type IconName = ComponentProps<typeof Ionicons>['name'];
@@ -10,13 +11,13 @@ export function T({
   children, size = 16, bold, medium, color = C.ink, center, style, heading, lang, onPress,
 }: {
   children: ReactNode; size?: number; bold?: boolean; medium?: boolean; color?: string;
-  center?: boolean; style?: StyleProp<TextStyle>; heading?: boolean; lang?: 'nl'; onPress?: () => void;
+  center?: boolean; style?: StyleProp<TextStyle>; heading?: boolean; lang?: 'nl' /* texto en el idioma que se aprende */; onPress?: () => void;
 }) {
   return (
     <Text
       onPress={onPress}
       accessibilityRole={heading ? 'header' : undefined}
-      accessibilityLanguage={lang}
+      accessibilityLanguage={lang && info.base}
       style={[
         {
           fontFamily: bold ? F.bold : medium ? F.medium : F.body,

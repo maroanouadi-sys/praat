@@ -28,6 +28,10 @@ test('cada frase dicha tal cual obtiene la nota máxima', () => {
   }
 });
 
+test('cada ejemplo de gramática tiene español y traducción', () => {
+  for (const t of TOPICS) for (const e of t.examples) assert.ok(e.es && e.nl, `${t.id}: ${e.es}`);
+});
+
 test('otra frase de la misma lección nunca aprueba', () => {
   for (const l of LESSONS)
     for (const a of l.phrases)

@@ -1,11 +1,13 @@
-# Política de privacidad de Praat
+# Política de privacidad de Praat, Sprich y Fala
+
+Las tres apps comparten código y funcionan igual. Donde pone «Praat», vale también para las otras dos.
 
 - **No recogemos datos.** No hay cuentas, anuncios, analítica ni servidor propio.
 - **Tu progreso** (lecciones, repasos, racha y ajustes) se guarda solo en tu dispositivo. Se borra desde Ajustes o al desinstalar la app. En Android no entra en la copia automática de Google. Puedes sacar una copia tú desde Ajustes: es un texto con tus lecciones y repasos, sin datos personales.
 - **Micrófono.** Se usa solo cuando pulsas el botón de hablar. Praat no guarda el audio. Lo procesa el reconocimiento de voz de tu sistema (normalmente, de Google o Apple), que puede enviarlo a sus servidores según su propia política.
 - **Exámenes oficiales.** Sus enlaces se abren en tu navegador, en webs ajenas a Praat con su propia política. La app no les envía nada. Lo que escribes o dices en un simulacro no se guarda, solo la nota.
 - **Modo silencio.** Mientras está activado, las lecciones no usan el micrófono.
-- **Modo privado.** Actívalo en Ajustes para que el reconocimiento se haga solo dentro del móvil. Necesita el neerlandés descargado.
+- **Modo privado.** Actívalo en Ajustes para que el reconocimiento se haga solo dentro del móvil. Necesita el idioma descargado.
 - **Conversación con IA (prototipo).** Solo existe en la vista previa de Claude, no en la app instalable. Lo que dices se convierte en texto y se envía a Claude, con la cuenta de quien la abre. Praat no guarda la conversación. No des datos personales.
 - **Sin internet.** Las versiones publicadas para Android no piden permiso de internet.
 

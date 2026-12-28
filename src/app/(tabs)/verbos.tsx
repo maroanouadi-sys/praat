@@ -53,7 +53,7 @@ export default function Verbos() {
 
   return (
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
-      <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 20, paddingBottom: 22 }}>
+      <View style={{ backgroundColor: C.head, paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
           <T heading bold size={34}>Español y {info.name}</T>
           <Button tone="white" icon="barbell" label={`Practicar ${practice.label} hasta ${target}`}

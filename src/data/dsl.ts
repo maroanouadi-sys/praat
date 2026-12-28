@@ -72,7 +72,7 @@ export const parseTopics = (text: string): Topic[] => lines(text).map((line) => 
   const [wrong, right, meant] = (bad ?? '').split('=>').map((x) => x.trim());
   return {
     id, level: level as Level, title, es, nl, how,
-    examples: ex.split(';').map((e) => { const [a, b] = e.split('=').map((x) => x.trim()); return { es: a, nl: b }; }),
+    examples: ex.split(' ; ').map((e) => { const [a, b] = e.split('=').map((x) => x.trim()); return { es: a, nl: b }; }),
     mistake: right ? { wrong, right, es: meant } : undefined,
   };
 });

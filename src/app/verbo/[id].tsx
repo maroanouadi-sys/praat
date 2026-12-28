@@ -34,7 +34,7 @@ export default function Verbo() {
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
-      <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 8, paddingBottom: 22 }}>
+      <View style={{ backgroundColor: C.head, paddingTop: insets.top + 8, paddingBottom: 22 }}>
         <Column style={{ gap: 12 }}>
           <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
           <T heading bold size={40} lang="nl">{nameOf(v)}</T>

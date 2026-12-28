@@ -43,6 +43,7 @@ const ODD: Record<string, Odd> = {
   ouvir: { pres: 'ouço ouves ouve ouvimos ouvem' },
   abrir: { pres: 'abro abres abre abrimos abrem', part: 'aberto' },
   escrever: { pres: 'escrevo escreves escreve escrevemos escrevem', part: 'escrito' },
+  inscrever: { pres: 'inscrevo inscreves inscreve inscrevemos inscrevem', part: 'inscrito' },
   ganhar: { pres: 'ganho ganhas ganha ganhamos ganham', part: 'ganho' },
   gastar: { pres: 'gasto gastas gasta gastamos gastam', part: 'gasto' },
   pagar: { pres: 'pago pagas paga pagamos pagam', part: 'pago' },
@@ -50,7 +51,7 @@ const ODD: Record<string, Odd> = {
   doer: { pres: 'doo dóis dói doemos doem', pret: 'doí doeste doeu doemos doeram', impf: 'doía doías doía doíamos doíam', part: 'doído' },
 };
 /** Solo cambian en el participio: por lo demás son regulares. */
-const ONLY_PART = ['abrir', 'escrever', 'ganhar', 'gastar', 'pagar'];
+const ONLY_PART = ['abrir', 'escrever', 'inscrever', 'ganhar', 'gastar', 'pagar'];
 const oddOf = (inf: string): [string, Odd] | null => {
   const key = Object.keys(ODD).filter((k) => {
     const stem = k === 'pôr' ? 'por' : k;
@@ -59,7 +60,7 @@ const oddOf = (inf: string): [string, Odd] | null => {
     return (stem === 'ter' && /^(man|ob|con|de|re|entre)ter$/.test(inf)) || (stem === 'por' && /^(com|dis|ex|im|pro|su|o|pres?su|trans)por$/.test(inf))
       || (stem === 'ver' && /^(pre|re|entre)ver$/.test(inf)) || (stem === 'vir' && /^(con|inter|pro)vir$/.test(inf)) || (stem === 'dizer' && /^(contra|pre|des)dizer$/.test(inf))
       || (stem === 'fazer' && /^(des|satis|re)fazer$/.test(inf)) || (stem === 'pedir' && /^(des|im)pedir$/.test(inf)) || (stem === 'ler' && inf === 'reler') || (stem === 'rir' && inf === 'sorrir')
-      || (stem === 'escrever' && /^(de|ins|pre)?s?crever$/.test(inf));
+      || (stem === 'escrever' && /^(d|pr)escrever$/.test(inf));
   })[0];
   return key ? [key, ODD[key]] : null;
 };
@@ -172,7 +173,7 @@ function spanishSubj(v: Verb): { now: string; past: string } {
   const third = !/[oy]$/.test(head) || inf === 'gustar';
   const now = odd[inf] ?? (third ? stem + (ar ? 'e' : 'a') : ar ? `${stem.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/z$/, 'c')}e` : `${stem}a`);
   const el = meaning({ ...v, es: v.es }, true, 1)[1].replace(/[«»]/g, '').replace(/^él /, '').replace(/^(se|le|me) /, '').split(' ')[0];
-  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : /ó$/.test(el) && !/ió$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || el === 'dio' || el === 'vio' ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
+  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : /[^iy]ó$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || el === 'dio' || el === 'vio' ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
   const end = rest.length ? ` ${rest.join(' ')}` : '';
   return { now: me + now + end, past: me + past + end };
 }

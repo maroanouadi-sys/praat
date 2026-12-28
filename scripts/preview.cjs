@@ -3,7 +3,12 @@
 const fs = require('fs');
 const path = require('path');
 
-const dist = path.join(__dirname, '../dist');
+const TEXT = {
+  nl: ['Praat, neerlandés hablado', 'Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. 84 lecciones de A0 a B2, 458 verbos, clases de palabras, modismos, tarjetas y simulacros de examen. Curso de idiomas, holandés.'],
+  de: ['Sprich, alemán hablado', 'Vista previa de Sprich, una app móvil para que hispanohablantes aprendan a hablar alemán. 45 lecciones de A0 a B2, 256 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al Goethe-Institut. Curso de idiomas.'],
+  pt: ['Fala, portugués hablado', 'Vista previa de Fala, una app móvil para que hispanohablantes aprendan a hablar portugués de Portugal. 45 lecciones de A0 a B2, verbos conjugados, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al CAPLE. Curso de idiomas.'],
+}[process.env.APP_LANG || 'nl'];
+const dist = path.resolve(process.argv[3] || path.join(__dirname, '../dist'));
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
 let js = [...html.matchAll(/<script src="([^"]+)"/g)]
   .map((m) => fs.readFileSync(path.join(dist, m[1]), 'utf8'))
@@ -35,8 +40,8 @@ var __hist = {
 const out = `<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Praat, neerlandés hablado</title>
-<meta name="claude:search" content="Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. Permite conversar con una IA en tres situaciones. Tiene 84 lecciones de A0 a B2 dibujadas como casas de canal, las nueve clases de palabras, vocabulario por temas, modismos, tarjetas de lo aprendido, simulacros de examen por nivel con enlaces a los oficiales, modo silencio para escribir en vez de hablar, comparación de tiempos y estructuras con el español, 458 verbos conjugados de A0 a B2, prueba de nivel, sonidos y repaso. Se escucha cada frase, se dice en alto y se puntúa. Curso de idiomas, estilo Duolingo, holandés.">
+<title>${TEXT[0]}</title>
+<meta name="claude:search" content="${TEXT[1]}">
 <style>html,body{height:100%}body{margin:0;overflow:hidden}#root{display:flex;height:100%;flex:1}</style></head>
 <body><div id="root"></div>
 <script>${(shim + '\n' + js).replace(/<\/script/gi, '<\\/script')}</script></body></html>`;

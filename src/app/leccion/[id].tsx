@@ -84,7 +84,7 @@ export default function Leccion() {
   if (summary) {
     const index = lesson ? LESSONS.indexOf(lesson) : 1;
     return (
-      <View style={{ flex: 1, backgroundColor: '#26479E', paddingTop: insets.top }}>
+      <View style={{ flex: 1, backgroundColor: C.deep, paddingTop: insets.top }}>
         <View style={{ flex: 1, alignItems: 'center', justifyContent: 'flex-end' }}>
           <House index={index} lit width={170} />
         </View>

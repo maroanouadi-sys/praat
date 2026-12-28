@@ -5,6 +5,7 @@ import { View } from 'react-native';
 import { Quiz } from '../components/Quiz';
 import { Button, Column, T } from '../components/ui';
 import { LEVEL_INFO } from '../lib/level-info';
+import { C } from '../lib/theme';
 import type { Level } from '../lib/levels';
 import { useProgress } from '../lib/progress';
 import { buildPlacement, placementLevel } from '../lib/quiz';
@@ -26,7 +27,7 @@ export default function Nivel() {
     );
   }
   return (
-    <View style={{ flex: 1, justifyContent: 'center', backgroundColor: '#FFB27A' }}>
+    <View style={{ flex: 1, justifyContent: 'center', backgroundColor: C.a0 }}>
       <Column style={{ gap: 16 }}>
         <T center medium>Te recomiendo empezar en</T>
         <T heading bold size={64} center>{result}</T>

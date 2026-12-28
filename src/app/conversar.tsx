@@ -244,7 +244,7 @@ function Round({ icon, label, onPress, disabled, on }: { icon: 'send' | 'mic' | 
 }
 
 const css = StyleSheet.create({
-  scene: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: '#FFD88A', borderRadius: 16, padding: 18 },
+  scene: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: C.head, borderRadius: 16, padding: 18 },
   bubble: { maxWidth: '88%', borderRadius: 18, paddingHorizontal: 16, paddingVertical: 11 },
   theirs: { alignSelf: 'flex-start', backgroundColor: C.mist, borderBottomLeftRadius: 4 },
   mine: { alignSelf: 'flex-end', backgroundColor: C.delft, borderBottomRightRadius: 4 },

@@ -46,7 +46,7 @@ export default function Examen() {
   const official = exam.official.length > 0 && (
     <View style={{ gap: 12 }}>
       <T heading bold size={22}>Exámenes oficiales</T>
-      <T>Se abren en el navegador, en la web del organismo que los hace.{level === 'A2' ? ' En el móvil, ponlo en horizontal.' : ' Funcionan bien solo en un ordenador.'}</T>
+      <T>Se abren en el navegador, en la web del organismo que los hace.{info.exam ? ` ${info.exam}` : level === 'A2' ? ' En el móvil, ponlo en horizontal.' : ' Funcionan bien solo en un ordenador.'}</T>
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {exam.official.map((x) => (
           <Pressable key={x.url} accessibilityRole="link" onPress={() => open(x.url)}
@@ -64,7 +64,7 @@ export default function Examen() {
     const best = exams[level];
     return (
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
-        <View style={{ backgroundColor: '#FFD88A', paddingTop: insets.top + 8, paddingBottom: 26 }}>
+        <View style={{ backgroundColor: C.head, paddingTop: insets.top + 8, paddingBottom: 26 }}>
           <Column style={{ gap: 14 }}>
             <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={leave} /></View>
             <T heading bold size={34}>Examen de {level}</T>
