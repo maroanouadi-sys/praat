@@ -3,6 +3,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import test from 'node:test';
 
 import { FRAMES } from '../src/data/frames.ts';
+import { CLASSES, WORDS_BY_CLASS } from '../src/data/classes.ts';
 import { EXAMS } from '../src/data/exams.ts';
 import { EXAM_PASS, buildExam, gradeExam } from '../src/lib/exam.ts';
 import { meaning } from '../src/lib/meaning.ts';
@@ -13,7 +14,7 @@ import { chatMessages, readReply, readReport, reportPrompt, SCENES } from '../sr
 import { VERBS } from '../src/data/verbs.ts';
 import { tenses } from '../src/lib/conjugate.ts';
 import { LEVELS } from '../src/lib/levels.ts';
-import { buildIdioms, buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
+import { buildClasses, buildIdioms, buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
 import { EMPTY, exportCopy, importCopy, restore } from '../src/lib/storage.ts';
 import { buildDrill, buildLesson, isOrderRight } from '../src/lib/exercises.ts';
@@ -302,4 +303,28 @@ test('los exámenes se guardan, se copian y se validan', () => {
   assert.equal(isLearned({ box: 0, due: 0 }), false);
   assert.equal(isLearned({ box: 1, due: 0 }), true);
   assert.equal(isLearned(undefined), false);
+});
+
+test('las nueve clases de palabras están completas y su práctica no es ambigua', () => {
+  assert.equal(CLASSES.length, 9);
+  for (const [k, list] of Object.entries(WORDS_BY_CLASS)) {
+    assert.equal(new Set(list.map((w) => w.nl)).size, list.length, k);
+    for (const l of LEVELS) assert.ok(list.filter((w) => w.level === l).length >= 3, `${k} ${l}`);
+    for (const w of list) assert.ok(LEVELS.includes(w.level) && w.nl && w.es && (!w.example || (w.example.nl && w.example.es)), w.nl);
+  }
+  for (const l of LEVELS) for (const k of [undefined, ...CLASSES.filter((x) => x !== 'verbo')]) for (let n = 0; n < 30; n++) {
+    const list = buildClasses(l, k);
+    assert.ok(list.length >= 3 && list.length <= 12);
+    for (const q of list) {
+      assert.equal(new Set(q.options).size, 3, q.ask);
+      assert.ok(q.options.includes(q.answer), q.ask);
+    }
+  }
+});
+
+test('las opciones falsas varían de una pregunta a otra', () => {
+  for (const k of ['determinante', 'pronombre', 'preposición'] as const) {
+    const wrong = buildClasses('A1', k).flatMap((q) => q.options.filter((o) => o !== q.answer));
+    assert.ok(new Set(wrong).size >= 6, k);
+  }
 });

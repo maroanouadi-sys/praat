@@ -1,4 +1,5 @@
 import { STRUCTURES, TENSES, TOPICS } from '../data/grammar.ts';
+import { CLASSES, CLASS_INFO, WORDS_BY_CLASS, type Word, type WordClass } from '../data/classes.ts';
 import { IDIOMS } from '../data/idioms.ts';
 import { VERBS } from '../data/verbs.ts';
 import { nameOf, tenses, type Verb } from './conjugate.ts';
@@ -110,6 +111,53 @@ export function buildIdioms(level: Level, rng: Rng = Math.random, size = 10): Qu
     why: `Palabra por palabra: «${x.literal}». ${x.use}`,
     say: x.nl,
   }));
+}
+
+type Kind = Exclude<WordClass, 'verbo'>;
+const KINDS = CLASSES.filter((k): k is Kind => k !== 'verbo');
+const KIND_NAME: Record<WordClass, string> = {
+  sustantivo: 'Un sustantivo', adjetivo: 'Un adjetivo', determinante: 'Un determinante', pronombre: 'Un pronombre', verbo: 'Un verbo',
+  adverbio: 'Un adverbio', 'preposición': 'Una preposición', 'conjunción': 'Una conjunción', 'interjección': 'Una interjección',
+};
+const tokens = (s: string) => {
+  const all = s.toLowerCase().split(/[^\p{L}]+/u).filter(Boolean);
+  const strong = all.filter((x) => !/^(el|la|los|las|con|de|en|palabras|formal|het|informal|énfasis)$/.test(x));
+  return strong.length ? strong : all;
+};
+/** Dos palabras que comparten traducción no pueden ser opciones de la misma pregunta. */
+const clash = (a: Word, b: Word) => a.nl === b.nl || tokens(a.es).some((x) => tokens(b.es).includes(x));
+
+/** Significado de las palabras de una clase o, sin clase, reconocer de qué tipo es cada una. */
+export function buildClasses(level: Level, kind?: WordClass, rng: Rng = Math.random, size = 12): Question[] {
+  const levels = upTo(level);
+  const known = (list: Word[]) => list.filter((w) => levels.includes(w.level));
+  if (kind && kind !== 'verbo') {
+    const all = WORDS_BY_CLASS[kind];
+    const mixed = shuffle(known(all), rng);
+    const chosen = [...mixed.filter((w) => w.level === level), ...mixed.filter((w) => w.level !== level)].slice(0, size);
+    return shuffle(chosen, rng).map((w) => {
+      const others: Word[] = [];
+      // Primero, palabras ya vistas; si no bastan, del resto de la clase.
+      for (const o of [...shuffle(mixed, rng), ...shuffle(all, rng)]) if (others.length < 2 && ![w, ...others].some((x) => clash(x, o))) others.push(o);
+      return {
+        ask: w.nl, hint: '¿Qué significa?', options: shuffle([w.es, ...others.map((o) => o.es)], rng), answer: w.es,
+        why: w.example ? `${w.example.nl}: ${w.example.es}.` : `${w.nl}: ${w.es}.`, say: w.nl.replace(' … ', ', '),
+      };
+    });
+  }
+  // Por turnos entre clases, para que salgan todas.
+  const pools = shuffle(KINDS, rng).map((k) => ({ k: k as WordClass, list: shuffle(known(WORDS_BY_CLASS[k]).filter((w) => w.example), rng) }));
+  const verbs = shuffle(VERBS.filter((v) => levels.includes(v.level)), rng).map((v): Word => ({ nl: nameOf(v), es: v.es, level: v.level }));
+  pools.push({ k: 'verbo', list: verbs });
+  return shuffle(Array.from({ length: size }, (_, i) => {
+    const { k, list } = pools[i % pools.length];
+    const w = list[Math.floor(i / pools.length)];
+    return {
+      ask: `«${w.nl}», ¿qué tipo de palabra es?`, es: w.es, hint: w.example ? `${w.example.nl} (${w.example.es})` : undefined,
+      options: shuffle([KIND_NAME[k], ...shuffle(CLASSES.filter((x) => x !== k), rng).slice(0, 2).map((x) => KIND_NAME[x])], rng),
+      answer: KIND_NAME[k], why: CLASS_INFO[k].what, say: w.example?.nl ?? w.nl,
+    };
+  }), rng);
 }
 
 export type LevelQuestion = Question & { level: Level };

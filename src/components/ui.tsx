@@ -7,13 +7,14 @@ import { C, F, MAX } from '../lib/theme';
 export type IconName = ComponentProps<typeof Ionicons>['name'];
 
 export function T({
-  children, size = 16, bold, medium, color = C.ink, center, style, heading, lang,
+  children, size = 16, bold, medium, color = C.ink, center, style, heading, lang, onPress,
 }: {
   children: ReactNode; size?: number; bold?: boolean; medium?: boolean; color?: string;
-  center?: boolean; style?: StyleProp<TextStyle>; heading?: boolean; lang?: 'nl';
+  center?: boolean; style?: StyleProp<TextStyle>; heading?: boolean; lang?: 'nl'; onPress?: () => void;
 }) {
   return (
     <Text
+      onPress={onPress}
       accessibilityRole={heading ? 'header' : undefined}
       accessibilityLanguage={lang}
       style={[

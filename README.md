@@ -10,7 +10,7 @@ App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praa
 - **Exámenes**: un simulacro propio de 20 preguntas al final de cada nivel y enlaces a los exámenes oficiales. Las preguntas oficiales no se copian porque tienen derechos de autor.
 - **Tarjetas**: colección de las palabras y frases que ya has aprendido.
 - **Modo silencio**: escribes en vez de hablar y nada suena solo.
-- **Consulta**: vocabulario por temas, 56 modismos, 16 tiempos, 35 estructuras y 23 fichas de palabras, más 120 frases por bloques comparados con el español, 458 verbos conjugados y clasificados de A0 a B2, y práctica.
+- **Consulta**: las nueve clases de palabras, vocabulario por temas, 56 modismos, 16 tiempos, 35 estructuras y 23 fichas de palabras, más 120 frases por bloques comparados con el español, 458 verbos conjugados y clasificados de A0 a B2, y práctica.
 - **Diálogos**: cada lección acaba con una conversación real.
 - **Sonidos**: 9 grupos de sonidos explicados desde el español.
 - **Repaso**: las frases vuelven a los 1, 3, 7, 14 y 30 días; las que fallas, el mismo día.
@@ -63,6 +63,7 @@ npx eas-cli@latest submit --platform all
 | `src/data/course.ts` | Lecciones, frases y diálogos |
 | `src/data/vocab.ts` | Casas de vocabulario |
 | `src/data/exams.ts` | Simulacros y enlaces oficiales |
+| `src/data/classes.ts` | Tipos de palabras |
 | `src/data/idioms.ts` | Modismos |
 | `src/data/verbs.ts` | Lista de verbos |
 | `src/data/grammar.ts` | Tiempos y estructuras comparados |
