@@ -277,4 +277,169 @@ o defeito | el defecto | u deféitu
 - É de confiança, mas um pouco tímida | Es de fiar, pero un poco tímida
 < E o maior defeito? | ¿Y su mayor defecto?
 - Às vezes é teimosa | A veces es terca
+== u26 | A0 | Tu gente y tus cosas
+# La gente | Nombrar a la familia y a la gente
+a mãe | la madre | mãi
+o pai | el padre | pái
+os pais | los padres | páish | El padre y la madre.
+a criança | el niño, la niña | kriánsa | Siempre femenino, aunque sea un niño.
+o filho | el hijo | fílhu
+a filha | la hija | fílha
+o irmão | el hermano | irmãu
+a irmã | la hermana | irmã
+a avó | la abuela | avó | Con o abierta.
+o avô | el abuelo | avó | Con o cerrada: es la única diferencia.
+o amigo | el amigo | amígu
+o bebé | el bebé | bebé
+> Enseñas fotos de tu familia.
+< Este é o teu irmão? | ¿Este es tu hermano?
+- Não, é o meu pai! | ¡No, es mi padre!
+< E o bebé? | ¿Y el bebé?
+- É o filho da minha irmã | Es el hijo de mi hermana
+# Los muebles | Amueblar tu habitación
+o sofá | el sofá | sufá
+o candeeiro | la lámpara | kandiáiru
+a estante | la estantería | shtánt | Falso amigo de «estante»: es el mueble entero.
+o tapete | la alfombra | tapét
+o espelho | el espejo | shpélhu
+a almofada | la almohada, el cojín | almufáda
+o cobertor | la manta | kubertór
+o cortinado | la cortina | kurtinádu
+a secretária | el escritorio | sekretária | También es la secretaria. «Escritório» es la oficina.
+a gaveta | el cajón | gavéta
+o quadro | el cuadro, la pizarra | kuádru
+o teto | el techo | tétu
+> Amueblas tu piso nuevo.
+< O que te falta? | ¿Qué te falta?
+- Um candeeiro e uma estante | Una lámpara y una estantería
+< E um sofá? | ¿Y un sofá?
+- Sofá já tenho | Sofá ya tengo
+# Cosas de diario | Lo que llevas siempre encima
+o telemóvel | el móvil | telemóvel | En Brasil es «celular».
+a carteira | la cartera | kartáira
+o dinheiro | el dinero | diñáiru
+os óculos | las gafas | ókulush
+o relógio | el reloj | relóyiu
+o livro | el libro | lívru
+a caneta | el bolígrafo | kanéta
+o papel | el papel | papél
+o cartão de cidadão | el documento de identidad | kartãu de sidadãu
+o bilhete | el billete, la entrada | bilhét
+o guarda-chuva | el paraguas | guárda shúva
+o carregador | el cargador | karregadór
+> Vas a salir de casa.
+< Tens tudo? | ¿Lo tienes todo?
+- Sim, o telemóvel e a carteira | Sí, el móvil y la cartera
+< E o guarda-chuva? | ¿Y el paraguas?
+- Não! Onde está? | ¡No! ¿Dónde está?
+== u27 | A1 | Moverse y llenar la despensa
+# La despensa | Llenar la cocina de lo básico
+a massa | la pasta | mása | «Pasta» es un maletín o una carpeta.
+o arroz | el arroz | arrósh
+o feijão | las judías, los frijoles | faiyãu | En singular para el alimento.
+as lentilhas | las lentejas | lentílhash
+o vinagre | el vinagre | vinágr
+o molho | la salsa | mólhu
+a mostarda | la mostaza | mushtárda
+a sopa | la sopa | sópa
+o chocolate | el chocolate | shukulát
+o bolo | el pastel, la tarta | bólu
+o cogumelo | la seta | kugumélu
+a noz | la nuez | nósh
+> Haces la lista de la compra.
+< Ainda há massa? | ¿Queda pasta?
+- Há, mas não há arroz | Sí, pero no hay arroz
+< E para o molho? | ¿Y para la salsa?
+- Precisamos de cogumelos e mostarda | Necesitamos setas y mostaza
+# Medios de transporte | Moverte por tierra, mar y aire
+o carro | el coche | kárru
+o comboio | el tren | kombóiu
+o autocarro | el autobús | autokárru
+a bicicleta | la bicicleta | bisikléta
+o metro | el metro | métru
+o elétrico | el tranvía | elétriku | El 28 de Lisboa es el más famoso.
+o avião | el avión | aviãu
+o barco | el barco | bárku
+a mota | la moto | móta
+a carta de condução | el carné de conducir | kárta de kondusãu
+a bomba de gasolina | la gasolinera | bómba de gazulína
+o trânsito | el tráfico | tránzitu
+> Decidís cómo ir a una boda.
+< Vamos de carro? | ¿Vamos en coche?
+- Não, há sempre trânsito | No, siempre hay tráfico
+< Então de comboio? | ¿Entonces en tren?
+- Sim, é mais barato | Sí, es más barato
+# Tiempo libre y deporte | Hablar de planes y aficiones
+o cinema | el cine | sinéma
+o filme | la película | film
+o jogo | el juego, el partido | yógu
+a bola | la pelota | bóla
+a equipa | el equipo | ekípa | Femenino: a equipa.
+a piscina | la piscina | pishsína
+a exposição | la exposición | shpuzisãu
+o concerto | el concierto | konsértu
+a viagem | el viaje | viáyãi | Femenino, como todas en -agem.
+o clube | el club | klúb
+a praia | la playa | práia
+o passatempo | la afición, el pasatiempo | pasatémpu
+> Buscáis plan para el sábado.
+< Vamos ao cinema? | ¿Vamos al cine?
+- Que filme está a dar? | ¿Qué película ponen?
+< Não sei. Ou à praia? | No sé. ¿O a la playa?
+- Boa ideia! | ¡Buena idea!
+== u28 | A2 | Mundo propio
+# Los animales | Hablar de mascotas y animales
+o cão | el perro | kãu | Plural: os cães.
+o gato | el gato | gátu
+o pássaro | el pájaro | pásaru
+o cavalo | el caballo | kaválu
+a vaca | la vaca | váka
+a ovelha | la oveja | ovélha
+a galinha | la gallina | galíña
+a formiga | la hormiga | furmíga
+o urso | el oso | úrsu
+a abelha | la abeja | abélha
+o mosquito | el mosquito | mushkítu
+o coelho | el conejo | kuélhu
+> Paseáis por el campo.
+< Gostas de animais? | ¿Te gustan los animales?
+- Gosto, tenho um cão | Sí, tengo un perro
+< Olha, um cavalo! | ¡Mira, un caballo!
+- Que giro! Mas há muitos mosquitos | ¡Qué bonito! Pero hay muchos mosquitos
+# Salud | Entenderte en la consulta y la farmacia
+o comprimido | la pastilla | kumprimídu
+o medicamento | el medicamento | medikaméntu
+a febre | la fiebre | fébr
+a tosse | la tos | tós
+a constipação | el resfriado | konshtipasãu | Falso amigo de «constipación».
+a dor de cabeça | el dolor de cabeza | dór de kabésa | «Dor» es femenino.
+a ferida | la herida | ferída
+o penso rápido | la tirita | pénsu rrápidu
+a ligadura | la venda | ligadúra
+a vacina | la vacuna | vasína
+o centro de saúde | el centro de salud | séntru de saúd
+a consulta | la cita médica | konsúlta | «Marcar uma consulta» es pedir cita.
+> Pides cita por teléfono.
+< Tem febre? | ¿Tiene fiebre?
+- Não, mas tenho tosse e dor de cabeça | No, pero tengo tos y dolor de cabeza
+< Já tomou algum medicamento? | ¿Ya ha tomado algún medicamento?
+- Um comprimido. Há consulta hoje? | Una pastilla. ¿Hay cita hoy?
+# Estudiar y trabajar | Las cosas de clase y de oficina
+a escola | el colegio | shkóla
+o professor | el profesor | prufesór
+o curso | el curso, la carrera | kúrsu
+o exame | el examen | ezám
+os trabalhos de casa | los deberes | trabálhush de káza
+o erro | el error | érru
+o caderno | el cuaderno | kadérnu
+o dicionário | el diccionario | disiunáriu
+a impressora | la impresora | impresóra
+o ecrã | la pantalla | ekrã
+o ficheiro | el archivo | fisháiru
+o escritório | la oficina | shkritóriu
+> Antes de una clase de portugués.
+< Fizeste os trabalhos de casa? | ¿Has hecho los deberes?
+- Fiz, mas com muitos erros | Sí, pero con muchos errores
+< Quando é o exame? | ¿Cuándo es el examen?
+- Na sexta. Tens um dicionário? | El viernes. ¿Tienes un diccionario?
 `, true);

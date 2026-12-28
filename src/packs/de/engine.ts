@@ -24,7 +24,7 @@ export type Verb = {
   spanish: Spanish;
 };
 
-const INSEPARABLE = /^(be|ge|er|ver|zer|ent|emp|miss|hinter|über|unter|wider|wieder)(?=.*[aeiouäöü].*e?n$)/;
+const INSEPARABLE = /^(umarmen$)|^(be|ge|er|ver|zer|ent|emp|miss|hinter|über|unter|wider|wieder)(?=.*[aeiouäöü].*e?n$)/;
 /** Hacen falta para pronunciar la terminación: arbeit-e-st, öffn-e-t, pero lern-t. */
 const needsE = (stem: string) => /[td]$|[^aeiouäöülrh][mn]$|ch[mn]$/.test(stem) && !/(mm|nn)$/.test(stem);
 const hiss = (stem: string) => /[sßzx]$/.test(stem);

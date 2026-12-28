@@ -47,6 +47,9 @@ const ODD: Record<string, Odd> = {
   ganhar: { pres: 'ganho ganhas ganha ganhamos ganham', part: 'ganho' },
   gastar: { pres: 'gasto gastas gasta gastamos gastam', part: 'gasto' },
   pagar: { pres: 'pago pagas paga pagamos pagam', part: 'pago' },
+  cobrir: { pres: 'cubro cobres cobre cobrimos cobrem', part: 'coberto' },
+  descobrir: { pres: 'descubro descobres descobre descobrimos descobrem', part: 'descoberto' },
+  mediar: { pres: 'medeio medeias medeia mediamos medeiam' },
   odiar: { pres: 'odeio odeias odeia odiamos odeiam' },
   doer: { pres: 'doo dóis dói doemos doem', pret: 'doí doeste doeu doemos doeram', impf: 'doía doías doía doíamos doíam', part: 'doído' },
 };

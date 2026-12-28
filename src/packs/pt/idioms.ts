@@ -33,4 +33,28 @@ B2|Ter lata|tener lata|Tener cara, tener morro|Coloquial.|É preciso ter lata pa
 B2|Andar com a cabeça na lua|andar con la cabeza en la luna|Estar en las nubes|Una persona despistada.|Desculpa, ando com a cabeça na lua|Perdona, estoy en las nubes
 B2|Ficar a ver navios|quedarse viendo barcos|Quedarse con las ganas, a dos velas|No conseguir lo que esperabas.|Os bilhetes esgotaram e ficámos a ver navios|Se agotaron las entradas y nos quedamos con las ganas
 B2|Dar o braço a torcer|dar el brazo a torcer|Dar el brazo a torcer|Casi siempre en negativo.|Ela nunca dá o braço a torcer|Ella nunca da el brazo a torcer
+A0|Até já!|hasta ya|¡Hasta ahora!|Cuando os veis en un rato.|Vou ao café. Até já!|Voy al café. ¡Hasta ahora!
+A0|Diverte-te!|diviértete|¡Que te diviertas!|Antes de una fiesta o un viaje.|Vais à praia? Diverte-te!|¿Vas a la playa? ¡Que te diviertas!
+A0|Santinho!|santito|¡Jesús!|Cuando alguien estornuda.|Santinho! Estás doente?|¡Jesús! ¿Estás enfermo?
+A0|Força!|fuerza|¡Ánimo! ¡Adelante!|Para animar o dar permiso.|Posso entrar? Força!|¿Puedo entrar? ¡Adelante!
+A1|Dá-me jeito|me da maña|Me viene bien|Con horas y planes.|Às três dá-me jeito|A las tres me viene bien
+A1|Vale a pena|vale la pena|Vale la pena|Al recomendar algo.|Vai ao museu, vale a pena|Ve al museo, vale la pena
+A1|Estar cheio de fome|estar lleno de hambre|Tener un hambre canina|Mucha hambre.|Estou cheio de fome, vamos jantar?|Tengo un hambre canina, ¿vamos a cenar?
+A1|Já chega!|ya llega|¡Ya basta!|De enfado o al servir comida.|Já chega! Vou para casa|¡Ya basta! Me voy a casa
+A1|É já ali|es ya allí|Está a un paso|Ojo: a veces no está tan cerca.|A estação? É já ali|¿La estación? Está a un paso
+A2|Dormir como uma pedra|dormir como una piedra|Dormir como un tronco|Dormir mucho y bien.|Esta noite dormi como uma pedra|Esta noche he dormido como un tronco
+A2|Estar de ressaca|estar de resaca|Tener resaca|Después de una fiesta.|Hoje não bebo, estou de ressaca|Hoy no bebo, tengo resaca
+A2|Tudo está bem quando acaba bem|todo está bien cuando acaba bien|Bien está lo que bien acaba|Final feliz tras un susto.|A mala apareceu. Tudo está bem quando acaba bem|La maleta ha aparecido. Bien está lo que bien acaba
+A2|Estar feito ao bife|estar hecho al filete|Estar apañado, tener un problema|Cuando algo se complica.|Se perder o comboio, estou feito ao bife|Si pierdo el tren, estoy apañado
+A2|Ficar de boca aberta|quedarse con la boca abierta|Quedarse boquiabierto|Mucha sorpresa.|Fiquei de boca aberta com a notícia|Me quedé boquiabierto con la noticia
+A2|Custar os olhos da cara|costar los ojos de la cara|Costar un ojo de la cara|Muy caro. En portugués, los dos ojos.|A casa custou os olhos da cara|La casa costó un ojo de la cara
+B1|Dar com a língua nos dentes|dar con la lengua en los dientes|Irse de la lengua|Contar un secreto.|Ele deu com a língua nos dentes|Se fue de la lengua
+B1|Ser como o cão e o gato|ser como el perro y el gato|Llevarse como el perro y el gato|Discutir siempre.|Os irmãos são como o cão e o gato|Los hermanos se llevan como el perro y el gato
+B1|Estar nas suas sete quintas|estar en sus siete fincas|Estar en su salsa|Muy a gusto con lo que haces.|Na cozinha, ela está nas suas sete quintas|En la cocina está en su salsa
+B1|A mentira tem perna curta|la mentira tiene pierna corta|Se pilla antes a un mentiroso que a un cojo|Refrán.|Diz a verdade, a mentira tem perna curta|Di la verdad: se pilla antes a un mentiroso que a un cojo
+B1|Fazer das tripas coração|hacer de las tripas corazón|Hacer de tripas corazón|Aguantar con valor.|Fiz das tripas coração e falei com ele|Hice de tripas corazón y hablé con él
+B2|Deitar achas para a fogueira|echar astillas a la hoguera|Echar leña al fuego|Empeorar un conflicto.|Esse e-mail só deita achas para a fogueira|Ese correo solo echa leña al fuego
+B2|Fazer de vela|hacer de vela|Hacer de sujetavelas|Sobrar en una pareja.|Com eles os dois, estou só a fazer de vela|Con ellos dos, solo hago de sujetavelas
+B2|Meter o Rossio na Betesga|meter la plaza del Rossio en la calle Betesga|Querer meter lo que no cabe|Dos lugares de Lisboa: una plaza enorme y una calle diminuta.|Tantos móveis nesta sala é meter o Rossio na Betesga|Tantos muebles en este salón: ahí no cabe todo eso
+B2|Águas passadas não movem moinhos|aguas pasadas no mueven molinos|Agua pasada no mueve molino|Para dejar atrás un tema.|Esquece a discussão, águas passadas não movem moinhos|Olvida la discusión, agua pasada no mueve molino
 `);

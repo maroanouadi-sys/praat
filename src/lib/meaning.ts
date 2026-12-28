@@ -15,7 +15,7 @@ const PRES_FAMILY: [RegExp, string][] = [
 ];
 /** Indefinido irregular: él y nosotros. El resto sale por reglas. */
 const PRET: Record<string, [string, string]> = {
-  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], 'reír': ['rio', 'reímos'], 'sonreír': ['sonrió', 'sonreímos'],
+  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], 'reír': ['rio', 'reímos'], 'sonreír': ['sonrió', 'sonreímos'], 'freír': ['frió', 'freímos'],
 };
 const WHO = ['yo', 'él', 'nosotros'];
 const SELF = ['me', 'se', 'nos'];

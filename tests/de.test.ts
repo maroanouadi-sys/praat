@@ -16,6 +16,7 @@ test('alemán: conjuga según las reglas', () => {
     ['einkaufen', 'perf', 0, 'habe eingekauft'], ['lesen', 'pres', 1, 'liest'], ['essen', 'pres', 1, 'isst'], ['halten', 'pres', 1, 'hältst'],
     ['wissen', 'pres', 0, 'weiß'], ['sein', 'past', 4, 'wart'], ['haben', 'cond', 0, 'hätte'], ['können', 'cond', 1, 'könntest'], ['wiederholen', 'perf', 0, 'habe wiederholt'],
     ['einladen', 'pres', 1, 'lädst ein'], ['ändern', 'pres', 0, 'ändere'], ['regnen', 'pres', 0, 'regnet'],
+    ['umarmen', 'perf', 0, 'habe umarmt'], ['hinterfragen', 'perf', 0, 'habe hinterfragt'], ['erwerben', 'pres', 1, 'erwirbst'], ['mitnehmen', 'pres', 2, 'nimmt mit'], ['fliehen', 'perf', 0, 'bin geflohen'],
     ['freuen-sich', 'pres', 3, 'freuen uns'], ['vorstellen-mir', 'perf', 0, 'habe mir vorgestellt'], ['anziehen-sich', 'pres', 2, 'zieht sich an'], ['schließen', 'past', 1, 'schlossest'],
   ];
   for (const [id, t, i, form] of want) assert.equal(row(id, t, i), form, `${id} ${t}`);

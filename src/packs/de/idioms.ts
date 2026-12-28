@@ -33,4 +33,28 @@ B2|etwas auf die lange Bank schieben|empujar algo al banco largo|dejar algo para
 B2|Das ist Schnee von gestern|eso es nieve de ayer|Eso es agua pasada|Tema sin interés actual.|Vergiss den Streit, das ist Schnee von gestern|Olvida la discusión, es agua pasada
 B2|den Kürzeren ziehen|sacar el más corto|salir perdiendo|De echarlo a suertes con palitos.|Bei der Verhandlung haben wir den Kürzeren gezogen|En la negociación salimos perdiendo
 B2|Es ist noch kein Meister vom Himmel gefallen|aún no ha caído ningún maestro del cielo|Nadie nace enseñado|Consuela tras un error.|Mach weiter! Es ist noch kein Meister vom Himmel gefallen|¡Sigue! Nadie nace enseñado
+A0|Bis gleich!|hasta enseguida|¡Hasta ahora!|Cuando vais a veros en un rato.|Ich komme um acht. Bis gleich!|Llego a las ocho. ¡Hasta ahora!
+A0|Viel Spaß!|mucha diversión|¡Que te diviertas!|Antes de una fiesta, un viaje o un plan.|Gehst du ins Kino? Viel Spaß!|¿Vas al cine? ¡Que te diviertas!
+A0|Gern geschehen|con gusto sucedido|No hay de qué|Responde a un gracias.|Danke für den Kaffee! Gern geschehen|¡Gracias por el café! No hay de qué
+A0|Gesundheit!|salud|¡Jesús!|Cuando alguien estornuda. Para brindar se dice «Prost!».|Gesundheit! Bist du krank?|¡Jesús! ¿Estás enfermo?
+A1|Das passt!|eso encaja|¡Me viene bien!|Para confirmar una hora, una talla o la propina.|Um drei Uhr? Das passt!|¿A las tres? ¡Me viene bien!
+A1|Es lohnt sich|se recompensa|Vale la pena|Al recomendar algo.|Geh ins Museum, es lohnt sich|Ve al museo, vale la pena
+A1|einen Bärenhunger haben|tener un hambre de oso|Tener un hambre canina|Mucha hambre.|Ich habe einen Bärenhunger, wann essen wir?|Tengo un hambre canina, ¿cuándo comemos?
+A1|Mir reicht’s!|me basta|¡Ya está bien! ¡Me he hartado!|De enfado.|Mir reicht’s, ich gehe nach Hause|¡Ya está bien!, me voy a casa
+A1|Das ist ein Katzensprung|es un salto de gato|Está a un paso|De distancias cortas.|Zum Bahnhof? Das ist ein Katzensprung|¿A la estación? Está a un paso
+A2|Es regnet in Strömen|llueve a ríos|Llueve a cántaros|Lluvia muy fuerte.|Nimm den Schirm, es regnet in Strömen|Coge el paraguas, llueve a cántaros
+A2|schlafen wie ein Murmeltier|dormir como una marmota|Dormir como un tronco|Dormir mucho y bien.|Heute Nacht habe ich geschlafen wie ein Murmeltier|Esta noche he dormido como un tronco
+A2|einen Kater haben|tener un gato macho|Tener resaca|Después de una fiesta.|Ich trinke heute nichts, ich habe einen Kater|Hoy no bebo nada, tengo resaca
+A2|die Kirche im Dorf lassen|dejar la iglesia en el pueblo|No exagerar|Pide sentido común.|Lass die Kirche im Dorf, es ist nur ein Test|No exageres, es solo una prueba
+A2|Ende gut, alles gut|final bueno, todo bueno|Bien está lo que bien acaba|Cuando algo termina bien.|Der Koffer ist wieder da. Ende gut, alles gut|La maleta ha aparecido. Bien está lo que bien acaba
+A2|Da haben wir den Salat!|ahí tenemos la ensalada|¡Ya la hemos liado!|Cuando pasa lo que se veía venir.|Der Zug ist weg. Da haben wir den Salat!|El tren se ha ido. ¡Ya la hemos liado!
+B1|den inneren Schweinehund überwinden|vencer al perro-cerdo interior|Vencer la pereza|Para el deporte o el estudio.|Heute überwinde ich den inneren Schweinehund und gehe joggen|Hoy venzo la pereza y salgo a correr
+B1|jemandem einen Korb geben|darle una cesta a alguien|Dar calabazas|Rechazar a alguien.|Er hat sie gefragt, aber sie hat ihm einen Korb gegeben|Se lo pidió, pero ella le dio calabazas
+B1|wie Hund und Katze sein|ser como perro y gato|Llevarse como el perro y el gato|Discutir siempre.|Die Brüder sind wie Hund und Katze|Los hermanos se llevan como el perro y el gato
+B1|auf Wolke sieben schweben|flotar en la nube siete|Estar en una nube|De enamorados.|Seit dem Wochenende schwebt sie auf Wolke sieben|Desde el fin de semana está en una nube
+B1|Lügen haben kurze Beine|las mentiras tienen piernas cortas|Se pilla antes a un mentiroso que a un cojo|Refrán.|Sag die Wahrheit, Lügen haben kurze Beine|Di la verdad: se pilla antes a un mentiroso que a un cojo
+B2|mit der Tür ins Haus fallen|caer en la casa con la puerta|Soltar algo de sopetón|Pedir o decir algo sin preámbulos.|Ich will nicht mit der Tür ins Haus fallen, aber ich brauche Geld|No quiero soltarlo de sopetón, pero necesito dinero
+B2|aus einer Mücke einen Elefanten machen|hacer de un mosquito un elefante|Hacer una montaña de un grano de arena|Exagerar un problema.|Mach nicht aus einer Mücke einen Elefanten|No hagas una montaña de un grano de arena
+B2|Öl ins Feuer gießen|echar aceite al fuego|Echar leña al fuego|Empeorar un conflicto.|Mit dieser E-Mail gießt du nur Öl ins Feuer|Con ese correo solo echas leña al fuego
+B2|das fünfte Rad am Wagen sein|ser la quinta rueda del carro|Hacer de sujetavelas, estar de más|Sentirse sobrante en un grupo.|Bei den beiden bin ich nur das fünfte Rad am Wagen|Con esos dos solo hago de sujetavelas
 `);

@@ -5,8 +5,8 @@ const path = require('path');
 
 const TEXT = {
   nl: ['Praat, neerlandés hablado', 'Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. 84 lecciones de A0 a B2, 458 verbos, clases de palabras, modismos, tarjetas y simulacros de examen. Curso de idiomas, holandés.'],
-  de: ['Sprich, alemán hablado', 'Vista previa de Sprich, una app móvil para que hispanohablantes aprendan a hablar alemán. 45 lecciones de A0 a B2, 256 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al Goethe-Institut. Curso de idiomas.'],
-  pt: ['Fala, portugués hablado', 'Vista previa de Fala, una app móvil para que hispanohablantes aprendan a hablar portugués de Portugal. 45 lecciones de A0 a B2, verbos conjugados, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al CAPLE. Curso de idiomas.'],
+  de: ['Sprich, alemán hablado', 'Vista previa de Sprich, una app móvil para que hispanohablantes aprendan a hablar alemán. 84 lecciones de A0 a B2, 480 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al Goethe-Institut. Curso de idiomas.'],
+  pt: ['Fala, portugués hablado', 'Vista previa de Fala, una app móvil para que hispanohablantes aprendan a hablar portugués de Portugal. 84 lecciones de A0 a B2, 468 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al CAPLE. Curso de idiomas.'],
 }[process.env.APP_LANG || 'nl'];
 const dist = path.resolve(process.argv[3] || path.join(__dirname, '../dist'));
 const html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
