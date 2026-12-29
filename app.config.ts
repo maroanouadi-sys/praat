@@ -5,7 +5,7 @@ const APPS = {
   nl: { name: 'Praat', id: 'neerlandes', language: 'neerlandés', assets: './assets', color: '#FF7A1F', version: '1.3.1', versionCode: 5 },
   de: { name: 'Sprich', id: 'aleman', language: 'alemán', assets: './assets/de', color: '#F0B429', version: '1.1.0', versionCode: 2 },
   pt: { name: 'Fala', id: 'portugues', language: 'portugués', assets: './assets/pt', color: '#FF8F6B', version: '1.1.0', versionCode: 2 },
-  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.0.0', versionCode: 1 },
+  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.0.1', versionCode: 2 },
 };
 const app = APPS[(process.env.APP_LANG || 'nl') as keyof typeof APPS];
 const KIDS = process.env.APP_LANG === 'en';
@@ -28,7 +28,7 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   // Carpeta de la web donde vive cada app. La pone scripts/web.mjs; en las apps instalables no hay ninguna.
   experiments: { ...config.experiments, ...(process.env.WEB_BASE ? { baseUrl: process.env.WEB_BASE } : {}) },
   plugins: [
-    ['expo-router', { asyncRoutes: false, ...(KIDS ? { root: 'kids/app' } : {}) }],
+    ['expo-router', { asyncRoutes: false, sitemap: false, ...(KIDS ? { root: 'kids/app' } : {}) }],
     ...(config.plugins ?? []),
     ['expo-splash-screen', { image: `${app.assets}/splash-icon.png`, imageWidth: 180, backgroundColor: app.color }],
     // La app infantil no lleva micrófono.

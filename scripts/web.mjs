@@ -1,6 +1,7 @@
 // Construye la web: una portada y las cuatro apps, cada una en su carpeta.
 // Uso: npm run web:build. Sale en web-build/, lista para GitHub Pages.
 import { spawn } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -20,6 +21,13 @@ const APPS = {
 function swap(text, from, to) {
   if (text.split(from).length !== 2) throw new Error(`Se esperaba una vez: ${from}`);
   return text.replace(from, () => to);
+}
+
+/** El navegador solo ejecuta los programas de la propia web: uno inyectado no se cargaría ni podría enviar nada fuera. */
+function guard(html) {
+  const inline = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash('sha256').update(m[1]).digest('base64')}'`);
+  const policy = `default-src 'none'; script-src 'self' ${inline.join(' ')}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'`;
+  return swap(html, '<head>', `<head>\n<meta http-equiv="Content-Security-Policy" content="${policy}">\n<meta name="referrer" content="no-referrer">`);
 }
 
 function build(lang, { dir, title, about }) {
@@ -42,7 +50,7 @@ function build(lang, { dir, title, about }) {
       if (!html.includes(about)) throw new Error('No encuentro <title> en index.html');
       // 404.html deja aquí la pantalla pedida. Hay que recuperarla antes de que arranque la app.
       html = swap(html, '</head>', `<script>try{var r=sessionStorage.getItem('ruta');sessionStorage.removeItem('ruta');if(r&&r.indexOf('${base}/')===0)history.replaceState(null,'',r)}catch(e){}</script></head>`);
-      fs.writeFileSync(file, html);
+      fs.writeFileSync(file, guard(html));
       done();
     });
   });
@@ -53,7 +61,7 @@ fs.mkdirSync(out);
 await Promise.all(Object.entries(APPS).map(([lang, app]) => build(lang, app)));
 
 for (const name of ['index.html', '404.html'])
-  fs.writeFileSync(path.join(out, name), fs.readFileSync(path.join(root, 'web', name), 'utf8').replaceAll('__SITE__', () => SITE));
+  fs.writeFileSync(path.join(out, name), guard(fs.readFileSync(path.join(root, 'web', name), 'utf8').replaceAll('__SITE__', () => SITE)));
 fs.copyFileSync(path.join(root, 'assets/favicon.png'), path.join(out, 'favicon.png'));
 for (const [lang, { dir }] of Object.entries(APPS))
   fs.copyFileSync(path.join(root, 'assets', lang === 'nl' ? '' : lang, 'icon.png'), path.join(out, `${dir}.png`));

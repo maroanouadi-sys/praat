@@ -24,7 +24,7 @@ export default function Adults() {
   const { save, update } = useSave();
   const [[a, b, options]] = useState(() => {
     const x = 6 + Math.floor(Math.random() * 4), y = 12 + Math.floor(Math.random() * 7);
-    return [x, y, shuffle([x * y, x * y + 10, x * y - x])] as [number, number, number[]];
+    return [x, y, shuffle([x * y, x * y + 10, x * y - 10, x * y + x, x * y - x, x * y + 1])] as [number, number, number[]];
   });
   const [inside, setInside] = useState(false);
   const [sure, setSure] = useState(false);

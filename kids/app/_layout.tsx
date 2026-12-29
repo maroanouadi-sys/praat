@@ -5,9 +5,10 @@ import { useFonts } from 'expo-font';
 import { SplashScreen, Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
+import { AppState } from 'react-native';
 
 import { SaveProvider } from '../lib/save';
-import { loadVoice } from '../lib/speech';
+import { hush, loadVoice } from '../lib/speech';
 import { C } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync();
@@ -15,7 +16,11 @@ SplashScreen.preventAutoHideAsync();
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Rubik_400Regular, Rubik_500Medium, Rubik_700Bold });
   const ready = loaded || !!error;
-  useEffect(() => { loadVoice(); }, []);
+  useEffect(() => {
+    loadVoice();
+    const sub = AppState.addEventListener('change', (s) => { if (s === 'background') hush(); });
+    return () => sub.remove();
+  }, []);
   useEffect(() => { if (ready) SplashScreen.hideAsync(); }, [ready]);
   if (!ready) return null;
   return (

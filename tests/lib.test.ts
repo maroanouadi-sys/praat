@@ -253,3 +253,8 @@ test('ninguna forma verbal queda a medias', () => {
     for (const r of t.rows) assert.ok(/\p{L}/u.test(r.form) && !/undefined| {2}|^ | $/.test(r.form), `${v.inf} ${t.id} ${r.form}`);
   }
 });
+
+test('los enlaces externos son HTTPS', async () => {
+  const { readdirSync, readFileSync } = await import('node:fs');
+  for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((x) => /\.tsx?$/.test(x))) assert.doesNotMatch(readFileSync(`src/${f}`, 'utf8'), /['"`](http:|javascript:|intent:)/, f);
+});
