@@ -25,6 +25,20 @@ const page1 = (size, bg, scale, body) => `<body style="margin:0;background:${bg}
 
 (async () => {
   const browser = await chromium.launch();
+  // Palabros usa el mismo dibujo que la app.
+  const { ART } = await import('../kids/data/art.ts');
+  const kid = await browser.newPage();
+  require('fs').mkdirSync(path.join(__dirname, '../assets/en'), { recursive: true });
+  const white = ART.n.replace(/fill="#[0-9A-Fa-f]+"/g, 'fill="#fff"').replace(/<circle.*?\/>/g, '');
+  for (const [name, size, back, scale, body] of [
+    ['icon.png', 1024, '#FFD23F', 1.4, ART.n], ['android-icon-foreground.png', 1024, 'transparent', 0.95, ART.n], ['android-icon-background.png', 1024, '#FFD23F', 1, ''],
+    ['android-icon-monochrome.png', 1024, 'transparent', 0.95, white], ['splash-icon.png', 512, 'transparent', 1.5, ART.n], ['favicon.png', 48, '#FFD23F', 1.5, ART.n],
+  ]) {
+    await kid.setViewportSize({ width: size, height: size });
+    await kid.setContent(`<body style="margin:0;background:${back}"><svg width="${size}" height="${size}" viewBox="0 0 200 200"><g transform="translate(100 100) scale(${scale}) translate(-60 -62)">${body}</g></svg>`);
+    await kid.screenshot({ path: path.join(__dirname, '../assets/en', name), omitBackground: true });
+  }
+  if (process.argv[2] === 'en') return browser.close();
   for (const [lang, art, bg] of [['de', timber, '#F0B429'], ['pt', tile, '#FF8F6B']]) {
     const page = await browser.newPage();
     require('fs').mkdirSync(path.join(__dirname, '../assets', lang), { recursive: true });

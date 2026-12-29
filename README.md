@@ -2,13 +2,14 @@
 
 App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praat» significa «habla».
 
-## Tres apps, un solo código
+## Cuatro apps, un solo repositorio
 
 | App | Idioma | `APP_LANG` | Identificador | Curso |
 |---|---|---|---|---|
 | **Praat** | neerlandés | `nl` (por defecto) | `com.praatapp.neerlandes` | 84 lecciones, 458 verbos |
 | **Sprich** | alemán | `de` | `com.praatapp.aleman` | 84 lecciones, 480 verbos |
 | **Fala** | portugués de Portugal | `pt` | `com.praatapp.portugues` | 84 lecciones, 468 verbos |
+| **Palabros** | inglés para niños | `en` | `com.praatapp.palabros` | 45 etapas y 9 retos, con juegos |
 
 Cada idioma vive en `src/packs/xx`: frases, verbos, gramática, exámenes y reglas de conjugación. Las pantallas son comunes.
 En esos archivos, el campo `nl` significa siempre «texto en el idioma que se aprende». Para arrancar otra app:
@@ -18,6 +19,12 @@ APP_LANG=de npx expo start --clear
 ```
 
 En Windows (cmd), escribe antes `set APP_LANG=de`. Con `eas build`, define `APP_LANG` como variable del perfil; cada app necesita su propio proyecto de EAS.
+
+## Palabros, la app infantil
+
+Está en `kids/` y tiene pantallas propias. Enseña inglés y, a la vez, los nueve tipos de palabras. Cada tipo es un personaje con su color,
+y ese color marca sus palabras en todas las frases, en español y en inglés. El temario está en `kids/data/worlds.ts`.
+Sin anuncios, cuentas, enlaces, IA ni micrófono: solo guarda las estrellas en el móvil.
 
 Lo que sigue describe Praat.
 
