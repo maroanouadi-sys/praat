@@ -1,4 +1,4 @@
-// Construye la web: una portada y las tres apps, cada una en su carpeta.
+// Construye la web: una portada y las cuatro apps, cada una en su carpeta.
 // Uso: npm run web:build. Sale en web-build/, lista para GitHub Pages.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
@@ -13,6 +13,7 @@ const APPS = {
   nl: { dir: 'neerlandes', title: 'Praat: neerlandés hablado', about: 'Aprende a hablar neerlandés desde el español, gratis y sin cuentas. De A0 a B2.' },
   de: { dir: 'aleman', title: 'Sprich: alemán hablado', about: 'Aprende a hablar alemán desde el español, gratis y sin cuentas. De A0 a B2.' },
   pt: { dir: 'portugues', title: 'Fala: portugués hablado', about: 'Aprende a hablar portugués de Portugal desde el español, gratis y sin cuentas. De A0 a B2.' },
+  en: { dir: 'ingles-ninos', title: 'Palabros: inglés para niños', about: 'Juegos para aprender inglés y los tipos de palabras a la vez, desde unos 9 años. Gratis, sin anuncios y sin cuentas.' },
 };
 
 /** Cambia un texto que tiene que estar exactamente una vez: si Expo cambia su plantilla, falla aquí y no en la web. */

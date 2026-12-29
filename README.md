@@ -68,7 +68,7 @@ npx eas-cli@latest build --profile preview --platform android
 
 ## Versión web
 
-Las tres apps se publican en GitHub Pages con una portada para elegir idioma: https://maroanouadi-sys.github.io/praat/
+Las cuatro apps se publican en GitHub Pages con una portada para elegir idioma: https://maroanouadi-sys.github.io/praat/
 
 La acción `.github/workflows/web.yml` la actualiza con cada cambio en `main`. La primera vez hay que activar
 Settings > Pages > Source > «GitHub Actions». Para construirla en tu ordenador, en `web-build/`:
