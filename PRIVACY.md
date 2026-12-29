@@ -13,7 +13,6 @@ Las tres apps comparten código y funcionan igual. Donde pone «Praat», vale ta
 - **Versión web.** Tu progreso se guarda solo en tu navegador y se borra al borrar los datos del sitio. La corrección de voz usa el reconocimiento del navegador, que puede enviar el audio a su fabricante. La web está alojada en GitHub Pages: GitHub recibe tu dirección IP al cargarla, según su propia política.
 
 Contacto: https://github.com/maroanouadi-sys/praat/issues. Es público: no escribas ahí datos personales. _Añade un correo antes de publicar en las tiendas._
-Contacto: _añade aquí un correo antes de publicar_.
 
 ## Palabros (la app infantil)
 
