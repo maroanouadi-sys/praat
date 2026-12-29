@@ -55,7 +55,7 @@ export default function Verbos() {
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={{ backgroundColor: C.head, paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
-          <T heading bold size={34}>Español y {info.name}</T>
+          <T heading bold size={34}>Español {info.name.startsWith('i') ? 'e' : 'y'} {info.name}</T>
           <Button tone="white" icon="barbell" label={`Practicar ${practice.label} hasta ${target}`}
             onPress={() => router.push(`/practica?nivel=${target}${practice.query}`)} />
           {tab === 'clases' && <Button tone="white" icon="shuffle" label="¿Qué tipo de palabra es?" onPress={() => router.push(`/practica?nivel=${target}&tipo=clases`)} />}

@@ -92,6 +92,7 @@ function credit(a: string, b: string): number {
 /** El reconocedor da varias hipótesis: nos quedamos con la que más favorece al alumno. */
 export function score(target: string, hypotheses: string[]): Score {
   return hypotheses
+    .flatMap((h) => (info.alt ? [h, info.alt(h)] : [h]))
     .map((h) => scoreOne(target, h))
     .reduce((a, b) => (b.value > a.value ? b : a), scoreOne(target, ''));
 }

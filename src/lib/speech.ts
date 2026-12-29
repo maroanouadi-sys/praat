@@ -42,7 +42,7 @@ export function say(text: string, rate = 0.9) {
     const local = () => mine === turn && Speech.speak(text, { language: LANG, rate });
     if (!cloud) return void local();
     stopCloud = cloud.stop;
-    cloud.speak(text, { language: info.base === 'pt' ? LANG : info.base, rate: Math.max(0.7, rate) }).catch((e: { code?: string }) => {
+    cloud.speak(text, { language: ['pt', 'en'].includes(info.base) ? LANG : info.base, rate: Math.max(0.7, rate) }).catch((e: { code?: string }) => {
       if (['not_granted', 'unsupported', 'rate_limited', 'busy'].includes(e?.code ?? '')) local();
     });
   });

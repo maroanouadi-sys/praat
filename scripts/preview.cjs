@@ -7,6 +7,7 @@ const TEXT = {
   nl: ['Praat, neerlandés hablado', 'Vista previa de Praat, una app móvil para que hispanohablantes aprendan a hablar neerlandés. 84 lecciones de A0 a B2, 458 verbos, clases de palabras, modismos, tarjetas y simulacros de examen. Curso de idiomas, holandés.'],
   de: ['Sprich, alemán hablado', 'Vista previa de Sprich, una app móvil para que hispanohablantes aprendan a hablar alemán. 84 lecciones de A0 a B2, 480 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al Goethe-Institut. Curso de idiomas.'],
   pt: ['Fala, portugués hablado', 'Vista previa de Fala, una app móvil para que hispanohablantes aprendan a hablar portugués de Portugal. 84 lecciones de A0 a B2, 468 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces al CAPLE. Curso de idiomas.'],
+  gb: ['Talk, inglés hablado', 'Vista previa de Talk, una app móvil para que hispanohablantes aprendan a hablar inglés británico. 84 lecciones de A0 a B2, 536 verbos, clases de palabras, modismos, tarjetas y simulacros de examen con enlaces a Cambridge. Curso de idiomas.'],
   en: ['Palabros, inglés para niños', 'Vista previa de Palabros, un juego móvil para que niños de unos 9 años que hablan español aprendan inglés y los nueve tipos de palabras a la vez. Mapa de mundos con personajes de colores, 45 etapas, siete juegos y quizes. App infantil educativa, gramática.'],
 }[process.env.APP_LANG || 'nl'];
 const dist = path.resolve(process.argv[3] || path.join(__dirname, '../dist'));

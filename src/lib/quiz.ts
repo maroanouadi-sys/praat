@@ -45,7 +45,7 @@ export function buildPractice(level: Level, rng: Rng = Math.random, size = 12): 
     if (out.length >= size) break;
     const aux = i % 4 === 1 && !isThing(v) ? auxQuestion(v) : null;
     if (v.impersonal || (isThing(v) && i % 4 === 1)) out.push(kindQuestion(v));
-    else if (aux) out.push(aux);
+    else if (aux) out.push({ ...aux, options: shuffle(aux.options, rng) });
     else if (i % 4 === 3) out.push(kindQuestion(v));
     else out.push(formQuestion(v, rng));
   }

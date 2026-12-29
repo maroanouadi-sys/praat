@@ -202,7 +202,7 @@ test('los simulacros están completos y se corrigen por partes', () => {
       assert.equal(new Set(x.options).size, 3, x.q.ask);
       assert.ok(x.options.includes(x.q.options[0]) && x.q.why);
     }
-    for (const x of e.official) assert.match(x.url, /^https:\/\/(www\.goethe\.de|caple\.letras\.ulisboa\.pt|oefenexamensduo\.optimumassessment\.com|www\.inburgeren\.nl|www\.naarnederland\.nl|www\.staatsexamensnt2\.nl|oefenexamensnt2\.nl)(\/|$)/);
+    for (const x of e.official) assert.match(x.url, /^https:\/\/(www\.goethe\.de|caple\.letras\.ulisboa\.pt|oefenexamensduo\.optimumassessment\.com|www\.inburgeren\.nl|www\.naarnederland\.nl|www\.staatsexamensnt2\.nl|www\.cambridgeenglish\.org|ielts\.org|takeielts\.britishcouncil\.org|oefenexamensnt2\.nl)(\/|$)/);
     assert.equal(gradeExam(items, items.map(() => 1)).weakest, 1);
     // Fallar todo lo de escribir suspende, aunque lo demás esté perfecto.
     assert.ok(gradeExam(items, items.map((x) => (x.part === 'escribir' ? 0 : 1))).weakest < EXAM_PASS);

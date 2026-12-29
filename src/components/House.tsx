@@ -109,5 +109,40 @@ function TileHouse({ index, lit, width }: Props) {
   );
 }
 
+const BRICKS = ['#B5553C', '#8F4336', '#C98A5A', '#A8483F'];
+const DOORS = ['#1F3B6E', '#C2362B', '#1F5B45', '#2A2A33', '#E0A526'];
+
+/** Casa inglesa de ladrillo, con mirador y puerta de color. */
+function BrickHouse({ index, lit, width }: Props) {
+  const wall = BRICKS[(index + Math.floor(index / 4)) % BRICKS.length];
+  const door = DOORS[index % DOORS.length];
+  const glass = lit ? C.lamp : '#1B2540';
+  const top = [58, 50, 64][index % 3];
+  const flip = index % 2 === 1;
+  const x = (n: number) => (flip ? 100 - n : n);
+  const box = (cx: number, y: number, w: number, h: number) => `M${x(cx) - w / 2} ${y}h${w}v${h}h${-w}Z`;
+  const courses: string[] = [];
+  for (let y = top + 7, i = 0; y < 176; y += 7, i++) for (let b = 12 + (i % 2) * 7; b < 86; b += 14) courses.push(`M${b} ${y}h6`);
+  const panes = [box(24, top + 14, 15, 24), box(44, top + 14, 15, 24), box(76, top + 14, 15, 24), box(22, 134, 11, 30), box(34, 134, 13, 30), box(46, 134, 11, 30)];
+  return (
+    <Svg width={width} height={width * 1.8} viewBox="0 0 100 180">
+      <Rect x={x(78) - 8} y={top - 44} width={16} height={40} fill={wall} />
+      <Path d={`M${x(78) - 10} ${top - 44}h20M${x(74)} ${top - 46}v-7M${x(82)} ${top - 46}v-7`} stroke="#E8D9C0" strokeWidth={4} />
+      <Path d={`M4 ${top}L18 ${top - 30}H82L96 ${top}Z`} fill="#4B5563" />
+      <Rect x={8} y={top} width={84} height={180 - top} fill={wall} />
+      <Path d={courses.join('')} stroke="#FFFFFF" strokeOpacity={0.28} strokeWidth={1.4} />
+      <Path d={`M4 ${top}H96M8 122H92`} stroke="#FFFFFF" strokeWidth={4} />
+      <Path d={`M${x(12)} 128H${x(56)}V180H${x(12)}Z`} fill="#F3EDE0" />
+      <Path d={`M${x(9)} 128H${x(59)}`} stroke="#4B5563" strokeWidth={6} />
+      <Path d={panes.join('')} fill={glass} stroke="#FFFFFF" strokeWidth={2.5} />
+      <Path d={[24, 44, 76].map((c) => `M${x(c) - 7.5} ${top + 26}h15`).join('')} stroke="#FFFFFF" strokeWidth={2} />
+      <Path d={`M${x(76) - 9} 180V146Q${x(76)} 134 ${x(76) + 9} 146V180Z`} fill={door} stroke="#FFFFFF" strokeWidth={2.5} />
+      <Path d={`M${x(76) - 6} 147Q${x(76)} 139 ${x(76) + 6} 147Z`} fill={glass} />
+      <Circle cx={x(76) + 5} cy={164} r={1.6} fill={C.lamp} />
+      <Rect x={x(76) - 14} y={175} width={28} height={5} fill="#C9CEDA" />
+    </Svg>
+  );
+}
+
 /** Una casa típica del país por lección. Las ventanas se encienden al completarla. */
-export const House = { nl: CanalHouse, de: TimberHouse, pt: TileHouse }[info.base as 'nl' | 'de' | 'pt'];
+export const House = { nl: CanalHouse, de: TimberHouse, pt: TileHouse, en: BrickHouse }[info.base as 'nl' | 'de' | 'pt' | 'en'];

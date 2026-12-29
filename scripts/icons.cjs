@@ -16,7 +16,13 @@ const tile = `
   <path d="M8 56H92V180H8Z" fill="#fff"/>
   ${[0, 1, 2, 3, 4].flatMap((i) => [66, 146, 162].map((y) => `<path d="M${18 + i * 16} ${y - 7}l7 7l-7 7l-7 -7Z" fill="#0A5A66"/>`)).join('')}
   <path d="M8 178V56H92V178" fill="none" stroke="#fff" stroke-width="6"/>${bubble('#0A5A66')}`;
+const brick = `
+  <path d="M64 24V4H84V46Z" fill="#9C4A36"/><path d="M62 6H86" stroke="#fff" stroke-width="6"/>
+  <path d="M10 60H90V180H10Z" fill="#B5553C"/><path d="M4 62L50 20L96 62Z" fill="#1F3B2E"/>
+  <path d="M10 178V62H90V178" fill="none" stroke="#fff" stroke-width="6"/><path d="M4 62L50 20L96 62" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M37 180V156Q50 142 63 156V180Z" fill="#fff"/>${bubble('#1F3B2E')}`;
 const SOLID = {
+  gb: 'M64 32V4H84V50L98 62H92V180H8V62H2L50 18ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
   de: 'M50 12L98 62L90 70V180H10V70L2 62ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
   pt: 'M16 28H84L98 56H92V180H8V56H2ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
 };
@@ -39,7 +45,7 @@ const page1 = (size, bg, scale, body) => `<body style="margin:0;background:${bg}
     await kid.screenshot({ path: path.join(__dirname, '../assets/en', name), omitBackground: true });
   }
   if (process.argv[2] === 'en') return browser.close();
-  for (const [lang, art, bg] of [['de', timber, '#F0B429'], ['pt', tile, '#FF8F6B']]) {
+  for (const [lang, art, bg] of [['de', timber, '#F0B429'], ['pt', tile, '#FF8F6B'], ['gb', brick, '#7CC4EE']]) {
     const page = await browser.newPage();
     require('fs').mkdirSync(path.join(__dirname, '../assets', lang), { recursive: true });
     for (const [name, size, back, scale, body] of [

@@ -60,6 +60,8 @@ export type Info = {
   /** Los reconocedores devuelven cifras: se pasan a palabras antes de comparar. */
   numbers: Record<string, string>;
   tidy: (text: string) => string;
+  /** Otra lectura válida de lo oído: «I am» por «I'm». */
+  alt?: (text: string) => string;
   can: Record<Level, string[]>;
   tutor: { variety: string; city: string; a2: string; b2: string };
   exam: string;

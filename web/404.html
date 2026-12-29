@@ -10,7 +10,7 @@
 (function () {
   var site = '__SITE__/', at = location.pathname;
   var app = at.indexOf(site) === 0 ? at.slice(site.length).split('/')[0] : '';
-  if (['neerlandes', 'aleman', 'portugues', 'ingles-ninos'].indexOf(app) < 0 || at.length <= (site + app + '/').length) return;
+  if (['neerlandes', 'aleman', 'portugues', 'ingles', 'ingles-ninos'].indexOf(app) < 0 || at.length <= (site + app + '/').length) return;
   try { sessionStorage.setItem('ruta', at + location.search + location.hash); } catch (e) {}
   location.replace(site + app + '/');
 })();
