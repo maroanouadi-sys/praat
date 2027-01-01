@@ -44,8 +44,12 @@ test('otra frase de la misma lección nunca aprueba', () => {
 test('el repaso espacia los aciertos y reinicia los fallos', () => {
   const now = 1_000;
   const a = nextCard(undefined, true, now);
-  const b = nextCard(a, true, now);
-  assert.ok(b.due > a.due && a.due > now);
+  const b = nextCard(a, true, a.due);
+  assert.ok(b.due > a.due && a.due > now && b.box === 2);
+  assert.deepEqual(nextCard(a, true, now), a, 'repetir el mismo día no sube de caja');
+  const night = new Date(2026, 9, 24, 23, 50).getTime();
+  assert.equal(nextCard(undefined, true, night).due, new Date(2026, 9, 25, 4).getTime());
+  assert.deepEqual(dueIds({ n: nextCard(undefined, true, new Date(2026, 4, 1, 20).getTime()) }, new Date(2026, 4, 2, 9).getTime()), ['n']);
   assert.deepEqual(nextCard(b, false, now), { box: 0, due: now });
   assert.deepEqual(dueIds({ a, x: { box: 0, due: now } }, now), ['x']);
 });

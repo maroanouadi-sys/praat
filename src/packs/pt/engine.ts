@@ -177,7 +177,7 @@ function spanishSubj(v: Verb): { now: string; past: string } {
   const full = /(t|v)iene$/.test(head) && !ar ? head.replace(/iene$/, 'enga') : undefined;
   const now = odd[inf] ?? full ?? (third ? stem + (ar ? 'e' : 'a') : ar ? `${stem.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/z$/, 'c')}e` : `${stem}a`);
   const el = meaning({ ...v, es: v.es }, true, 1)[1].replace(/[«»]/g, '').replace(/^él /, '').replace(/^(se|le|me) /, '').split(' ')[0];
-  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : ar && /ó$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || /^(dio|vio|rio)$/.test(el) ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
+  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : ar && /ó$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || /^(dio|vio|rio|frio)$/.test(el) ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
   const end = rest.length ? ` ${rest.join(' ')}` : '';
   return { now: me + now + end, past: me + past + end };
 }

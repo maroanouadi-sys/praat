@@ -323,7 +323,7 @@ export const VERBS: Verb[] = [
   I('B2', 'bijdragen', 'draag draagt droeg droegen bijgedragen', 'aa – oe – aa', 'contribuir', 'contribuyo', { prefix: 'bij' }),
   I('B2', 'voldoen', 'voldoe voldoet voldeed voldeden voldaan', 'único', 'cumplir', undefined, { note: 'Con «aan»: «voldoen aan de eisen», cumplir los requisitos.' }),
   R('B2', 'leiden', 'leid', 'dirigir', '~dirijo'),
-  R('B2', 'begeleiden', 'begeleid', 'guiar', '~guío'),
+  R('B2', 'begeleiden', 'begeleid', 'guiar'),
   I('B2', 'besluiten', 'besluit besluit besloot besloten besloten', 'ui – oo – o', 'decidir'),
   R('B2', 'concluderen', 'concludeer', 'concluir', 'concluyo'),
   R('B2', 'veronderstellen', 'veronderstel', 'suponer', 'supongo,supuse,suponía,supuesto,supondré'),

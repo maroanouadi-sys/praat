@@ -1,12 +1,16 @@
 /** Repaso espaciado (cajas de Leitner) y racha de días. Funciones puras. */
 export type Card = { box: number; due: number };
 
-const DAY = 86_400_000;
 const GAPS = [0, 1, 3, 7, 14, 30];
 
 export function nextCard(card: Card | undefined, ok: boolean, now: number): Card {
+  // Acertar antes de que toque (repetir la lección el mismo día) no demuestra que se recuerde: se queda igual.
+  if (ok && card && card.box > 0 && card.due > now) return card;
   const box = ok ? Math.min((card?.box ?? 0) + 1, GAPS.length - 1) : 0;
-  return { box, due: now + GAPS[box] * DAY };
+  if (!box) return { box, due: now };
+  // Toca a las cuatro de la madrugada de ese día, no a la hora exacta: mañana vale a cualquier hora.
+  const day = new Date(now);
+  return { box, due: new Date(day.getFullYear(), day.getMonth(), day.getDate() + GAPS[box], 4).getTime() };
 }
 
 /** Aprendida: la última vez salió bien. Si la fallas, vuelve a la primera caja y deja de contar. */
