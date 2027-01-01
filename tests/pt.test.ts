@@ -41,3 +41,18 @@ test('portugués: el buscador y el reconocedor', () => {
   assert.ok(score('Chamo-me Ana', ['chamo me ana']).value >= PASS);
   assert.equal(score('Às sete e meia', ['às 7h30']).value, 1);
 });
+
+test('portugués: el español del subjuntivo no inventa formas', () => {
+  const es = (id: string, t: string) => engine.tenses(verb(id)).find((x) => x.id === t)!.spanish;
+  for (const [id, t, want] of [['mudar', 'subp', 'si cambiara'], ['limpar', 'subp', 'si limpiara'], ['apoiar', 'subp', 'si apoyara'], ['estudar', 'subp', 'si estudiara'], ['estar', 'subp', 'si estuviera'], ['dar', 'subp', 'si diera'], ['rir-se', 'subp', 'si me riera'],
+    ['conter', 'subj', 'que contenga'], ['realizar-se', 'subj', 'que tenga lugar'], ['prever', 'subj', 'que prevea'], ['prever', 'impf', 'preveía'], ['prever', 'plus', 'había previsto'],
+    ['custar', 'pinf', 'para costar'], ['gostar', 'pinf', 'para gustarme'], ['falar', 'pinf', 'para hablar (yo)']]) assert.equal(es(id, t), want, `${id} ${t}`);
+  for (const [id, want] of [['colar', 'pegué'], ['engolir', 'tragué'], ['divulgar', 'divulgué'], ['revogar', 'derogué'], ['emagrecer', 'adelgacé']]) assert.ok(es(id, 'pret').startsWith(want), id);
+  for (const v of VERBS as unknown as engine.Verb[]) for (const t of engine.tenses(v)) assert.doesNotMatch(t.spanish, /iiera|[^u]gé( |$)|zé( |$)|(iena|nviena|ievo)( |$)/, `${v.id} ${t.id}`);
+});
+
+test('portugués: el acento de «doêssemos»', () => {
+  assert.equal(row('doer', 'subp', 3), 'doêssemos');
+  assert.equal(row('dar', 'subp', 3), 'déssemos');
+  assert.equal(row('poder', 'subp', 3), 'pudéssemos');
+});

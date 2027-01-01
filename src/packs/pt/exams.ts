@@ -77,7 +77,7 @@ LEER Do blogue da Lucía | Há três anos mudei-me para Aveiro. No início foi d
 ? Porque foi difícil no início? | Não conhecia pessoas | Não tinha trabalho | Chovia muito | «Não conhecia ninguém».
 ? Onde fez amigos? | Num coro | No curso de português | No trabalho | «Foi lá que fiz os meus melhores amigos».
 LEER Piscina do Parque | Horário: todos os dias das 7h às 21h; ao domingo, só até às 18h. Crianças com menos de 6 anos não pagam. À segunda, a piscina grande está reservada para clubes até às 10h.
-? Até que horas abre ao domingo? | Até às 18h | Até às 21h | Até às 10h | «Ao domingo, só até às 18h».
+? Até que horas está aberta ao domingo? | Até às 18h | Até às 21h | Até às 10h | «Ao domingo, só até às 18h».
 ? Quem não paga? | Uma criança de cinco anos | Uma criança de oito anos | Os estudantes | «Menos de 6 anos».
 ? Quando é que a piscina grande não está livre? | Segunda de manhã | Domingo à tarde | Todas as noites | Reservada para clubes los lunes hasta las diez.
 OIR Bom dia, fala do consultório Reis. A sua consulta de amanhã às nove foi cancelada. Pode vir na sexta às onze?
@@ -130,7 +130,7 @@ HABLAR O que faria se tivesse um ano livre? | ¿Qué haría con un año libre? |
 HABLAR Conte um problema que teve e como o resolveu. | Cuente un problema y cómo lo resolvió. | O meu vizinho fazia muito barulho. Falei com ele e encontrámos uma solução.
 HABLAR Quais são as vantagens e as desvantagens de viver na cidade? | Ventajas y desventajas de vivir en la ciudad. | Por um lado, há muita cultura; por outro, há barulho e as rendas são altas.
 ESCRIBIR Comprou um candeeiro pela internet e chegou partido. Escreva a reclamar e diga o que pretende. | Reclama por una lámpara rota y di qué quieres. | Exmos. Senhores, o candeeiro que encomendei chegou partido. Gostaria que me devolvessem o dinheiro. Envio a fatura em anexo. Com os melhores cumprimentos, Ana García
-ESCRIBIR Escreva a um amigo sobre as suas férias: como foram, o que mais gostou e proponha um encontro. | Cuenta tus vacaciones y propón veros. | Olá, João! As férias foram ótimas. Do que mais gostei foi do mar, embora a água estivesse fria. Quando tiveres tempo, encontramo-nos e mostro-te as fotografias. Um abraço, Ana
+ESCRIBIR Escreva a um amigo sobre as suas férias: como foram, do que mais gostou e proponha um encontro. | Cuenta tus vacaciones y propón veros. | Olá, João! As férias foram ótimas. Do que mais gostei foi do mar, embora a água estivesse fria. Quando tiveres tempo, encontramo-nos e mostro-te as fotografias. Um abraço, Ana
 
 == B2 | El examen oficial es el «DIPLE», del CAPLE. Se lee durante 75 minutos y se escucha durante unos 40. Después hay que escribir y hablar unos 20 minutos.
 @ Modelo: leer (PDF) | https://caple.letras.ulisboa.pt/files/exemplos/B2_DIPLE_CL_Modelo_2022.pdf

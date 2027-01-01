@@ -3,7 +3,7 @@ import { VOCAB_UNITS } from './vocab.ts';
 
 export type { DialogueLine, Lesson, Phrase, Unit } from '../../data/lesson.ts';
 
-/** Pronunciación aproximada: «z» es la th de think, «d» suave la de this, «sh» de silencio y «j» una jota muy floja. */
+/** Pronunciación aproximada: «z» es la th de think, «d» suave la de this, «sh» de silencio, «dy» la j de job y «j» una jota muy floja. */
 const MAIN = parseUnits(`
 == u1 | A0 | Primeras palabras
 # Saludar | Saludar, despedirte y dar las gracias
@@ -43,7 +43,7 @@ More slowly, please | Más despacio, por favor | mor slóuli plis
 What does this mean? | ¿Qué significa esto? | uót das dis min
 How do you say this? | ¿Cómo se dice esto? | jáu du iu séi dis | Nunca «how is said».
 I'm learning English | Estoy aprendiendo inglés | aim lérnin ínglish
-Just a moment | Un momento | yast a móument
+Just a moment | Un momento | dyast a móument
 > En una tienda te hablan muy deprisa.
 < That's twelve pounds fifty. Cash or card? | Son doce libras con cincuenta. ¿Efectivo o tarjeta?
 - Sorry, I don't understand | Perdona, no entiendo
@@ -97,7 +97,7 @@ I'm lost | Me he perdido | aim lost
 
 == u3 | A1 | En la calle
 # De compras | Comprar ropa y comida
-I'm just looking, thanks | Solo estoy mirando, gracias | aim yast lúkin zanks
+I'm just looking, thanks | Solo estoy mirando, gracias | aim dyast lúkin zanks
 Can I try this on? | ¿Me lo puedo probar? | kan ai trái dis on | «Try on» es probarse; «try» solo, intentar.
 Do you have a bigger size? | ¿Tiene una talla más grande? | du iu jav a bíga sáis | Las preguntas en presente llevan «do».
 It's too expensive | Es demasiado caro | its tu ekspénsiv
@@ -148,9 +148,9 @@ What do you do? | ¿A qué te dedicas? | uót du iu du | No es «¿qué haces ah
 I'm a teacher | Soy profesora | aim a tícha | Las profesiones llevan «a»: nunca «I'm teacher».
 I work in an office | Trabajo en una oficina | ai uérk in an ófis
 I start at nine | Empiezo a las nueve | ai start at náin
-I'm looking for a job | Busco trabajo | aim lúkin for a yob | «A job» es un empleo; «work» no se cuenta.
+I'm looking for a job | Busco trabajo | aim lúkin for a dyob | «A job» es un empleo; «work» no se cuenta.
 She works from home | Ella trabaja desde casa | shi uérks from jóum | Con she, el verbo lleva -s.
-I love my job | Me encanta mi trabajo | ai lav mai yob
+I love my job | Me encanta mi trabajo | ai lav mai dyob
 > Charlas con alguien en una boda.
 < So, what do you do? | Bueno, ¿a qué te dedicas?
 - I'm a teacher. And you? | Soy profesora. ¿Y tú?
@@ -193,10 +193,10 @@ I go to bed late | Me acuesto tarde | ai góu tu bed léit
 # En el médico | Explicar qué te pasa
 I'd like to make an appointment | Quisiera pedir cita | aid láik tu méik an apóintment | «Date» es una cita romántica o la fecha.
 I don't feel well | No me encuentro bien | ai dóunt fil uél
-I've had a headache since yesterday | Me duele la cabeza desde ayer | aiv jad a jédeik sins iésterdei | Lo que empezó antes y sigue va con «have had».
+I've had a headache since yesterday | Me duele la cabeza desde ayer | aiv jad a jédeik sins iésterdei | Lo que empezó antes y sigue va con «have» + participio.
 I have a temperature | Tengo fiebre | ai jav a témpricha
 It hurts here | Me duele aquí | it jerts jíer
-Is it serious? | ¿Es grave? | is it síerias | «Grave» en inglés es una tumba.
+Is it serious? | ¿Es grave? | is it síerias | «A grave», en inglés, es una tumba.
 Do I need a prescription? | ¿Necesito receta? | du ai nid a priskrípshon | «Recipe» es la receta de cocina.
 > En la consulta.
 < What seems to be the problem? | ¿Qué le ocurre?
@@ -210,7 +210,7 @@ I have to fill in this form | Tengo que rellenar este formulario | ai jaf tu fil
 I've brought my passport | He traído mi pasaporte | aiv brot mai pásport
 Where do I sign? | ¿Dónde firmo? | uér du ai sáin | La g de «sign» no suena.
 What documents do I need? | ¿Qué documentos necesito? | uót dókiuments du ai nid
-I've just moved here | Acabo de mudarme aquí | aiv yast muvd jíer | «Acabar de» se dice con «just».
+I've just moved here | Acabo de mudarme aquí | aiv dyast muvd jíer | «Acabar de» se dice con «just».
 How long will it take? | ¿Cuánto tardará? | jáu long uíl it téik
 Could you spell that? | ¿Me lo puede deletrear? | kud iu spel dat | «Could» suena más educado que «can».
 > Abres una cuenta de la biblioteca.
@@ -318,7 +318,7 @@ I'd like to make a complaint | Quisiera poner una reclamación | aid láik tu m�
 It stopped working after a week | Dejó de funcionar a la semana | it stopt uérkin áfta a uík | «Stop» + -ing: dejar de hacer algo.
 I'd like my money back | Quiero que me devuelvan el dinero | aid láik mai máni bak
 I've already called twice | Ya he llamado dos veces | aiv olrédi kold tuáis
-Could I speak to the manager? | ¿Podría hablar con el encargado? | kud ai spik tu de mánacha
+Could I speak to the manager? | ¿Podría hablar con el encargado? | kud ai spik tu de mánidya
 I still have the receipt | Todavía tengo el tique | ai stil jav de risít | La p de «receipt» no suena.
 That's not good enough | Con eso no basta | dats not gud ináf | «Enough» va detrás del adjetivo.
 > Devuelves unos auriculares.
@@ -566,7 +566,7 @@ He has short hair | Tiene el pelo corto | ji jas short jer | «Hair» es singula
 What's he like? | ¿Cómo es él? | uóts ji láik | Pregunta por el carácter; «how is he?», por la salud.
 He's really funny | Es muy gracioso | jis ríli fáni
 She looks like her father | Se parece a su padre | shi luks láik jer fáda
-He's wearing a blue jacket | Lleva una chaqueta azul | jis uérin a blu yáket
+He's wearing a blue jacket | Lleva una chaqueta azul | jis uérin a blu dyáket
 She's older than me | Es mayor que yo | shis óulda dan mi
 > Una amiga te presentará a alguien.
 < You have to meet my cousin! | ¡Tienes que conocer a mi primo!
@@ -670,7 +670,7 @@ I'd better get going | Debería irme ya | aid béta guet góuin
 # Comparar | Decir qué es mejor, igual o peor
 It's cheaper than the other one | Es más barato que el otro | its chípa dan di óda uán | Adjetivo corto: -er. Nunca «more cheap».
 This one's more comfortable | Este es más cómodo | dis uáns mor kámftabol | Adjetivo largo: more.
-It's the best pizza in town | Es la mejor pizza de la ciudad | its de best pítsa in táun | Tras un superlativo, «in», no «of».
+It's the best pizza in town | Es la mejor pizza de la ciudad | its de best pítsa in táun | Tras un superlativo, los lugares van con «in», no con «of».
 It's not as good as before | No es tan bueno como antes | its not as gud as bifór
 Which do you prefer? | ¿Cuál prefieres? | uích du iu prifér
 I'd rather stay here | Prefiero quedarme aquí | aid ráda stéi jíer | Con «would rather», el verbo va sin «to».
@@ -683,7 +683,7 @@ They're exactly the same | Son exactamente iguales | déir iksáktli de séim
 < Or we can cook at home. | O podemos cocinar en casa.
 - Yes, I'd rather stay here | Sí, prefiero quedarme aquí
 # Los vecinos | Presentarte y pedir favores
-I've just moved in next door | Acabo de mudarme al lado | aiv yast muvd in nekst dor
+I've just moved in next door | Acabo de mudarme al lado | aiv dyast muvd in nekst dor
 Could you do me a favour? | ¿Me harías un favor? | kud iu du mi a féiva | Hacer un favor es «do», no «make».
 Could you water my plants? | ¿Me regarías las plantas? | kud iu uóta mai plants
 When do they collect the rubbish? | ¿Cuándo recogen la basura? | uén du déi kolékt de rábish
@@ -782,7 +782,7 @@ He told me he'd be late | Me dijo que llegaría tarde | ji tóuld mi jid bi léi
 They asked me where I lived | Me preguntaron dónde vivía | déi askt mi uér ai livd | Sin inversión: nunca «where did I live».
 She asked me to call you | Me pidió que te llamara | shi askt mi tu kol iu | «Pedir que» se dice con «to».
 Apparently, they broke up | Por lo visto, han roto | apárentli déi bróuk ap
-I heard he got the job | He oído que le han dado el trabajo | ai jerd ji got de yob
+I heard he got the job | He oído que le han dado el trabajo | ai jerd ji got de dyob
 Who told you that? | ¿Quién te ha dicho eso? | ju tóuld iu dat
 > Hablas de un amigo común.
 < Is Mark coming tonight? | ¿Viene Mark esta noche?

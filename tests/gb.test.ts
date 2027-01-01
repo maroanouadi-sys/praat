@@ -47,3 +47,26 @@ test('inglés: el buscador encuentra formas y la práctica no regala la respuest
     assert.equal(new Set(q.options).size, 3, v.inf);
   }
 });
+
+test('inglés: el español de los verbos difíciles', () => {
+  const es = (inf: string, t: string) => tense(inf, t).spanish;
+  assert.equal(es('promote', 'pres'), 'promuevo');
+  assert.equal(es('foresee', 'past'), 'preví · preveía');
+  assert.equal(es('anticipate', 'perf'), 'he previsto');
+  assert.equal(es('stick', 'past'), 'pegué · pegaba');
+  assert.equal(es('might', 'pres'), 'podría');
+  assert.equal(es('might', 'neg'), 'puede que no');
+});
+
+test('inglés: solo son verbos con partícula los que la llevan', () => {
+  const list = engine.FILTERS.find((f) => f.value === 'frasal')!;
+  for (const inf of ['get up', 'look for', 'put up with', 'belong to']) assert.ok(list.test(verb(inf)), inf);
+  for (const inf of ['get married', 'be born', 'have to', 'fall asleep', 'take part in', 'go']) assert.ok(!list.test(verb(inf)), inf);
+});
+
+test('inglés: una variante correcta no sale como respuesta falsa', () => {
+  for (const [inf, also] of [['quit', 'quitted'], ['bet', 'betted'], ['show', 'showed']]) for (let n = 0; n < 200; n++) {
+    const q = engine.formQuestion(verb(inf), Math.random);
+    if (!q.hint!.startsWith('Present simple') && q.answer !== also) assert.ok(!q.options.includes(also), `${inf}: ${q.ask}`);
+  }
+});

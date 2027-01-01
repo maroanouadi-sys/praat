@@ -41,7 +41,7 @@ A1|lavar|lavarse|r
 A1|sentar|sentarse|r
 A1|ligar|llamar||Por teléfono y con «a»: liguei ao Rui.
 A1|começar|empezar||Con «a»: começo a trabalhar.
-A1|acabar|terminar||«Acabar de» + infinitivo, igual que en español.
+A1|acabar|terminar||«Acabar de» + infinitivo suele ir en pasado: acabei de chegar, acabo de llegar.
 A1|parar|parar
 A1|abrir|abrir
 A1|fechar|cerrar
@@ -214,7 +214,7 @@ B2|supor|suponer
 B2|influenciar|influir
 B2|causar|causar
 B2|esconder|esconder
-B2|negociar|negociar
+B2|negociar|negociar||También se oye «negoceio», «negoceias».
 B2|impor|imponerse|r
 B2|esforçar|esforzarse|r
 B2|comprometer|comprometerse|r|Con «a».
@@ -240,7 +240,7 @@ B2|garantir|garantizar
 B2|desfrutar|disfrutar||Con «de».
 B2|sofrer|sufrir
 B2|satisfazer|satisfacer
-B2|prever|prever
+B2|prever|prever|||preveo,,preveía,previsto
 B2|obter|obtener
 B2|dispor|disponer
 B2|intervir|intervenir
@@ -285,9 +285,9 @@ A1|atravessar|cruzar
 A1|reservar|reservar
 A1|escolher|elegir
 A1|fugir|huir
-A1|colar|pegar||Con pegamento. En clase, «copiar» es también colar.
+A1|colar|pegar||Con pegamento. En clase, «copiar» es también colar.|~,pegué
 A1|pentear|peinarse|r
-A1|calçar|calzarse|r
+A1|calçar|calzarse|r||~,calcé
 A1|mandar|mandar
 A1|cuidar|cuidar||Con «de».
 A1|partilhar|compartir
@@ -326,7 +326,7 @@ A2|surpreender|sorprender
 A2|abraçar|abrazar
 A2|pendurar|colgar
 A2|aspirar|pasar la aspiradora
-A2|engomar|planchar||En el norte se dice «passar a ferro».
+A2|engomar|planchar||También se dice «passar a ferro».
 A2|colecionar|coleccionar
 A2|escalar|escalar
 A2|acampar|acampar
@@ -334,7 +334,7 @@ A2|grelhar|asar a la plancha
 A2|controlar|controlar
 A2|aterrar|aterrizar
 A2|separar|separar
-A2|engolir|tragar
+A2|engolir|tragar|||~,tragué
 A2|sonhar|soñar||Con «com».
 A2|costumar|acostumbrar||Con infinitivo directo: costumo ler, suelo leer.
 A2|regressar|regresar
@@ -347,7 +347,7 @@ A2|arranjar|conseguir||También es arreglar: palabra comodín.
 A2|magoar|hacerse daño|r
 A2|molhar|mojar
 A2|engordar|engordar
-A2|emagrecer|adelgazar
+A2|emagrecer|adelgazar|||~,adelgacé
 A2|melhorar|mejorar
 A2|piorar|empeorar
 B1|votar|votar
@@ -405,7 +405,7 @@ B1|assistir|asistir||«Assistir a» es también ver un espectáculo.
 B1|conviver|convivir
 B1|acostumar|acostumbrarse|r
 B1|sobreviver|sobrevivir
-B1|divulgar|divulgar
+B1|divulgar|divulgar|||~,divulgué
 B1|apostar|apostar||Con «em».
 B1|falhar|fallar
 B1|acrescentar|añadir
@@ -461,7 +461,7 @@ B2|iludir|engañar
 B2|publicar|publicar
 B2|redigir|redactar
 B2|iniciar|iniciar
-B2|revogar|derogar
+B2|revogar|derogar|||~,derogué
 B2|superar|superar
 B2|recorrer|recurrir||Con «a».
 B2|reagir|reaccionar||Con «a».

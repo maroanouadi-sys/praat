@@ -28,9 +28,9 @@ cheese | el queso | chis
 an egg | el huevo | an eg
 milk | la leche | milk
 sugar | el azúcar | shúga | Aquí la s suena «sh».
-jam | la mermelada | yam | «Marmalade» es solo la de cítricos.
+jam | la mermelada | dyam | «Marmalade» es solo la de cítricos.
 honey | la miel | jáni
-juice | el zumo | yus | La i no suena.
+juice | el zumo | dyus | La i no suena.
 tea | el té | ti
 toast | la tostada | tóust | No se cuenta: «a slice of toast».
 breakfast | el desayuno | brékfast
@@ -101,7 +101,7 @@ a T-shirt | la camiseta | a tíshert
 trousers | los pantalones | tráusas | Siempre en plural. En EE. UU., «pants».
 a skirt | la falda | a skert
 a dress | el vestido | a dres
-a jumper | el jersey | a yámpa
+a jumper | el jersey | a dyámpa
 a coat | el abrigo | a kóut
 shoes | los zapatos | shus
 socks | los calcetines | soks
@@ -197,7 +197,7 @@ a contract | el contrato | a kóntrakt
 a meeting | la reunión | a mítin
 a deadline | la fecha límite | a dédlain
 a skill | la habilidad | a skil
-staff | la plantilla | staf | El personal, en singular y sin «a».
+staff | la plantilla | staf | El personal. Sin «a», y a menudo con verbo en plural: the staff are friendly.
 a branch | la sucursal | a branch
 a payslip | la nómina | a péislip
 a day off | el día libre | a déi of
@@ -424,7 +424,7 @@ flu | la gripe | flu
 pain | el dolor | péin
 an injury | la lesión | an índyuri
 a nurse | la enfermera | a ners
-an allergy | la alergia | an álayi
+an allergy | la alergia | an áladyi
 an ambulance | la ambulancia | an ámbiulans
 > Llamas al centro de salud.
 < What's the problem? | ¿Qué le pasa?

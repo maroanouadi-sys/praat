@@ -173,9 +173,11 @@ function spanishSubj(v: Verb): { now: string; past: string } {
   const ar = inf.endsWith('ar');
   const stem = head.slice(0, -1);
   const third = !/[oy]$/.test(head) || inf === 'gustar';
-  const now = odd[inf] ?? (third ? stem + (ar ? 'e' : 'a') : ar ? `${stem.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/z$/, 'c')}e` : `${stem}a`);
+  // «Tiene», «conviene»: la tercera persona vuelve a la raíz del yo.
+  const full = /(t|v)iene$/.test(head) && !ar ? head.replace(/iene$/, 'enga') : undefined;
+  const now = odd[inf] ?? full ?? (third ? stem + (ar ? 'e' : 'a') : ar ? `${stem.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/z$/, 'c')}e` : `${stem}a`);
   const el = meaning({ ...v, es: v.es }, true, 1)[1].replace(/[«»]/g, '').replace(/^él /, '').replace(/^(se|le|me) /, '').split(' ')[0];
-  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : /[^iy]ó$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || el === 'dio' || el === 'vio' ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
+  const past = inf === 'ser' || inf === 'ir' ? 'fuera' : ar && /ó$/.test(el) ? `${el.slice(0, -1)}ara` : /yó$/.test(el) ? `${el.slice(0, -1)}era` : /ió$/.test(el) || /^(dio|vio|rio)$/.test(el) ? `${el.slice(0, -1)}era` : /jo$/.test(el) ? `${el.slice(0, -1)}era` : `${el.slice(0, -1).replace(/z$/, 'c')}iera`;
   const end = rest.length ? ` ${rest.join(' ')}` : '';
   return { now: me + now + end, past: me + past + end };
 }
@@ -189,7 +191,7 @@ export function tenses(v: Verb): Tense[] {
   // Del pretérito de «eles» salen dos tiempos: fizeram → fizesse, fizer.
   const third = v.pret[4].replace(/ram$/, '');
   const open = third.replace(/í$/, 'i');
-  const accent: Record<string, string> = { a: 'á', i: 'í', 'í': 'í', o: 'ô', e: v.kind === 'irregular' && v.pattern !== 'solo el participio' && !/[^aeiou]er$/.test(v.inf) || oddOf(v.inf)?.[1].pret ? 'é' : 'ê' };
+  const accent: Record<string, string> = { a: 'á', i: 'í', 'í': 'í', o: 'ô', e: v.kind === 'irregular' && v.pattern !== 'solo el participio' && !/[^aeiou]er$/.test(v.inf) && v.inf !== 'doer' || (v.inf !== 'doer' && oddOf(v.inf)?.[1].pret) ? 'é' : 'ê' };
   const imp = (i: number) => (i === 3 ? `${third.slice(0, -1)}${accent[third.slice(-1)]}ssemos` : `${third}sse${['', 's', '', '', 'm'][i]}`);
   const fsub = (i: number) => (i === 0 || i === 2 ? `${open}r` : i === 3 ? `${open}rmos` : `${third}re${i === 1 ? 's' : 'm'}`);
   const pin = (i: number) => (i === 0 || i === 2 ? v.inf : (v.inf.replace('ô', 'o').replace(/([au])ir$/, (m, x) => (/[gq]uir$/.test(v.inf) || i === 3 ? m : `${x}ír`))) + ['', 'es', '', 'mos', 'em'][i]);
@@ -205,7 +207,7 @@ export function tenses(v: Verb): Tense[] {
     { id: 'subj', nl: 'Conjuntivo presente', es: 'Subjuntivo presente', spanish: `que ${sub.now}`, rows: rows((i) => before(v, v.subj[i], i)) },
     { id: 'subp', nl: 'Conjuntivo imperfeito', es: 'Subjuntivo imperfecto', spanish: `si ${sub.past}`, rows: rows((i) => before(v, imp(i), i)) },
     { id: 'subf', nl: 'Conjuntivo futuro', es: 'Tras «quando» y «se»: aquí el español usa otro tiempo', spanish: `cuando ${sub.now}`, rows: rows((i) => before(v, fsub(i), i)) },
-    { id: 'pinf', nl: 'Infinitivo pessoal', es: 'Infinitivo con persona, no existe en español', spanish: `para ${v.es.replace(/se( |$)/, 'me$1')} (yo)`, rows: rows((i) => before(v, pin(i), i)) },
+    { id: 'pinf', nl: 'Infinitivo pessoal', es: 'Infinitivo con persona, no existe en español', spanish: has === 'ha' ? `para ${v.es === 'gustar' ? 'gustarme' : v.es}` : `para ${v.es.replace(/se( |$)/, 'me$1')} (yo)`, rows: rows((i) => before(v, pin(i), i)) },
   ];
 }
 
@@ -228,7 +230,7 @@ export function explain(v: Verb): string {
     : v.kind === 'cambio' ? `Casi regular: ${v.pattern}.`
     : v.pattern === 'único' ? 'Irregular: apréndelo de memoria.'
     : v.pattern!.startsWith('como') ? `Irregular. Se conjuga ${v.pattern}.` : `Irregular. Patrón: ${v.pattern}.`;
-  return `${rule} El auxiliar es siempre «ter».${v.impersonal ? ' Solo se usa en tercera persona.' : ''}`;
+  return `${rule} El auxiliar es «ter».${v.impersonal ? ' Solo se usa en tercera persona.' : ''}`;
 }
 
 export const FILTERS: FilterInfo<Verb>[] = [
@@ -239,7 +241,7 @@ export const FILTERS: FilterInfo<Verb>[] = [
   { value: 'ar', label: '-ar', test: (v) => v.inf.endsWith('ar'), about: 'falo, falas, fala, falamos, falam. El grupo más grande.' },
   { value: 'er', label: '-er', test: (v) => v.inf.endsWith('er') || v.inf.endsWith('or') || v.inf.endsWith('ôr'), about: 'como, comes, come, comemos, comem. «Pôr» y sus compuestos vienen de aquí.' },
   { value: 'ir', label: '-ir', test: (v) => v.inf.endsWith('ir'), about: 'parto, partes, parte, partimos, partem. Muchos cambian la vocal en «eu».' },
-  { value: 'reflexivo', label: 'Reflexivos', test: (v) => !!v.refl, about: 'El pronombre va detrás y con guion: chamo-me. En negativas y preguntas pasa delante: não me chamo.' },
+  { value: 'reflexivo', label: 'Reflexivos', test: (v) => !!v.refl, about: 'El pronombre va detrás y con guion: chamo-me. Con «não» o un interrogativo pasa delante: não me chamo.' },
 ];
 
 const pick = <T>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)];

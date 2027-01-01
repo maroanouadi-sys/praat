@@ -107,7 +107,7 @@ A1|come back|volver
 A1|sign|firmar||La g no suena.
 A2|should|deber|m|Para consejos: you should rest, deberías descansar.|debería,debería,debería,debido,debería
 A2|may|poder|m|Permiso formal o posibilidad: it may rain.
-A2|might|poder|m|Posibilidad más remota: I might go, quizá vaya.
+A2|might|poder|m|Posibilidad más remota: I might go, quizá vaya.|podría,podría,podría,podido,podría
 A2|remember|recordar|s|Acordarse de algo. Recordárselo a otro es «remind».
 A2|remind|recordar||A otra persona: remind me to call.
 A2|forget|olvidar
@@ -129,7 +129,7 @@ A2|throw|lanzar
 A2|catch|atrapar||También coger el tren o un resfriado.
 A2|fall|caer
 A2|fall asleep|dormirse
-A2|hurt|doler|s|My leg hurts, me duele la pierna. También hacer daño.
+A2|hurt|doler||My leg hurts, me duele la pierna. También hacer daño.
 A2|cut|cortar
 A2|feel|sentirse||Sin reflexivo: I feel tired.
 A2|seem|parecer|s
@@ -362,7 +362,7 @@ B1|shake|agitar||Shake hands, darse la mano.
 B1|shine|brillar|||brilla,brilló,brillaba,brillado,brillará
 B1|shoot|disparar
 B1|spread|extender
-B1|stick|pegar||Con pegamento.
+B1|stick|pegar||Con pegamento.|~,pegué
 B1|tear|rasgar||Suena «ter». «Tear», lágrima, suena «tíer».|~,rasgué
 B1|beat|vencer||Beat someone, ganar a alguien.|~venzo
 B1|bet|apostar
@@ -376,7 +376,7 @@ B2|adjust|ajustar
 B2|adopt|adoptar
 B2|aim|aspirar||Con «to»: we aim to help.
 B2|analyse|analizar
-B2|anticipate|prever
+B2|anticipate|prever|||preveo,,preveía,previsto
 B2|appeal|atraer||Con «to». También apelar.
 B2|appoint|nombrar
 B2|appreciate|valorar|s|I'd appreciate it, te lo agradecería.
@@ -446,7 +446,7 @@ B2|fall out|pelearse||Dejar de hablarse. También caerse el pelo.
 B2|figure out|entender||Tras darle vueltas.
 B2|flee|huir
 B2|focus|centrarse||Con «on».
-B2|foresee|prever
+B2|foresee|prever|||preveo,,preveía,previsto
 B2|freeze|congelar
 B2|fulfil|cumplir||Un sueño o un requisito.
 B2|gather|reunir
@@ -489,7 +489,7 @@ B2|persuade|persuadir
 B2|postpone|posponer
 B2|predict|predecir|||predigo,predije,predecía,predicho,predeciré
 B2|proceed|proceder
-B2|promote|promover||También ascender en el trabajo.
+B2|promote|promover||También ascender en el trabajo.|promuevo
 B2|propose|proponer||También pedir matrimonio.
 B2|prove|demostrar||Falso amigo: probar es «try» o «taste».
 B2|pursue|perseguir

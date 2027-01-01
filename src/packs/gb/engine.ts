@@ -30,12 +30,12 @@ strike struck struck;swing swung swung;undertake undertook undertaken;withdraw w
 foresee foresaw foreseen;mislead misled misled;undergo underwent undergone;weep wept wept;overhear overheard overheard;misunderstand misunderstood misunderstood;rebuild rebuilt rebuilt;undo undid undone;uphold upheld upheld;cling clung clung;flee fled fled
 `.trim().split(/[;\n]/).map((x) => { const [k, ...f] = x.trim().split(' '); return [k, f.join(' ')]; }));
 
-const MODALS: Record<string, { past: string; no: string; pastNo: string; pastEs?: string }> = {
+const MODALS: Record<string, { past: string; no: string; pastNo: string; noEs?: string }> = {
   can: { past: 'could', no: "can't", pastNo: "couldn't" },
   must: { past: 'had to', no: "mustn't", pastNo: "didn't have to" },
   should: { past: 'should have…', no: "shouldn't", pastNo: "shouldn't have…" },
-  may: { past: 'may have…', no: 'may not', pastNo: 'may not have…' },
-  might: { past: 'might have…', no: 'might not', pastNo: 'might not have…' },
+  may: { past: 'may have…', no: 'may not', pastNo: 'may not have…', noEs: 'no puedo · puede que no' },
+  might: { past: 'might have…', no: 'might not', pastNo: 'might not have…', noEs: 'puede que no' },
 };
 
 /** Con varias sílabas, la consonante se dobla si el acento cae al final. Las en -l la doblan siempre en inglés británico. */
@@ -101,7 +101,7 @@ export function tenses(v: Verb): Tense[] {
     const done = `${m.past.replace('…', '')}${have ? ' done' : ''}`;
     return [
       { id: 'pres', nl: 'Present', es: 'Presente: igual en todas las personas', spanish: s.pres, rows: rows(() => v.base) },
-      { id: 'neg', nl: 'Negative', es: 'Negativo, sin «don’t»', spanish: `no ${s.pres}`, rows: rows(() => m.no) },
+      { id: 'neg', nl: 'Negative', es: 'Negativo, sin «don’t»', spanish: m.noEs ?? `no ${s.pres}`, rows: rows(() => m.no) },
       { id: 'past', nl: have ? 'Modal + have done' : 'Past', es: have ? 'Para hablar del pasado' : 'Pasado', spanish: have ? `${s.pres} haber hecho` : `${s.pret} · ${s.impf}`, rows: rows(() => done) },
     ];
   }
@@ -138,14 +138,18 @@ export const extra = (v: Verb) => (v.kind === 'modal' ? `Pregunta: ${v.base === 
   : v.impersonal ? `Preguntas: Does it ${v.inf}? Did it ${v.inf}?`
   : `Preguntas: Do you ${v.inf}? Does he ${v.inf}? Did you ${v.inf}? Negativo en pasado: I didn't ${v.inf}.`);
 
+/** Varias palabras no siempre son un verbo con partícula: «get married» o «have to» no lo son. */
+const FIXED = /^(be born|fall asleep|have to|get (dressed|married|rid of|used to)|take (part in|care of|advantage of|for granted))$/;
+const phrasal = (v: Verb) => !!v.rest && !FIXED.test(v.inf);
+
 export function explain(v: Verb): string {
   if (v.kind === 'modal') return 'Verbo modal: no lleva -s, ni «do», ni «to» detrás.';
   const sound = /[td]e?$/.test(v.base) ? '«id»' : /([pkxs]|sh|ch|ce|pe|ke|ff|augh|cough)$/.test(v.base) ? '«t»' : null;
   const rule = v.kind === 'regular' ? `Regular: ${v.past}.${sound ? ` La -ed suena ${sound}.` : ' En la -ed no se pronuncia la e.'}`
     : v.base === 'be' ? 'El más irregular: tiene formas propias para cada persona.'
     : v.pattern === 'único' ? 'Irregular: apréndelo de memoria.' : `Irregular. Patrón: ${v.pattern}.`;
-  const particle = v.rest ? ' Es un verbo con partícula: su significado no se deduce de las palabras sueltas.' : '';
-  return `${rule}${particle}${v.stative && v.base !== 'be' ? ' Verbo de estado: no se usa en continuo.' : ''}${v.impersonal ? ' Solo se usa con «it».' : ''}`;
+  const particle = phrasal(v) ? ' Es un verbo con partícula: su significado no siempre se deduce de las palabras sueltas.' : '';
+  return `${rule}${particle}${v.stative && v.base !== 'be' ? ' Verbo de estado: normalmente no se usa en continuo.' : ''}${v.impersonal ? ' Solo se usa con «it».' : ''}`;
 }
 
 export const FILTERS: FilterInfo<Verb>[] = [
@@ -155,13 +159,16 @@ export const FILTERS: FilterInfo<Verb>[] = [
   { value: 'iguales', label: 'Sin cambios', test: (v) => v.pattern === 'las tres formas iguales', about: 'Las tres formas se escriben igual: put, put, put. Ojo: «read» en pasado suena «red».' },
   { value: 'dos', label: 'Dos formas', test: (v) => v.pattern === 'pasado y participio iguales', about: 'Pasado y participio coinciden: buy, bought, bought.' },
   { value: 'iau', label: 'i – a – u', test: (v) => v.pattern === 'i – a – u', about: 'La vocal cambia siempre igual: sing, sang, sung.' },
-  { value: 'frasal', label: 'Con partícula', test: (v) => !!v.rest, about: 'Phrasal verbs: la partícula cambia el significado. «Look» es mirar; «look for», buscar.' },
-  { value: 'estado', label: 'De estado', test: (v) => !!v.stative, about: 'Gustos, ideas y posesión. No van en continuo: «I want», nunca «I’m wanting».' },
+  { value: 'frasal', label: 'Con partícula', test: phrasal, about: 'Phrasal verbs: la partícula cambia el significado. «Look» es mirar; «look for», buscar.' },
+  { value: 'estado', label: 'De estado', test: (v) => !!v.stative, about: 'Gustos, ideas y posesión. Normalmente no van en continuo: «I want», no «I’m wanting».' },
   { value: 'modal', label: 'Modales', test: (v) => v.kind === 'modal', about: 'Can, must, should, may y might: sin -s, sin «do» y sin «to».' },
 ];
 
 const pick = <T>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)];
 const uniq = (list: string[]) => [...new Set(list)];
+
+/** Variantes también correctas: no pueden salir como respuesta falsa. */
+const ALSO: Record<string, string> = { quit: 'quitted', bet: 'betted', show: 'showed' };
 
 export function formQuestion(v: Verb, rng: Rng): Question {
   const easy = v.level === 'A0' || v.level === 'A1';
@@ -180,7 +187,7 @@ export function formQuestion(v: Verb, rng: Rng): Question {
   const form = { pres: presOf(v, i), past: pastOf(v, i), perf: v.part + v.rest }[which];
   // Errores típicos: -s donde no toca, o tratar como regular un irregular.
   const wrong = [...shuffle([v.base === 'be' ? 'be' : v.base, v.third, v.past, v.part], rng), v.kind === 'irregular' && v.base !== 'be' ? edOf(v.base) : v.ing, v.ing].map((f) => f + v.rest);
-  const options = uniq(wrong).filter((f) => f !== form && !(which !== 'pres' && v.base === 'be' && f === 'was')).slice(0, 2);
+  const options = uniq(wrong).filter((f) => f !== form && !(which !== 'pres' && f === ALSO[v.inf]) && !(which !== 'pres' && v.base === 'be' && f === 'was')).slice(0, 2);
   const names = { pres: 'Present simple: hábito', past: 'Past simple: pasado', perf: 'Present perfect: participio' };
   const all = meaning(v, which !== 'pres', person);
   return {
