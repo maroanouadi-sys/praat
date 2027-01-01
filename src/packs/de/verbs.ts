@@ -166,7 +166,7 @@ B1|gewöhnen|acostumbrarse||r|Con «an».
 B1|irren|equivocarse||r
 B1|verspäten|retrasarse||r
 B1|leisten|permitirse||d|Un gasto: ich kann mir das nicht leisten.
-B1|merken|memorizar||d|Sin «sich» es darse cuenta.
+B1|merken|memorizar||d|Sin «sich» es darse cuenta.|~,memoricé
 B1|verändern|cambiar||r|Uno mismo o la situación.
 B1|ändern|cambiar|||Un detalle: den Termin ändern.
 B1|wechseln|cambiar|||Sustituir: Geld, das Thema wechseln.
@@ -315,7 +315,7 @@ A2|klicken|hacer clic
 A2|installieren|instalar
 A2|ab·sagen|cancelar|||Una cita o un plan.
 A2|verschieben|aplazar|= verschob verschoben
-A2|verlängern|alargar|||También es renovar un contrato o un libro.
+A2|verlängern|alargar|||También es renovar un contrato o un libro.|~,alargué
 A2|verpassen|perder|||El tren o una ocasión.
 A2|ab·geben|entregar|gibt gab gegeben
 A2|zurück·rufen|devolver la llamada|= rief gerufen
@@ -413,7 +413,7 @@ B1|stehlen|robar|stiehlt stahl gestohlen
 B1|fliehen|huir|= floh geflohen|s
 B1|verfolgen|perseguir
 B1|treten|pisar|tritt trat getreten||También es dar una patada.
-B1|kleben|pegar|||Con pegamento.
+B1|kleben|pegar|||Con pegamento.|~,pegué
 B1|messen|medir|misst maß gemessen
 B1|erfahren|enterarse|erfährt erfuhr erfahren||Sin «sich» y con «von».
 B1|verraten|revelar|verrät verriet verraten||También es traicionar.

@@ -284,7 +284,7 @@ B1|de mijne|el mío, la mía|Dat is de mijne|Ese es el mío
 B1|die van jou|el tuyo, la tuya|Is dit die van jou?|¿Este es el tuyo?
 B2|hetgeen|lo que, formal|hetgeen u zegt|lo que usted dice
 B2|wier|cuyo, con una mujer o en plural|de vrouw wier zoon hier werkt|la mujer cuyo hijo trabaja aquí
-B2|deze|este último, formal|Deze is niet akkoord|Este último no está de acuerdo
+B2|deze|este último, formal|Deze gaat niet akkoord|Este último no está de acuerdo
 B2|eenieder|cada cual, formal|Eenieder is welkom|Cada cual es bienvenido
 `);
 

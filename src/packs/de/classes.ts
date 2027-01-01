@@ -53,7 +53,7 @@ const NOUNS = parseWords(`
 A0|der Mann|el hombre|Der Mann ist alt|El hombre es mayor
 A0|die Frau|la mujer|Die Frau heißt Eva|La mujer se llama Eva
 A0|das Kind|el niño, la niña|Das Kind schläft|El niño duerme
-A0|der Freund|el amigo, el novio|Er ist mein Freund|Es mi amigo
+A0|der Freund|el amigo, el novio|Er ist mein Freund|Es mi amigo, o mi novio
 A0|der Name|el nombre|Wie ist Ihr Name?|¿Cuál es su nombre?
 A0|der Tag|el día|Der Tag ist schön|El día es bonito
 A0|die Nacht|la noche|Die Nacht ist kurz|La noche es corta
@@ -203,7 +203,7 @@ B2|des|del, con genitivo|am Ende des Jahres|al final del año
 B2|jeglicher|cualquier, todo tipo de|jeglicher Zweifel|cualquier duda
 B2|sämtliche|la totalidad de|sämtliche Unterlagen|la totalidad de los papeles
 B1|irgendein|algún, cualquiera|irgendein Buch|un libro cualquiera
-B1|solcher|semejante|solche Leute|gente así
+B1|solcher|semejante|ein solcher Fehler|un error semejante
 B2|derselbe|el mismo|derselbe Mann|el mismo hombre
 `);
 const PRONOUNS = parseWords(`

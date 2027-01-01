@@ -195,7 +195,7 @@ export const EXAMS: Exam[] = [
         qs: [
           c('Wat moet een vrijwilliger vooral hebben?', 'Geduld', 'Een diploma', 'Ervaring als docent', '«Geduld is belangrijker dan een diploma».'),
           c('Wat krijgt een vrijwilliger?', 'Een training en reiskosten', 'Een klein salaris', 'Gratis taalles', '«Vergoeden» es reembolsar. Sueldo no hay.'),
-          c('Hoe vaak help je?', 'Elke week', 'Elke dag', 'Elke maand', '«Één keer per week».'),
+          c('Hoe vaak help je?', 'Elke week', 'Elke dag', 'Elke maand', '«één keer per week».'),
         ],
       },
     ],

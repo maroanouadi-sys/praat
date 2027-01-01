@@ -568,7 +568,7 @@ const MAIN: Unit[] = [
         ['Wie is dat?', '¿Quién es ese?', 'vi is dat', '«Wie» es quién; no lo confundas con «wij», nosotros.'],
         ['Waar is de wc?', '¿Dónde está el baño?', 'váar is de vee-sée', 'Las letras se leen «wee-cee».'],
         ['Wanneer kom je?', '¿Cuándo vienes?', 'vanéer kom ye'],
-        ['Hoeveel is het?', '¿Cuánto es?', 'húfeel is et'],
+        ['Hoeveel is het?', '¿Cuánto es?', 'huvéel is et'],
         ['Waarom niet?', '¿Por qué no?', 'vaaróm nit'],
         ['Wat wil je drinken?', '¿Qué quieres beber?', 'vat vil ye drínke'],
       ], 'Estás en casa de una compañera por primera vez.', [
@@ -576,14 +576,14 @@ const MAIN: Unit[] = [
         ['tu', 'Waar is de wc?', '¿Dónde está el baño?'],
         ['otro', 'Daar, links.', 'Allí, a la izquierda.'],
         ['tu', 'Wie is dat?', '¿Quién es ese?'],
-        ['otro', 'Dat is mijn broer.', 'Ese es mi hermano.'],
-        ['tu', 'Wat wil je drinken?', '¿Qué quieres beber?'],
+        ['otro', 'Dat is mijn broer. Hij drinkt geen koffie.', 'Ese es mi hermano. No bebe café.'],
+        ['tu', 'Waarom niet?', '¿Por qué no?'],
       ]),
       lesson('u11l2', 'Hambre y sed', 'Decir qué comes y qué te gusta', [
         ['Ik heb honger', 'Tengo hambre', 'ik hep hónger', 'La ng es un solo sonido, como en «tengo» sin la g.'],
         ['Ik heb dorst', 'Tengo sed', 'ik hep dorst'],
         ['Ik drink koffie met melk', 'Bebo café con leche', 'ik drink kófi met mélek', 'Entre l y k se cuela una vocal breve: «mélek».'],
-        ['Ik eet geen vlees', 'No como carne', 'ik éet jéen fléés'],
+        ['Ik eet geen vlees', 'No como carne', 'ik éet jéen flées'],
         ['Ik hou van kaas', 'Me gusta el queso', 'ik hau fan káas', '«Houden van» lleva sujeto: yo gusto de.'],
         ['Eet smakelijk!', '¡Que aproveche!', 'éet smáakelek'],
         ['Nog een beetje, graag', 'Un poco más, por favor', 'noj en béetye, jráaj'],
@@ -592,7 +592,7 @@ const MAIN: Unit[] = [
         ['tu', 'Ik heb honger', 'Tengo hambre'],
         ['otro', 'Er is soep met kip.', 'Hay sopa con pollo.'],
         ['tu', 'Ik eet geen vlees', 'No como carne'],
-        ['otro', 'Dan maak ik kaas en brood.', 'Entonces preparo queso y pan.'],
+        ['otro', 'Dan maak ik een broodje kaas.', 'Entonces preparo un bocadillo de queso.'],
         ['tu', 'Ik hou van kaas', 'Me gusta el queso'],
       ]),
       lesson('u11l3', 'Colores y tamaños', 'Describir una cosa y elegir otra', [
@@ -603,12 +603,12 @@ const MAIN: Unit[] = [
         ['Het is groot', 'Es grande', 'et is jróot'],
         ['Het is te klein', 'Es demasiado pequeño', 'et is te klein', '«Te» delante de un adjetivo es demasiado.'],
         ['Welke kleur wil je?', '¿Qué color quieres?', 'vélke klöör vil ye'],
-      ], 'Compras una bici de segunda mano.', [
-        ['otro', 'Deze fiets is rood.', 'Esta bici es roja.'],
-        ['tu', 'Het is te klein', 'Es demasiado pequeño'],
-        ['otro', 'Ik heb ook een blauwe.', 'También tengo una azul.'],
+      ], 'Compras ropa de segunda mano.', [
+        ['otro', 'Dit shirt is rood.', 'Esta camiseta es roja.'],
+        ['tu', 'Het is te klein', 'Es demasiado pequeña'],
+        ['otro', 'Ik heb ook een blauwe trui.', 'También tengo un jersey azul.'],
         ['tu', 'Ik wil die blauwe', 'Quiero el azul'],
-        ['otro', 'Die is wel groter.', 'Esa sí es más grande.'],
+        ['otro', 'Hier is het pashokje.', 'Aquí está el probador.'],
         ['tu', 'Het is groot', 'Es grande'],
       ]),
     ],
@@ -623,7 +623,7 @@ const MAIN: Unit[] = [
         ['Ik heb hulp nodig', 'Necesito ayuda', 'ik hep hülp nóodej', '«Nodig hebben» es necesitar: nodig va al final.'],
         ['Ik ben mijn sleutel kwijt', 'He perdido la llave', 'ik ben mein slöötel kveit', '«Kwijt zijn» es no encontrar algo.'],
         ['Bel een dokter!', '¡Llame a un médico!', 'bel en dókter', 'Para urgencias en Países Bajos y Bélgica: 112.'],
-        ['Het is dringend', 'Es urgente', 'et is drínjent'],
+        ['Het is dringend', 'Es urgente', 'et is drínguent'],
         ['Pas op!', '¡Cuidado!', 'pas op'],
         ['Geen probleem', 'No hay problema', 'jéen probléem'],
       ], 'Paras a alguien en la calle.', [
@@ -733,7 +733,7 @@ const MAIN: Unit[] = [
         ['Mag ik de kaart?', '¿Me trae la carta?', 'maj ik de káart'],
         ['Wat raadt u aan?', '¿Qué me recomienda?', 'vat ráat ü áan', '«Aanraden» se parte.'],
         ['Ik neem de soep', 'Tomo la sopa', 'ik néem de sup'],
-        ['Zit hier vlees in?', '¿Esto lleva carne?', 'zit hir fléés in'],
+        ['Zit hier vlees in?', '¿Esto lleva carne?', 'zit hir flées in'],
         ['Mag ik er rijst bij?', '¿Me lo pone con arroz?', 'maj ik er reist bei'],
         ['We willen graag bestellen', 'Queremos pedir', 've víle jráaj bestéle'],
       ], 'Entráis dos a cenar.', [
@@ -1059,7 +1059,7 @@ const MAIN: Unit[] = [
     title: 'Temas de fondo',
     lessons: [
       lesson('u20l1', 'Choque cultural', 'Comparar costumbres sin ofender', [
-        ['Wat mij opvalt, is dat iedereen zo direct is', 'Lo que me llama la atención es que todos sean tan directos', 'vat mei ópfalt is dat iderén zoo dirékt is'],
+        ['Wat mij opvalt, is dat iedereen zo direct is', 'Lo que me llama la atención es que todos sean tan directos', 'vat mei ópfalt is dat ideréen zoo dirékt is'],
         ['In Spanje gaat dat er heel anders aan toe', 'En España eso funciona de otra manera', 'in spánye jáat dat er héel ánders áan tu'],
         ['Ik moest er in het begin aan wennen', 'Al principio me costó acostumbrarme', 'ik must er in et bejín áan véne'],
         ['Je moet het niet persoonlijk opvatten', 'No te lo tomes como algo personal', 'ye mut et nit persóonlek ópfate'],
@@ -1077,7 +1077,7 @@ const MAIN: Unit[] = [
       lesson('u20l2', 'Medio ambiente', 'Hablar de problemas y soluciones', [
         ['Daar moeten we zuiniger mee omgaan', 'Tenemos que gastarlo con más cuidado', 'dáar múte ve zöinejer mée ómjaan'],
         ['Het is de vraag of dat genoeg is', 'Está por ver si eso basta', 'et is de fráaj of dat jenúj is'],
-        ['Iedereen zou zijn steentje moeten bijdragen', 'Todos deberían aportar su granito de arena', 'iderén zau zein stéentye múte béidraaje', 'Allí se aporta una «piedrecita».'],
+        ['Iedereen zou zijn steentje moeten bijdragen', 'Todos deberían aportar su granito de arena', 'ideréen zau zein stéentye múte béidraaje', 'Allí se aporta una «piedrecita».'],
         ['Dat is makkelijker gezegd dan gedaan', 'Es más fácil decirlo que hacerlo', 'dat is mákeleker jezéjt dan jedáan'],
         ['Zolang er niets verandert, wordt het erger', 'Mientras nada cambie, irá a peor', 'zoláng er nits ferándert vort et érjer'],
         ['We kunnen het ons niet veroorloven om te wachten', 'No podemos permitirnos esperar', 've küne et ons nit feróorloove om te vájte'],

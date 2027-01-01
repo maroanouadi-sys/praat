@@ -33,3 +33,26 @@ test('alemán: el buscador y el reconocedor', () => {
   assert.equal(score('Um halb acht', ['um 7:30']).value, 1);
   assert.equal(score('Wie heißt du?', ['wie heisst du']).value, 1);
 });
+
+test('alemán: «bellen» lleva ge-, aunque empiece por be-', () => {
+  assert.equal(row('bellen', 'perf', 2), 'hat gebellt');
+  assert.equal(row('bestellen', 'perf', 2), 'hat bestellt');
+  assert.equal(row('behandeln', 'perf', 2), 'hat behandelt');
+});
+
+test('alemán: patrón y explicación de los irregulares', () => {
+  assert.equal(verb('schreien').pattern, 'ei – ie – ie');
+  assert.equal(verb('gehen').pattern, 'e – i – a');
+  for (const id of ['backen', 'haben']) assert.ok(!engine.explain(verb(id)).includes('cambia la vocal'), id);
+  assert.ok(engine.explain(verb('bringen')).includes('cambia la vocal'));
+});
+
+test('alemán: «er backt» también vale, así que no sale como error', () => {
+  for (let n = 0; n < 300; n++) assert.ok(!engine.formQuestion(verb('backen'), Math.random).options.includes('backt'));
+});
+
+test('alemán: ortografía del indefinido español', () => {
+  assert.equal(verb('verlängern').spanish.pret, 'alargué');
+  assert.equal(verb('kleben').spanish.pret, 'pegué');
+  assert.equal(verb('merken-mir').spanish.pret, 'memoricé');
+});

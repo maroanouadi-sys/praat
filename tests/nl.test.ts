@@ -3,7 +3,7 @@ import test from 'node:test';
 
 import { meaning } from '../src/lib/meaning.ts';
 import { VERBS } from '../src/data/verbs.ts';
-import { tenses } from '../src/data/engine.ts';
+import { imperative, tenses } from '../src/data/engine.ts';
 import { buildPractice } from '../src/lib/quiz.ts';
 import { findVerbs } from '../src/lib/search.ts';
 import { ALMOST, PASS, normalize, score } from '../src/lib/score.ts';
@@ -98,3 +98,14 @@ test('la práctica de verbos enseña la frase en español en A0 y A1', () => {
     if (q.ask.includes('…') || q.ask.includes('Hebben o zijn')) assert.ok(q.ask.includes('…') && !q.ask.includes('(') || q.es, q.ask);
 });
 
+test('no hay imperativo de lo que solo hace una cosa', () => {
+  const of = (inf: string) => imperative(VERBS.find((v) => v.inf === inf)!);
+  assert.equal(of('kosten'), null);
+  assert.equal(of('smaken'), null);
+  assert.equal(of('opstaan'), 'sta op');
+});
+
+test('«afzeggen» hace «zegde af», como «opzeggen»', () => {
+  const v = VERBS.find((x) => x.inf === 'afzeggen')!;
+  assert.deepEqual([v.pastSg, v.pastPl, v.part], ['zegde', 'zegden', 'afgezegd']);
+});
