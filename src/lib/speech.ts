@@ -75,10 +75,20 @@ type Handlers = {
   onProblem: (problem: ListenProblem) => void;
 };
 
+/** Al cortar una escucha, su aviso de fin llega un poco tarde: no debe cerrar la siguiente. */
+const ECHO_MS = 1_000;
+let echoUntil = 0;
+function abort() {
+  echoUntil = Date.now() + ECHO_MS;
+  recognizer?.abort();
+}
+
 /** Escucha una frase. Llama exactamente una vez a onDone o a onProblem, salvo si se cancela. */
 export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; cancel: () => void } {
   const mod = recognizer;
   let settled = false;
+  let started = false;
+  let stopped = false;
   let latest: string[] = [];
   let subs: { remove: () => void }[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
@@ -97,17 +107,22 @@ export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; 
     const permission = await mod.requestPermissionsAsync();
     if (settled) return;
     if (!permission.granted) return settle(() => h.onProblem('sin-permiso'));
+    // Mientras se preguntaba por el permiso se ha podido parar o salir de la app: entonces no se abre.
+    if (stopped || AppState.currentState === 'background') return settle(() => h.onProblem('sin-voz'));
     if (localOnly && !mod.supportsOnDeviceRecognition()) return settle(() => h.onProblem('sin-local'));
     hush();
 
+    const echo = () => !started && Date.now() < echoUntil;
     subs = [
+      mod.addListener('start', () => { started = true; }),
       mod.addListener('result', (e) => {
         const heard = e.results.map((r) => r.transcript).filter(Boolean);
         if (heard.length) latest = heard;
-        if (e.isFinal) settle(() => h.onDone(latest));
+        if (e.isFinal) settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz')));
         else if (heard[0]) h.onPartial(heard[0]);
       }),
       mod.addListener('error', (e) => {
+        if (e.error === 'aborted' && echo()) return;
         const problem: ListenProblem =
           // Con el permiso ya dado, «not-allowed» en modo privado significa que falta el idioma en el móvil.
           localOnly && ['not-allowed', 'language-not-supported', 'service-not-allowed'].includes(e.error) ? 'sin-local'
@@ -118,21 +133,21 @@ export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; 
           : 'otro';
         settle(() => h.onProblem(problem));
       }),
-      mod.addListener('end', () =>
-        settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz'))),
-      ),
+      mod.addListener('end', () => {
+        if (!echo()) settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz')));
+      }),
     ];
     // El micrófono nunca sigue abierto si sales de la app.
     subs.push(AppState.addEventListener('change', (state) => {
       if (state !== 'background') return;
       settle(() => h.onProblem('sin-voz'));
-      mod.abort();
+      abort();
     }));
     // Sin contextualStrings a propósito: sesgarían al reconocedor hacia la respuesta correcta.
     mod.start({ lang: LANG, interimResults: true, maxAlternatives: 3, continuous: false, requiresOnDeviceRecognition: localOnly });
     timer = setTimeout(() => {
       settle(() => (latest.length ? h.onDone(latest) : h.onProblem('sin-voz')));
-      mod.abort();
+      abort();
     }, maxMs);
   };
 
@@ -140,12 +155,13 @@ export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; 
 
   return {
     stop: () => {
+      stopped = true;
       if (!settled) mod?.stop();
     },
     cancel: () => {
       if (settled) return;
       settle();
-      mod?.abort();
+      abort();
     },
   };
 }

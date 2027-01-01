@@ -41,6 +41,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       setHealth(found);
       setState(data);
     });
+    return vault.onOther((data) => {
+      current.current = data;
+      setLocalOnly(data.localOnly);
+      setState(data);
+    });
   }, []);
 
   if (!state) return null;

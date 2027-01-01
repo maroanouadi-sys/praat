@@ -31,6 +31,8 @@ jobs:
       # Los hallazgos se ven también aquí, y con uno solo el proceso sale en rojo.
       - env:
           SALIDA: ${{ steps.analisis.outputs.sarif-output }}
+        # Con «bash» escrito, un fallo de jq también para el proceso; sin él, saldría en verde.
+        shell: bash
         run: |
           jq -r '.runs[].results[] | "\(.ruleId)  \(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)  \(.message.text)"' "$SALIDA"/*.sarif | tee hallazgos.txt
           echo "Hallazgos: $(wc -l < hallazgos.txt)"

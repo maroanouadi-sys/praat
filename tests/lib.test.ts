@@ -15,10 +15,12 @@ import { tenses } from '../src/data/engine.ts';
 import { LEVELS } from '../src/lib/levels.ts';
 import { buildClasses, buildIdioms, buildPlacement, buildPractice, placementLevel } from '../src/lib/quiz.ts';
 import { EMPTY, exportCopy, importCopy, restore } from '../src/lib/storage.ts';
-import { buildDrill, buildLesson, isOrderRight } from '../src/lib/exercises.ts';
+import { buildDrill, buildLesson, contract, isOrderRight } from '../src/lib/exercises.ts';
 import { PASS, score } from '../src/lib/score.ts';
 import { dayKey, dueIds, nextCard, streak, isLearned } from '../src/lib/srs.ts';
 import { info } from '../src/data/info.ts';
+import { meaning } from '../src/lib/meaning.ts';
+import { spanishOf } from '../src/lib/spanish.ts';
 
 test('cada frase dicha tal cual obtiene la nota máxima', () => {
   for (const p of PHRASES) {
@@ -257,4 +259,90 @@ test('ninguna forma verbal queda a medias', () => {
 test('los enlaces externos son HTTPS', async () => {
   const { readdirSync, readFileSync } = await import('node:fs');
   for (const f of readdirSync('src', { recursive: true, encoding: 'utf8' }).filter((x) => /\.tsx?$/.test(x))) assert.doesNotMatch(readFileSync(`src/${f}`, 'utf8'), /['"`](http:|javascript:|intent:)/, f);
+});
+
+/** Azar repetible. */
+function dice(seed: number) {
+  return () => { seed = (Math.imul(seed, 1103515245) + 12345) >>> 0; return seed / 2 ** 32; };
+}
+const SPOKEN = [...new Set([...PHRASES.map((p) => p.nl), ...LESSONS.flatMap((l) => l.dialogue.lines.map((x) => x.nl))])];
+
+test('si falta una palabra, se marca; si la pega o la separa el reconocedor, no', () => {
+  const rng = dice(5);
+  for (const t of SPOKEN) {
+    assert.ok(score(t, [t]).words.every((w) => w.state === 'bien'), t);
+    const w = t.split(' ');
+    if (w.length < 2) continue;
+    const i = Math.floor(rng() * w.length);
+    if (/\p{L}/u.test(w[i])) assert.ok(score(t, [w.filter((_, k) => k !== i).join(' ')]).words.some((x) => x.state !== 'bien'), `${t}: sin ${w[i]}`);
+    // «OK» y «22» se escriben de dos maneras: pegadas a otra palabra no se reconocen.
+    if (/\d|OK/.test(t)) continue;
+    const k = Math.floor(rng() * (w.length - 1));
+    const bare = w.map((x) => x.replace(/[.,!?…]/g, ''));
+    const glued = [...bare.slice(0, k), bare[k] + bare[k + 1], ...bare.slice(k + 2)].join(' ');
+    const long = bare.findIndex((x) => x.length > 5);
+    const split = bare.map((x, j) => (j === long ? `${x.slice(0, 3)} ${x.slice(3)}` : x)).join(' ');
+    for (const h of [glued, split]) { const s = score(t, [h]); assert.ok(s.value >= 0.9 && s.words.every((x) => x.state === 'bien'), `${t} / ${h}`); }
+  }
+});
+
+test('decir lo contrario no aprueba', () => {
+  const no = { nl: 'niet', de: 'nicht', pt: 'não', en: 'not', pl: 'nie', ru: 'не' }[info.base]!;
+  const NO = { nl: /^(niet|geen)$/i, de: /^(nicht|kein\w*)$/i, pt: /^não$/i, en: /^(not|\w+n't)$/i, pl: /^nie$/i, ru: /^(не|нет)$/i }[info.base]!;
+  let n = 0;
+  for (const t of SPOKEN) {
+    const w = t.split(' ');
+    const i = w.findIndex((x) => NO.test(x.replace(/[.,!?]/g, '')));
+    if (i >= 0 && w.length > 1) { n++; assert.ok(score(t, [w.filter((_, k) => k !== i).join(' ')]).value < PASS, t); }
+    else if (w.length > 1) assert.ok(score(t, [[w[0], no, ...w.slice(1)].join(' ')]).value < PASS, t);
+  }
+  assert.ok(n >= 20);
+  if (info.base === 'nl') assert.ok(score('Ik heb geen auto', ['ik heb een auto']).value < PASS);
+  if (info.base === 'en') {
+    assert.ok(score("I can't swim", ['I can swim']).value < PASS);
+    for (const h of ['I do not understand', "I don't understand"]) assert.equal(score("I don't understand", [h]).value, 1, h);
+  }
+});
+
+test('miles de preguntas al azar: una sola respuesta, sin opciones iguales ni huecos', () => {
+  const rng = dice(11);
+  const same = (x: string) => x.replace(/[.,!?¿¡«»]/g, '').trim();
+  for (const level of LEVELS) for (let n = 0; n < 60; n++)
+    for (const q of [...buildPractice(level, rng), ...buildIdioms(level, rng), ...buildClasses(level, undefined, rng)]) {
+      assert.equal(q.options.filter((o) => o === q.answer).length, 1, q.ask);
+      assert.equal(new Set(q.options.map(same)).size, q.options.length, JSON.stringify(q));
+      assert.ok(q.why && !/undefined|NaN|\{x\}|«»/.test(JSON.stringify(q)), JSON.stringify(q));
+    }
+  for (const l of LESSONS) for (const e of buildLesson(l, rng)) if (e.kind === 'ordenar') assert.ok(e.tiles.every((t) => /[\p{L}\d]/u.test(t)), e.phrase.nl);
+});
+
+test('el español de los verbos está bien escrito', () => {
+  for (const v of VERBS) {
+    const { pret, pres } = v.spanish;
+    assert.doesNotMatch(`${pret} ${pres}`, /[zg]é( |$)/, `${v.es}: ${pret}`);
+  }
+  const all = (es: string) => [0, 1, 2].flatMap((p) => [meaning({ inf: '', es, spanish: spanishOf(es) }, false, p as 0), meaning({ inf: '', es, spanish: spanishOf(es) }, true, p as 0)].flat()).map((x) => x.replace(/[«»]|yo |él |nosotros /g, '')).join(' ');
+  const WANT: Record<string, string> = {
+    pegar: 'pego pegaba pegué pega pegaba pegó pegamos pegábamos pegamos',
+    calzarse: 'me calzo me calzaba me calcé se calza se calzaba se calzó nos calzamos nos calzábamos nos calzamos',
+    averiguar: 'averiguo averiguaba averigüé averigua averiguaba averiguó averiguamos averiguábamos averiguamos',
+    restringir: 'restrinjo restringía restringí restringe restringía restringió restringimos restringíamos restringimos',
+    vencer: 'venzo vencía vencí vence vencía venció vencemos vencíamos vencimos',
+    prever: 'preveo preveía preví prevé preveía previó prevemos preveíamos previmos',
+    promover: 'promuevo promovía promoví promueve promovía promovió promovemos promovíamos promovimos',
+    satisfacer: 'satisfago satisfacía satisfice satisface satisfacía satisfizo satisfacemos satisfacíamos satisficimos',
+    'reír': 'río reía reí ríe reía rio reímos reíamos reímos',
+    guiar: 'guío guiaba guie guía guiaba guio guiamos guiábamos guiamos',
+    'tener cuidado': 'tengo cuidado tenía cuidado tuve cuidado tiene cuidado tenía cuidado tuvo cuidado tenemos cuidado teníamos cuidado tuvimos cuidado',
+    'estar sentado': 'estoy sentado estaba sentado estuve sentado está sentado estaba sentado estuvo sentado estamos sentados estábamos sentados estuvimos sentados',
+  };
+  for (const [es, want] of Object.entries(WANT)) assert.equal(all(es), want, es);
+});
+
+test('los bloques contraen «al» y «del», pero no tocan «él» ni los nombres propios', () => {
+  const rng = dice(3);
+  for (const f of FRAMES) for (let n = 0; n < 6; n++) for (const e of buildDrill([f], rng)) if ('phrase' in e) assert.doesNotMatch(e.phrase.es, /(^|\s)(a|de) el(\s|$)/i, f.id);
+  assert.equal(contract('Estoy acostumbrado a el frío, a pesar de el tráfico'), 'Estoy acostumbrado al frío, a pesar del tráfico');
+  assert.equal(contract('A el final'), 'Al final');
+  for (const same of ['Se lo doy a él', 'Es de él', 'Vengo de El Cairo', 'Hola, el pan', 'la casa de ella', 'para el tren', 'de elegir']) assert.equal(contract(same), same);
 });
