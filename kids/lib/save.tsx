@@ -19,6 +19,10 @@ export function SaveProvider({ children }: { children: ReactNode }) {
       setHealth(found);
       setSave(data);
     });
+    return vault.onOther((data) => {
+      now.current = data;
+      setSave(data);
+    });
   }, []);
   const update = (f: (s: Save) => Save) => {
     now.current = f(now.current);
