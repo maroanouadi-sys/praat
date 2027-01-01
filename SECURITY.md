@@ -21,7 +21,7 @@ Si crees que has encontrado un fallo de seguridad, usa «Report a vulnerability�
 
 ## Pendiente: firma propia
 
-Los cinco APK están firmados con la clave de pruebas de Android, que es pública. Otra persona podría crear una «actualización» que tu móvil aceptase, así que instala solo archivos que vengan de aquí. La versión de las tiendas llevará una clave propia. Al cambiar de firma hay que desinstalar: guarda antes una copia desde Ajustes.
+Los siete APK están firmados con la clave de pruebas de Android, que es pública. Otra persona podría crear una «actualización» que tu móvil aceptase, así que instala solo archivos que vengan de aquí. La versión de las tiendas llevará una clave propia. Al cambiar de firma hay que desinstalar: guarda antes una copia desde Ajustes.
 
 ## Versiones forzadas
 

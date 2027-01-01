@@ -11,6 +11,7 @@ export function normalize(text: string): string[] {
   const flat = text
     .toLowerCase()
     .replace(/ß/g, 'ss')
+    .replace(/ł/g, 'l')
     .split(/\s+/)
     .map((t) => {
       const bare = t.replace(/[.,!?]+$/, '');
@@ -19,7 +20,7 @@ export function normalize(text: string): string[] {
     .join(' ')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
-    .replace(/[^a-z0-9\s]/g, '');
+    .replace(/[^a-zа-я0-9\s]/g, '');
   return info.tidy(flat).split(/\s+/).filter(Boolean);
 }
 
@@ -89,8 +90,21 @@ function credit(a: string, b: string): number {
   return s >= 0.5 ? s : 0;
 }
 
+/** Las maneras más comunes de escribir ruso con letras latinas, reducidas a una. */
+const loose = (s: string) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’]/g, '').replace(/shsh|shch|sch/g, 'x').replace(/zh|sh/g, 'x').replace(/kh|h/g, (m, i: number, all: string) => (all[i - 1] === 'c' ? m : 'j'))
+  .replace(/gu(?=[ei])/g, 'g').replace(/v/g, 'b').replace(/z/g, 's').replace(/y|ñ/g, (m) => (m === 'y' ? 'i' : 'n')).replace(/ie|ii/g, 'i').replace(/e/g, 'i').replace(/o/g, 'a').replace(/aa/g, 'a');
+
 /** El reconocedor da varias hipótesis: nos quedamos con la que más favorece al alumno. */
 export function score(target: string, hypotheses: string[]): Score {
+  const typed = info.latin && hypotheses.some((h) => h.trim()) && !hypotheses.some((h) => /[а-яё]/i.test(h)) ? info.latin(target) : null;
+  // Escrito con letras latinas: «spasibo» vale por «спасибо». Se compara a grandes rasgos y se enseña la palabra original.
+  if (typed) {
+    const shown = target.split(/\s+/).filter(Boolean);
+    return typed.map((t) => {
+      const s = hypotheses.map((h) => scoreOne(loose(t), loose(h))).reduce((a, b) => (b.value > a.value ? b : a));
+      return { value: s.value, words: shown.map((word, i) => ({ word, state: s.words[i]?.state ?? 'bien' })) };
+    }).reduce((a, b) => (b.value > a.value ? b : a));
+  }
   return hypotheses
     .flatMap((h) => (info.alt ? [h, info.alt(h)] : [h]))
     .map((h) => scoreOne(target, h))

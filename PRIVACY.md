@@ -1,6 +1,6 @@
-# Política de privacidad de Praat, Sprich, Fala y Talk
+# Política de privacidad de Praat, Sprich, Fala, Talk, Mów y Govori
 
-Praat, Sprich, Fala y Talk comparten código y funcionan igual: donde pone «Praat», vale también para las otras tres. Palabros, la infantil, tiene su apartado al final.
+Praat, Sprich, Fala, Talk, Mów y Govori comparten código y funcionan igual: donde pone «Praat», vale también para las otras cinco. Palabros, la infantil, tiene su apartado al final.
 
 - **No recogemos datos.** No hay cuentas, anuncios, analítica ni servidor propio.
 - **Tu progreso** (lecciones, repasos, racha y ajustes) se guarda solo en tu dispositivo. Se borra desde Ajustes o al desinstalar la app. En Android no entra en la copia automática de Google. Puedes sacar una copia tú desde Ajustes: es un texto con tus lecciones y repasos, sin datos personales.

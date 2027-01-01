@@ -21,7 +21,18 @@ const brick = `
   <path d="M10 60H90V180H10Z" fill="#B5553C"/><path d="M4 62L50 20L96 62Z" fill="#1F3B2E"/>
   <path d="M10 178V62H90V178" fill="none" stroke="#fff" stroke-width="6"/><path d="M4 62L50 20L96 62" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
   <path d="M37 180V156Q50 142 63 156V180Z" fill="#fff"/>${bubble('#1F3B2E')}`;
+const market = `
+  <path d="M10 180V62H22C22 48 32 46 32 34C32 22 42 20 50 8C58 20 68 22 68 34C68 46 78 48 78 62H90V180Z" fill="#7B1858"/>
+  <path d="M10 178V62H22C22 48 32 46 32 34C32 22 42 20 50 8C58 20 68 22 68 34C68 46 78 48 78 62H90V178" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M37 180V158Q50 144 63 158V180Z" fill="#fff"/>${bubble('#FFD24A')}`;
+const log = `
+  <path d="M12 180V60L50 18L88 60V180Z" fill="#43318A"/>
+  <path d="M12 150H88M12 164H88M12 66H88" stroke="#fff" stroke-opacity=".35" stroke-width="3"/>
+  <path d="M4 68L50 16L96 68" fill="none" stroke="#fff" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M50 16V2M42 9L50 1L58 9" fill="none" stroke="#fff" stroke-width="5"/>${bubble('#FFD24A')}`;
 const SOLID = {
+  pl: 'M10 180V62H22C22 48 32 46 32 34C32 22 42 20 50 8C58 20 68 22 68 34C68 46 78 48 78 62H90V180ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
+  ru: 'M50 12L98 66L90 72L88 70V180H12V70L10 72L2 66ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
   gb: 'M64 32V4H84V50L98 62H92V180H8V62H2L50 18ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
   de: 'M50 12L98 62L90 70V180H10V70L2 62ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
   pt: 'M16 28H84L98 56H92V180H8V56H2ZM27 78a8 8 0 0 0-8 8v34a8 8 0 0 0 8 8h15v15l13-15h18a8 8 0 0 0 8-8V86a8 8 0 0 0-8-8Z',
@@ -45,7 +56,7 @@ const page1 = (size, bg, scale, body) => `<body style="margin:0;background:${bg}
     await kid.screenshot({ path: path.join(__dirname, '../assets/en', name), omitBackground: true });
   }
   if (process.argv[2] === 'en') return browser.close();
-  for (const [lang, art, bg] of [['de', timber, '#F0B429'], ['pt', tile, '#FF8F6B'], ['gb', brick, '#7CC4EE']]) {
+  for (const [lang, art, bg] of [['de', timber, '#F0B429'], ['pt', tile, '#FF8F6B'], ['gb', brick, '#7CC4EE'], ['pl', market, '#FF93B4'], ['ru', log, '#8FE0C4']].filter(([l]) => !process.argv[2] || l === process.argv[2])) {
     const page = await browser.newPage();
     require('fs').mkdirSync(path.join(__dirname, '../assets', lang), { recursive: true });
     for (const [name, size, back, scale, body] of [
@@ -58,6 +69,7 @@ const page1 = (size, bg, scale, body) => `<body style="margin:0;background:${bg}
       await page.screenshot({ path: path.join(__dirname, '../assets', lang, name), omitBackground: true });
     }
   }
+  if (process.argv[2]) return browser.close();
   const page = await browser.newPage();
   const out = async (name, size, bg, scale, body) => {
     await page.setViewportSize({ width: size, height: size });

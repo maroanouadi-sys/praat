@@ -6,7 +6,7 @@ import { Pressable, View } from 'react-native';
 import { CLASS_INFO, type Word, type WordClass } from '../data/classes';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { Button, T } from './ui';
+import { Button, Read, T } from './ui';
 
 const PAGE = 40;
 
@@ -41,6 +41,7 @@ export function WordClasses({ kind, words, rate }: { kind: WordClass; words: (Wo
             <Ionicons name={w.verbId ? 'chevron-forward' : 'volume-high'} size={20} color={C.delft} />
             <View style={{ flex: 1 }}>
               <T><T bold size={18} color={C.delft} lang="nl">{w.nl}</T>  {w.es}</T>
+              <Read text={w.nl} />
               {w.example && (
                 // El ejemplo se escucha aparte, tocándolo.
                 <T size={15} onPress={() => say(w.example!.nl, rate)}><T size={15} medium lang="nl">{w.example.nl}</T>: {w.example.es}</T>

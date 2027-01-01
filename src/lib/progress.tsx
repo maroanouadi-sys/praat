@@ -13,6 +13,7 @@ type Ctx = Progress & {
   finish: (r: { lessonId?: string; score: number; phrases: Record<string, boolean>; spoken: number }) => void;
   /** Guarda un simulacro; se queda la mejor nota. */
   finishExam: (level: Level, weakest: number) => void;
+  finishIntro: (id: string) => void;
   setRate: (rate: number) => void;
   setLevel: (level: Level) => void;
   setPrivate: (localOnly: boolean) => void;
@@ -72,6 +73,11 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
         exams: { ...p.exams, [level]: Math.max(p.exams[level] ?? 0, weakest) },
       });
     },
+    finishIntro: (id) => {
+      const p = current.current;
+      const today = dayKey(new Date());
+      save({ ...p, days: p.days.includes(today) ? p.days : [...p.days, today], intro: p.intro.includes(id) ? p.intro : [...p.intro, id] });
+    },
     setRate: (rate) => save({ ...current.current, rate }),
     setLevel: (level) => save({ ...current.current, level }),
     setPrivate: (localOnly) => {
@@ -79,7 +85,7 @@ export function ProgressProvider({ children }: { children: ReactNode }) {
       save({ ...current.current, localOnly });
     },
     setQuiet: (quiet) => save({ ...current.current, quiet }),
-    load: ({ done, cards, exams, days, spoken, level }) => save({ ...current.current, done, cards, exams, days, spoken, level }),
+    load: ({ done, cards, exams, days, intro, spoken, level }) => save({ ...current.current, done, cards, exams, days, intro, spoken, level }),
     reset: () => {
       const { rate, localOnly, quiet } = current.current;
       save({ ...EMPTY, rate, localOnly, quiet });

@@ -3,7 +3,7 @@ import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PlayButtons } from '../../components/SpeakPad';
-import { Button, Column, IconButton, T } from '../../components/ui';
+import { Button, Column, IconButton, Read, T } from '../../components/ui';
 import { VERBS } from '../../data/verbs';
 import { chief, explain, extra, imperative, nameOf, spoken, tenses, WHO } from '../../data/engine';
 import { info } from '../../data/info';
@@ -11,6 +11,8 @@ import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
 import { C } from '../../lib/theme';
 
+/** Lo que se dice: sin «(m.)» ni las personas alternativas. */
+const spokenRow = (r: { who: string; form: string }) => `${r.who.split(' /')[0].replace(/ ?\(.*\)/, '')} ${r.form}`.trim();
 
 export default function Verbo() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -30,7 +32,7 @@ export default function Verbo() {
 
   const regular = v.kind === 'regular';
   const order = imperative(v);
-  const same = v.pattern && !['único', 'modal', 'mixto'].includes(v.pattern) ? VERBS.filter((x) => x.pattern === v.pattern && x.id !== v.id) : [];
+  const same = v.pattern && !['único', 'modal', 'mixto'].includes(v.pattern) ? VERBS.filter((x) => x.pattern === v.pattern && x.id !== v.id).slice(0, 12) : [];
 
   return (
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
@@ -38,6 +40,7 @@ export default function Verbo() {
         <Column style={{ gap: 12 }}>
           <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
           <T heading bold size={40} lang="nl">{nameOf(v)}</T>
+          <Read text={nameOf(v)} size={19} />
           <T size={19}>{v.es} · {v.level}</T>
           <PlayButtons light text={spoken(v)} rate={rate} />
         </Column>
@@ -60,10 +63,11 @@ export default function Verbo() {
             </View>
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 14, backgroundColor: C.mist, paddingVertical: 8 }}>
               {t.rows.map((r, i) => (
-                <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Escuchar: ${r.who} ${r.form}`} onPress={() => say(`${r.who.split(' /')[0]} ${r.form}`, rate)}
+                <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Escuchar: ${r.who} ${r.form}`} onPress={() => say(spokenRow(r), rate)}
                   style={{ width: '50%', paddingHorizontal: 14, paddingVertical: 7 }}>
                   <T size={14} color={C.soft} lang="nl">{r.who} · {WHO[r.who]}</T>
                   <T medium size={17} lang="nl">{r.form}</T>
+                  <Read text={spokenRow(r)} size={14} />
                 </Pressable>
               ))}
             </View>

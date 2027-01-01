@@ -34,7 +34,7 @@ export function WritePad({ target, onResult, onSpeak }: { target: string; onResu
         onSubmitEditing={check}
         submitBehavior="submit"
         returnKeyType="done"
-        placeholder={`Escríbelo en ${info.name}`}
+        placeholder={info.latin ? 'Con letras rusas o latinas' : `Escríbelo en ${info.name}`}
         placeholderTextColor={C.soft}
         accessibilityLabel={`Escríbelo en ${info.name}`}
         autoCorrect={false}

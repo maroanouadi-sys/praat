@@ -33,6 +33,11 @@ export function T({
   );
 }
 
+/** Pronunciación aproximada, en los idiomas cuya ortografía lo necesita. */
+export function Read({ text, size = 15 }: { text: string; size?: number }) {
+  return info.read ? <T size={size} color={C.soft}>{info.read(text)}</T> : null;
+}
+
 export function Button({
   label, onPress, icon, tone = 'main', disabled, style,
 }: {

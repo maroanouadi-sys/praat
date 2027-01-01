@@ -6,6 +6,8 @@ import { Chips } from '../../components/Chips';
 import { House } from '../../components/House';
 import { Button, Column, T, TextLink } from '../../components/ui';
 import { COURSE } from '../../data/course';
+import { info } from '../../data/info';
+import { INTRO } from '../../data/intro';
 import { EXAM_PASS } from '../../lib/exam';
 import { useBrain } from '../../lib/brain';
 import { LEVEL_INFO } from '../../lib/level-info';
@@ -26,7 +28,7 @@ const SKIES = {
 export default function Curso() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { done, days, exams, level, setLevel } = useProgress();
+  const { done, days, exams, intro, level, setLevel } = useProgress();
   const brain = useBrain();
   const units = COURSE.filter((u) => u.level === level);
   const lessons = units.flatMap((u) => u.lessons);
@@ -35,6 +37,7 @@ export default function Curso() {
   const run = streak(days, new Date());
   const house = Math.min((Math.min(width, MAX) - 40 - 16) / 3, 130);
   const sky = SKIES[level];
+  const welcome = level === 'A0' && INTRO.some((c) => !intro.includes(c.id));
   const passed = (exams[level] ?? 0) >= EXAM_PASS;
   const after = LEVELS[LEVELS.indexOf(level) + 1];
 
@@ -50,6 +53,13 @@ export default function Curso() {
                 <T color={sky.fg}>
                   {count} de {lessons.length} lecciones{run > 0 ? ` · ${run} ${run === 1 ? 'día seguido' : 'días seguidos'}` : ''}
                 </T>
+                {welcome && (
+                  <View style={{ backgroundColor: C.paper, borderRadius: 18, padding: 18, gap: 10 }}>
+                    <T heading bold size={22}>{intro.length ? 'Sigue tu primer viaje' : `¿Nunca has visto el ${info.name}?`}</T>
+                    <T>{intro.length ? `Llevas ${intro.length} de ${INTRO.length} paradas.` : `Empieza aquí: ${INTRO.length} paradas cortas para perderle el miedo antes de la primera lección.`}</T>
+                    <Button icon="train" label={intro.length ? 'Seguir el viaje' : 'Empezar desde cero'} onPress={() => router.push('/intro')} />
+                  </View>
+                )}
                 {next ? (
                   <Button tone="white" icon="mic" label={`${count ? 'Seguir' : 'Empezar'}: ${next.title}`} onPress={() => router.push(`/leccion/${next.id}`)} />
                 ) : !passed ? (
@@ -103,6 +113,7 @@ export default function Curso() {
         {LEVEL_INFO[level].can.map((c) => <T key={c} color={C.paper}>{c}</T>)}
         {(level === 'B1' || level === 'B2') && <T size={15} color="#D8E1F7">Esto es una base de {level}. Para el examen oficial necesitarás además leer, escribir y mucha conversación.</T>}
         <View style={{ alignItems: 'flex-start', marginLeft: -8 }}>
+          {INTRO.length > 0 && !welcome && <TextLink color={C.paper} label="Repasar la introducción" onPress={() => router.push('/intro')} />}
           <TextLink color={C.paper} label="¿No sabes tu nivel? Haz la prueba" onPress={() => router.push('/nivel')} />
         </View>
       </Column>

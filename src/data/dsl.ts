@@ -2,7 +2,7 @@ import type { Level } from '../lib/levels.ts';
 import { LEVELS } from '../lib/levels.ts';
 import { lesson, type Lesson, type Phrase, type Unit } from './lesson.ts';
 import type { Topic } from './topic.ts';
-import type { Exam, Choice, Frame, Idiom, Open, Sound, Word } from './types.ts';
+import type { Chapter, Exam, Choice, Frame, Idiom, Open, Sound, Word } from './types.ts';
 
 /**
  * Formato de texto para escribir temario sin repetir comillas ni corchetes.
@@ -53,6 +53,37 @@ export function parseUnits(text: string, words = false): Unit[] {
   }
   close();
   return units;
+}
+
+/** Rellena la pronunciación que falte. */
+export const withPron = (units: Unit[], read: (text: string) => string): Unit[] => units.map((u) => ({ ...u, lessons: u.lessons.map((l) => ({ ...l, phrases: l.phrases.map((p) => ({ ...p, pron: p.pron || read(p.nl) })) })) }));
+
+/**
+ * Introducción:
+ *   == i1 | Título | duración
+ *   * Título | texto            (tarjeta)
+ *   + original | explicación    (se toca para oírlo)
+ *   ? pregunta | correcta | falsa | falsa | explicación | lo que suena
+ */
+export function parseIntro(text: string): Chapter[] {
+  const out: Chapter[] = [];
+  for (const line of lines(text)) {
+    const steps = out[out.length - 1]?.steps;
+    if (line.startsWith('==')) {
+      const [id, title, time] = cells(line.slice(2));
+      out.push({ id, title, time, steps: [] });
+      continue;
+    }
+    const c = cells(line.slice(1));
+    if (line[0] === '*') steps.push({ kind: 'card', title: c[0], text: c[1], items: [] });
+    else if (line[0] === '?') steps.push({ kind: 'quiz', ask: c[0], options: [c[1], c[2], c[3]], why: c[4], say: c[5] });
+    else {
+      const card = steps[steps.length - 1];
+      if (card?.kind !== 'card') throw new Error(`Línea fuera de una tarjeta: ${line}`);
+      card.items.push({ nl: c[0], es: c[1] });
+    }
+  }
+  return out;
 }
 
 /** En cada nivel se alternan las calles de conversación con las de vocabulario. */

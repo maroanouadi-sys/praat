@@ -6,7 +6,7 @@ import type { Topic } from '../data/grammar';
 import { info } from '../data/info';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { T } from './ui';
+import { Read, T } from './ui';
 
 /** Ficha español ↔ neerlandés; se abre para ver la regla, ejemplos y el error típico. */
 export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
@@ -32,6 +32,7 @@ export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
               <Ionicons name="volume-high" size={22} color={C.delft} />
               <View style={{ flex: 1 }}>
                 <T medium size={17} color={C.delft} lang="nl">{e.nl}</T>
+                <Read text={e.nl} />
                 <T size={15} color={C.soft}>{e.es}</T>
               </View>
             </Pressable>
@@ -41,6 +42,7 @@ export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
               <T medium size={15}>Error típico al pensar en español</T>
               <T color={C.bad} style={{ textDecorationLine: 'line-through' }}>{topic.mistake.wrong}</T>
               <T medium color={C.ok} lang="nl">{topic.mistake.right}</T>
+              <Read text={topic.mistake.right} />
               <T size={15}>{topic.mistake.es}</T>
             </View>
           )}

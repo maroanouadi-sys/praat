@@ -144,5 +144,72 @@ function BrickHouse({ index, lit, width }: Props) {
   );
 }
 
+const PASTELS = ['#F2C14E', '#E98A6B', '#9CC7A2', '#8FB7D9', '#EBA9B4', '#F3E3C2'];
+
+/** Casa polaca de plaza mayor, con remate de volutas y arcos abajo. */
+function MarketHouse({ index, lit, width }: Props) {
+  const wall = PASTELS[(index + Math.floor(index / 6)) % PASTELS.length];
+  const glass = lit ? C.lamp : '#1B2540';
+  const shape = index % 3;
+  const top = [
+    'M8 62H22C22 50 32 48 32 36C32 26 40 24 50 12C60 24 68 26 68 36C68 48 78 50 78 62H92',
+    'M8 62V50H24V34H38V22H62V34H76V50H92V62',
+    'M8 62C26 60 22 40 34 32C40 28 42 20 50 20C58 20 60 28 66 32C78 40 74 60 92 62',
+  ][shape];
+  const windows = [[50, 38, 13, 17], ...[24, 50, 76].map((x) => [x, 72, 14, 22]), ...[24, 50, 76].map((x) => [x, 104, 14, 22])];
+  return (
+    <Svg width={width} height={width * 1.8} viewBox="0 0 100 180">
+      <Path d={`${top}V180H8Z`} fill={wall} />
+      <Path d={top} fill="none" stroke="#FFFFFF" strokeWidth={4.5} strokeLinejoin="round" />
+      <Path d="M8 64H92M8 99H92M10 64V180M90 64V180" stroke="#FFFFFF" strokeWidth={4} />
+      <Circle cx={50} cy={[12, 22, 20][shape]} r={4.5} fill="#FFFFFF" />
+      {windows.map(([cx, y, w, h]) => <Rect key={`${cx}-${y}`} x={cx - w / 2} y={y} width={w} height={h} fill={glass} stroke="#FFFFFF" strokeWidth={2.5} />)}
+      <Path d={windows.slice(1).map(([cx, y]) => `M${cx - 9} ${y - 3}L${cx} ${y - 7}L${cx + 9} ${y - 3}Z`).join('')} fill="#FFFFFF" />
+      <Path d={windows.slice(4).map(([cx]) => `M${cx - 8} 129h16`).join('')} stroke="#C8402F" strokeWidth={4} strokeDasharray="3 1.5" />
+      <Path d="M8 134H92V180H8Z" fill="#EFE7DA" />
+      <Path d="M14 180V154Q24 138 34 154V180ZM66 180V154Q76 138 86 154V180Z" fill={glass} stroke="#B9AB95" strokeWidth={2.5} />
+      <Path d="M40 180V152Q50 138 60 152V180Z" fill="#5A2A3F" stroke="#B9AB95" strokeWidth={2.5} />
+      <Circle cx={56} cy={166} r={1.6} fill={C.lamp} />
+      <Rect x={36} y={175} width={28} height={5} fill="#C9CEDA" />
+    </Svg>
+  );
+}
+
+const LOGS = ['#B97A45', '#9C6238', '#C98F57', '#7F8F5A', '#5F8FA8'];
+const TRIM = ['#2E6FB0', '#2F8A68', '#C23B3B'];
+
+/** Casa rusa de troncos, con marcos tallados en las ventanas. */
+function LogHouse({ index, lit, width }: Props) {
+  const wall = LOGS[(index + Math.floor(index / 5)) % LOGS.length];
+  const trim = TRIM[index % TRIM.length];
+  const glass = lit ? C.lamp : '#1B2540';
+  const top = [72, 64, 78][index % 3];
+  const logs: string[] = [];
+  for (let y = top + 8; y < 180; y += 9) logs.push(`M8 ${y}H92`);
+  const carved = (cx: number, y: number) => `M${cx - 11} ${y}V${y - 3}Q${cx - 6} ${y - 4} ${cx - 5} ${y - 9}Q${cx} ${y - 14} ${cx + 5} ${y - 9}Q${cx + 6} ${y - 4} ${cx + 11} ${y - 3}V${y}ZM${cx - 10} ${y}h20v24h-20ZM${cx - 11} ${y + 24}h22l-3 5h-16Z`;
+  const spots = [[26, top + 18], [50, top + 18], [74, top + 18], [24, 144]];
+  return (
+    <Svg width={width} height={width * 1.8} viewBox="0 0 100 180">
+      <Path d={`M8 ${top}H92V180H8Z`} fill={wall} />
+      <Path d={`M12 ${top}L50 14L88 ${top}Z`} fill={wall} />
+      <Path d={logs.join('')} stroke="#3B2415" strokeOpacity={0.35} strokeWidth={1.6} />
+      <Path d={`M4 ${top + 6}L50 12L96 ${top + 6}`} fill="none" stroke="#3F4A5E" strokeWidth={9} strokeLinejoin="round" strokeLinecap="round" />
+      <Path d={`M12 ${top + 6}L50 22L88 ${top + 6}`} fill="none" stroke="#FFFFFF" strokeWidth={4} strokeDasharray="4 2.5" />
+      <Path d={`M8 ${top + 1}H92`} stroke="#FFFFFF" strokeWidth={4} strokeDasharray="5 2" />
+      <Path d={`M50 12V3M46 7L50 2L54 7`} stroke="#FFFFFF" strokeWidth={3} fill="none" />
+      <Path d={`M43 ${top - 8}V${top - 21}Q50 ${top - 30} 57 ${top - 21}V${top - 8}Z`} fill={glass} stroke="#FFFFFF" strokeWidth={3} />
+      <Path d={spots.map(([x, y]) => carved(x, y)).join('')} fill="#FFFFFF" />
+      <Path d={spots.map(([x, y]) => `M${x - 14} ${y}h4v24h-4ZM${x + 10} ${y}h4v24h-4Z`).join('')} fill={trim} />
+      {spots.map(([x, y]) => <Rect key={`${x}-${y}`} x={x - 7} y={y + 2.5} width={14} height={19} fill={glass} />)}
+      <Path d={spots.map(([x, y]) => `M${x} ${y + 2}v20M${x - 7} ${y + 9}h14`).join('')} stroke="#FFFFFF" strokeWidth={1.8} />
+      <Path d="M54 180V136H84V180Z" fill="#FFFFFF" />
+      <Path d="M50 138L69 124L88 138Z" fill="#3F4A5E" />
+      <Rect x={59} y={141} width={20} height={39} fill={trim} />
+      <Circle cx={75} cy={162} r={1.6} fill={C.lamp} />
+      <Rect x={52} y={175} width={34} height={5} fill="#C9CEDA" />
+    </Svg>
+  );
+}
+
 /** Una casa típica del país por lección. Las ventanas se encienden al completarla. */
-export const House = { nl: CanalHouse, de: TimberHouse, pt: TileHouse, en: BrickHouse }[info.base as 'nl' | 'de' | 'pt' | 'en'];
+export const House = { nl: CanalHouse, de: TimberHouse, pt: TileHouse, en: BrickHouse, pl: MarketHouse, ru: LogHouse }[info.base as 'nl' | 'de' | 'pt' | 'en' | 'pl' | 'ru'];

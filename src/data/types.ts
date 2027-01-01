@@ -19,6 +19,12 @@ export type Frame = { id: string; level: Level; nl: string; es: string; tip: str
 export type Choice = { ask: string; options: [string, string, string]; why: string };
 export type Open = { ask: string; es: string; model: string };
 export type Official = { label: string; url: string };
+/** Introducción: capítulos cortos con tarjetas y preguntas. */
+export type IntroStep =
+  | { kind: 'card'; title: string; text: string; items: { nl: string; es: string }[] }
+  | { kind: 'quiz'; ask: string; options: [string, string, string]; why: string; say?: string };
+export type Chapter = { id: string; title: string; time: string; steps: IntroStep[] };
+
 export type Exam = {
   level: Level;
   reading: { title: string; text: string; qs: Choice[] }[];
@@ -62,6 +68,10 @@ export type Info = {
   tidy: (text: string) => string;
   /** Otra lectura válida de lo oído: «I am» por «I'm». */
   alt?: (text: string) => string;
+  /** Pronunciación aproximada de cualquier texto, si la ortografía es difícil para un hispanohablante. */
+  read?: (text: string) => string;
+  /** Maneras de escribir el texto con letras latinas, para quien no tiene el teclado. */
+  latin?: (text: string) => string[];
   can: Record<Level, string[]>;
   tutor: { variety: string; city: string; a2: string; b2: string };
   exam: string;

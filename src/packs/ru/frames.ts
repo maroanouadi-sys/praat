@@ -1,0 +1,24 @@
+import { parseFrames } from '../../data/dsl.ts';
+
+export const FRAMES = parseFrames(`
+quiero | A0 | Дайте, пожалуйста, {x} | {x}, por favor | Lo que pides va en acusativo: los nombres en -а pasan a -у. | воду = agua ; чай = un té ; хлеб = pan ; сыр = queso ; билет = un billete ; счёт = la cuenta
+donde | A0 | Где {x}? | ¿Dónde está {x}? | Sin verbo. La palabra no cambia. | туалет = el baño ; гостиница = el hotel ; банк = el banco ; станция метро = la estación de metro ; аптека = la farmacia ; магазин = la tienda
+esto | A0 | Это {x} | Esto es {x} | «Это» vale para este, esta y esto. Sin verbo. | моя мама = mi madre ; мой брат = mi hermano ; мой дом = mi casa ; мой телефон = mi teléfono ; мой друг = mi amigo ; моя книга = mi libro
+soyde | A0 | Я из {x} | Soy de {x} | Detrás de «из» va el genitivo: el nombre cambia. | Испании = España ; Мексики = México ; Аргентины = Argentina ; Мадрида = Madrid ; Колумбии = Colombia ; Барселоны = Barcelona
+tengo | A1 | У меня есть {x} | Tengo {x} | Lo que tienes es el sujeto: no cambia. | время = tiempo ; проблема = un problema ; вопрос = una pregunta ; брат = un hermano ; машина = un coche ; идея = una idea
+quierohacer | A1 | Я хочу {x} | Quiero {x} | «Хочу» + infinitivo, sin nada en medio. | что-нибудь съесть = comer algo ; отдохнуть = descansar ; учить русский = aprender ruso ; идти домой = ir a casa ; заплатить = pagar ; кое-что спросить = preguntar una cosa
+hayque | A1 | Мне нужно {x} | Tengo que {x} | «A mí necesario» + infinitivo. | работать = trabajar ; идти к врачу = ir al médico ; купить хлеб = comprar pan ; позвонить маме = llamar a mi madre ; поменять деньги = cambiar dinero ; рано встать = levantarme pronto
+mevoy | A1 | Я иду в {x} | Voy a {x} (a pie, ahora) | «В» + acusativo. En coche o tren: «еду». | магазин = la tienda ; парк = el parque ; аптеку = la farmacia ; школу = la escuela ; банк = el banco ; библиотеку = la biblioteca
+duele | A2 | У меня болит {x} | Me duele {x} | Lo que duele es el sujeto. | голова = la cabeza ; горло = la garganta ; живот = la barriga ; зуб = una muela ; нога = el pie ; ухо = el oído
+nohay | A2 | У меня нет {x} | No tengo {x} | «Нет» + genitivo. | времени = tiempo ; денег = dinero ; машины = coche ; билета = billete ; ключа = llave ; работы = trabajo
+interesa | A2 | Я интересуюсь {x} | Me interesa {x} | Con instrumental: -ом en masculino, -ой en femenino. | музыкой = la música ; спортом = el deporte ; историей = la historia ; кино = el cine ; политикой = la política ; литературой = la literatura
+ayer | A2 | Вчера я {x} | Ayer {x} | En masculino. Una mujer añade -а: «купила». | купил книгу = compré un libro ; был в кино = estuve en el cine ; много работал = trabajé mucho ; видел друга = vi a un amigo ; позвонил домой = llamé a casa ; приготовил обед = hice la comida
+creo | B1 | Я думаю, что {x} | Creo que {x} | Siempre con coma delante de «что», y sin subjuntivo. | это правда = es verdad ; уже слишком поздно = es demasiado tarde ; мы справимся = lo conseguiremos ; не стоит = no merece la pena ; он скоро вернётся = volverá pronto ; надо подождать = hay que esperar
+siyo | B1 | Если бы у меня было {x}, было бы легче | Si tuviera {x}, sería más fácil | «Если бы» + pasado. | больше времени = más tiempo ; больше денег = más dinero ; больше опыта = más experiencia ; меньше работы = menos trabajo ; больше места = más espacio ; больше терпения = más paciencia
+quieroque | B1 | Я хочу, чтобы ты {x} | Quiero que {x} | «Чтобы» + pasado. A una mujer: пришла, помогла. | пришёл = vengas ; мне помог = me ayudes ; это прочитал = lo leas ; меня послушал = me escuches ; это знал = lo sepas ; остался = te quedes
+llevo | B1 | Я живу здесь уже {x} | Llevo {x} viviendo aquí | En presente: la acción sigue. | год = un año ; два года = dos años ; пять лет = cinco años ; месяц = un mes ; неделю = una semana ; полгода = medio año
+aunque | B2 | Несмотря на {x}, мы согласились | A pesar de {x}, aceptamos | «Несмотря на» + acusativo. | трудности = las dificultades ; цену = el precio ; риск = los riesgos ; сомнения = las dudas ; нехватку времени = la falta de tiempo ; протесты = las protestas
+cuanto | B2 | Чем больше я занимаюсь, тем {x} | Cuanto más practico, {x} | «Чем…, тем…» con comparativos. | лучше я говорю = mejor hablo ; это легче = más fácil es ; больше я понимаю = más entiendo ; меньше я боюсь = menos miedo tengo ; больше мне нравится = más me gusta ; быстрее я читаю = más rápido leo
+depende | B2 | Всё зависит от {x} | Todo depende de {x} | «От» + genitivo. | ситуации = la situación ; условий = las condiciones ; погоды = el tiempo que hace ; результатов = los resultados ; нас = nosotros ; твоего решения = tu decisión
+segun | B2 | По мнению {x}, ситуация улучшается | Según {x}, la situación mejora | «По мнению» + genitivo. | экспертов = los expertos ; экономистов = los economistas ; врачей = los médicos ; правительства = el gobierno ; журналистов = los periodistas ; учёных = los científicos
+`);

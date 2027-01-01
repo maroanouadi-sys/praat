@@ -2,7 +2,7 @@
 
 App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praat» significa «habla».
 
-## Cinco apps, un solo repositorio
+## Siete apps, un solo repositorio
 
 | App | Idioma | `APP_LANG` | Identificador | Curso |
 |---|---|---|---|---|
@@ -10,6 +10,8 @@ App móvil para Android e iOS hecha con Expo (React Native) y TypeScript. «Praa
 | **Sprich** | alemán | `de` | `com.praatapp.aleman` | 84 lecciones, 480 verbos |
 | **Fala** | portugués de Portugal | `pt` | `com.praatapp.portugues` | 84 lecciones, 468 verbos |
 | **Talk** | inglés británico | `gb` | `com.praatapp.ingles` | 84 lecciones, 536 verbos |
+| **Mów** | polaco | `pl` | `com.praatapp.polaco` | introducción, 45 lecciones, 165 parejas de verbos |
+| **Govori** | ruso | `ru` | `com.praatapp.ruso` | introducción con el alfabeto, 45 lecciones, 162 parejas de verbos |
 | **Palabros** | inglés para niños | `en` | `com.praatapp.palabros` | 45 etapas y 9 retos, con juegos |
 
 Cada idioma vive en `src/packs/xx`: frases, verbos, gramática, exámenes y reglas de conjugación. Las pantallas son comunes.
@@ -20,6 +22,15 @@ APP_LANG=de npx expo start --clear
 ```
 
 En Windows (cmd), escribe antes `set APP_LANG=de`. Con `eas build`, define `APP_LANG` como variable del perfil; cada app necesita su propio proyecto de EAS.
+
+## Mów y Govori, desde cero
+
+Empiezan con una introducción (`src/packs/xx/intro.ts`, pantallas en `src/app/intro/`): paradas cortas con sonidos, letras y primeras palabras.
+Como su escritura no se lee a la española, cada frase lleva debajo una pronunciación aproximada que calcula `src/packs/xx/read.ts`.
+Comparten motor de conjugación en `src/packs/slavic.ts`. En ruso se puede responder con letras latinas.
+
+Datos lingüísticos: formas polacas contrastadas con [Morfeusz 2 / SGJP](http://morfeusz.sgjp.pl) (BSD), formas rusas con [pymorphy3 y OpenCorpora](https://opencorpora.org) (CC BY-SA)
+y acentos rusos con [silero-stress](https://github.com/snakers4/silero-stress), revisados a mano.
 
 ## Palabros, la app infantil
 
@@ -69,7 +80,7 @@ npx eas-cli@latest build --profile preview --platform android
 
 ## Versión web
 
-Las cinco apps se publican en GitHub Pages con una portada para elegir idioma: https://maroanouadi-sys.github.io/praat/
+Las siete apps se publican en GitHub Pages con una portada para elegir idioma: https://maroanouadi-sys.github.io/praat/
 
 La acción `.github/workflows/web.yml` la actualiza con cada cambio en `main`. La primera vez hay que activar
 Settings > Pages > Source > «GitHub Actions». Para construirla en tu ordenador, en `web-build/`:

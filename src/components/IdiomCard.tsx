@@ -5,7 +5,7 @@ import { Pressable, View } from 'react-native';
 import type { Idiom } from '../data/idioms';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { T } from './ui';
+import { Read, T } from './ui';
 
 export function IdiomCard({ idiom, rate }: { idiom: Idiom; rate: number }) {
   const [open, setOpen] = useState(false);
@@ -29,6 +29,7 @@ export function IdiomCard({ idiom, rate }: { idiom: Idiom; rate: number }) {
               <Ionicons name="volume-high" size={22} color={C.delft} />
               <View style={{ flex: 1 }}>
                 <T medium size={17} lang="nl">{e.nl}</T>
+                <Read text={e.nl} />
                 <T size={15} color={C.soft}>{e.es}</T>
               </View>
             </Pressable>

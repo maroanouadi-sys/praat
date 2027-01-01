@@ -9,7 +9,7 @@ import { useProgress } from '../lib/progress';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
 import { PlayButtons, SpeakPad } from './SpeakPad';
-import { Button, T, TextLink } from './ui';
+import { Button, Read, T, TextLink } from './ui';
 
 type Common = { rate: number; onResult: (ok: boolean) => void };
 type Of<K extends Exercise['kind']> = Extract<Exercise, { kind: K }>;
@@ -32,7 +32,7 @@ export function Repeat({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
         <T color={C.soft} medium>{quiet ? 'Lee y escribe' : 'Escucha y repite'}</T>
         <View style={{ gap: 6 }}>
           <T heading bold size={34} lang="nl">{phrase.nl}</T>
-          {!!phrase.pron && <T size={18} color={C.delft} medium>{phrase.pron}</T>}
+          {phrase.pron ? <T size={18} color={C.delft} medium>{phrase.pron}</T> : <Read text={phrase.nl} size={18} />}
           <T size={18}>{phrase.es}</T>
         </View>
         <PlayButtons text={phrase.nl} rate={rate} />
@@ -56,7 +56,7 @@ export function Recall({ phrase, rate, onResult }: Common & { phrase: Phrase }) 
         {shown || done ? (
           <View style={{ gap: 12 }}>
             <T bold size={24} color={C.delft} lang="nl">{phrase.nl}</T>
-            {!!phrase.pron && <T color={C.soft}>{phrase.pron}</T>}
+            {phrase.pron ? <T color={C.soft}>{phrase.pron}</T> : <Read text={phrase.nl} size={16} />}
             <PlayButtons text={phrase.nl} rate={rate} />
           </View>
         ) : (

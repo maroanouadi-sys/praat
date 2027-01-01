@@ -6,7 +6,7 @@ import type { Lesson } from '../data/course';
 import type { Level } from '../lib/levels';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { T } from './ui';
+import { Read, T } from './ui';
 
 /** Un tema de vocabulario: se despliega y cada palabra se puede escuchar. */
 export function ThemeWords({ lesson, level, rate, forceOpen }: { lesson: Lesson; level: Level; rate: number; forceOpen: boolean }) {
@@ -28,6 +28,7 @@ export function ThemeWords({ lesson, level, rate, forceOpen }: { lesson: Lesson;
               <Ionicons name="volume-high" size={20} color={C.delft} />
               <View style={{ flex: 1 }}>
                 <T><T medium color={C.delft} lang="nl">{w.nl}</T>  {w.es}</T>
+                <Read text={w.nl} />
                 {!!w.tip && <T size={14} color={C.soft}>{w.tip}</T>}
               </View>
             </Pressable>
