@@ -118,7 +118,7 @@ A1|вы|vosotros|Вы идёте?|¿Vosotros venís?
 A1|мне|a mí, me (dativo)|Дай мне это|Dámelo
 A1|его|a él, lo (acusativo)|Я его не знаю|No lo conozco
 A2|никто|nadie|Дома никого нет|No hay nadie en casa
-A2|ничего|nada|Ничего не случилось|No pasa nada
+A2|ничего|nada|Ничего не случилось|No ha pasado nada
 A2|кто-то|alguien|Кто-то стучит в дверь|Alguien llama a la puerta
 A2|что-то|algo|Здесь чем-то пахнет|Huele a algo
 B1|который|el que, que (relativo)|Мужчина, который здесь работает|El hombre que trabaja aquí
@@ -151,7 +151,7 @@ B2|примерно|aproximadamente|Это длится примерно час|
 B2|нарочно|a propósito, adrede|Он сделал это нарочно|Lo hizo adrede
 `),
   "preposición": parseWords(`
-A0|в|en (dentro)|Я в доме|Estoy en casa
+A0|в|en (dentro)|Я в доме|Estoy dentro de la casa
 A0|на|sobre, en (encima)|Это на столе|Está en la mesa
 A0|с|con|Чай с лимоном|Té con limón
 A0|без|sin|Кофе без сахара|Café sin azúcar

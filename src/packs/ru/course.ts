@@ -168,7 +168,7 @@ const MAIN = withPron(parseUnits(`
 Принимайте по одной таблетке в день | Tome una pastilla al día
 > Estás en la consulta.
 < На что жалуетесь? | ¿Qué le ocurre?
-- У меня болит горло и температура. | Me duele la garganta y tengo fiebre.
+- У меня болит горло и есть температура. | Me duele la garganta y tengo fiebre.
 < Давно? | ¿Desde cuándo?
 - Уже три дня. | Desde hace tres días.
 # En el hotel|Alojarte y pedir que arreglen algo
@@ -201,14 +201,14 @@ const MAIN = withPron(parseUnits(`
 Что ты делал вчера? | ¿Qué hiciste ayer? |  | A una mujer: «Что ты делала?».
 Я весь день был дома | Estuve en casa todo el día |  | Mujer: «была».
 Я прочитал книгу до конца | Leí el libro hasta el final |  | Acción terminada: «прочитать», no «читать».
-Мы пошли к друзьям | Fuimos a ver a unos amigos
+Мы ходили к друзьям | Fuimos a ver a unos amigos
 Я никогда не был в Польше | Nunca he estado en Polonia |  | Doble negación, como «no… nunca».
 Мы отлично провели время | Nos lo pasamos muy bien
 > El lunes, en el trabajo.
 < Что ты делал в выходные? | ¿Qué hiciste el fin de semana?
 - В субботу был дома. Прочитал книгу. | El sábado estuve en casa. Leí un libro.
 < А в воскресенье? | ¿Y el domingo?
-- Мы пошли к друзьям. | Fuimos a ver a unos amigos.
+- Мы ходили к друзьям. | Fuimos a ver a unos amigos.
 # Planes|Hablar del futuro
 Что ты будешь делать завтра? | ¿Qué vas a hacer mañana?
 Завтра я буду работать весь день | Mañana voy a trabajar todo el día |  | Futuro que dura: «буду» + infinitivo.
@@ -366,7 +366,7 @@ const MAIN = withPron(parseUnits(`
 Перейдём к следующему пункту | Pasemos al siguiente punto
 Как видно на графике, продажи растут | Como se ve en el gráfico, las ventas crecen
 Хочу подчеркнуть одну вещь | Me gustaría subrayar una cosa
-Подводя итог, проект удался | En resumen, el proyecto fue un éxito
+Подводя итог, скажу: проект удался | En resumen, el proyecto fue un éxito
 Есть ли вопросы? | ¿Hay alguna pregunta?
 > Presentas resultados a tu equipo.
 - Как видно на графике, продажи растут. | Como se ve en el gráfico, las ventas crecen.

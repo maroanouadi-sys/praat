@@ -9,7 +9,7 @@ export const INTRO = parseIntro(`
 + telefon | teléfono
 + banan | plátano
 + problem | problema
-* La buena noticia | Cada letra suena siempre igual. Cuando conozcas unas pocas combinaciones, podrás leer cualquier cartel. Y no hay que adivinar el acento: va en la penúltima sílaba.
+* La buena noticia | Cada letra suena casi siempre igual. Cuando conozcas unas pocas combinaciones, podrás leer cualquier cartel. Y no hay que adivinar el acento: va casi siempre en la penúltima sílaba.
 ? ¿Qué es «czekolada»? | chocolate | escalera | colada | «Cz» suena como nuestra ch. | czekolada
 ? ¿Y «lekcja»? | lección | lejía | leche | La «j» suena como i: «léktsia». | lekcja
 == i2 | Letras con sombrero | 3 min

@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { WORDS_BY_CLASS } from '../src/data/classes.ts';
 import { LESSONS, PHRASES } from '../src/data/course.ts';
+import { FRAMES } from '../src/packs/ru/frames.ts';
 import { TOPICS } from '../src/data/grammar.ts';
 import { IDIOMS } from '../src/data/idioms.ts';
 import { VERBS } from '../src/data/verbs.ts';
@@ -30,6 +31,15 @@ test('ruso: pronunciación con acento', () => {
   for (const [w, r] of Object.entries(want)) assert.equal(read(w), r);
   // Toda palabra rusa de más de una sílaba lleva su acento.
   for (const p of PHRASES) for (const w of read(p.nl).split(/[^\p{L}]+/u)) if ((w.match(/[aeiouáéíóúy]/g) ?? []).length > 2) assert.match(w, /[áéíóúý]/, `${p.nl}: ${w}`);
+});
+
+test('ruso: lectura de grupos difíciles y frases por bloques', () => {
+  const want: Record<string, string> = {
+    'до свидания': 'da svidániya', кого: 'kavó', того: 'tavó', дождь: 'dosht', поезд: 'póyist', счёт: 'shshot', лёгкое: 'liójkaye', лестница: 'liésnitsa', чувство: 'chústva', просьбой: 'prózbai',
+    будьте: 'búttie', отель: 'atél', протесты: 'pratiésty', 'по-моему': 'pa-móyimu', 'из окна': 'iz akná', 'от руки': 'at rukí', начал: 'náchal', подождала: 'padazhdalá', болей: 'baliéi',
+  };
+  for (const [w, r] of Object.entries(want)) assert.equal(read(w), r);
+  for (const f of FRAMES) for (const [, es] of f.slots) assert.doesNotMatch(f.es.replace('{x}', es), /\b(a|de) el /);
 });
 
 test('ruso: buscador, reconocedor e introducción', () => {

@@ -45,7 +45,7 @@ export const INTRO = parseIntro(`
 + ресторан | restaurante
 ? ¿Qué es «ресторан»? | restaurante | pectoral | resto | Р es r, С es s, Н es n. | ресторан
 ? ¿Cómo suena «нос» (nariz)? | nos | jok | hoc | Н es n y С es s. | нос
-? ¿Cómo suena «суп»? | sup | kip | cin | С es s y У es u. Es «sopa». | суп
+? ¿Cómo suena «суп»? | sup | kip | cin | С es s, У es u y П es p. Es «sopa». | суп
 == i4 | Letras nuevas | 4 min
 * Estas vienen de Grecia | Son las mismas que viste en clase de matemáticas: pi, fi, gamma, lambda, delta.
 + П | p
@@ -65,7 +65,7 @@ export const INTRO = parseIntro(`
 + Ш | sh
 + Щ | sh más fina y larga
 + Ц | ts
-* Las vocales con i | Una sola letra para dos sonidos.
+* Las vocales con i | Una sola letra para dos sonidos. La «ы» es distinta: un solo sonido.
 + Я | ya
 + Ё | yo, siempre con acento
 + Ю | yu

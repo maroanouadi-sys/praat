@@ -3,7 +3,7 @@ import { PAIRS, STRESS } from './stress.ts';
 /** Pronunciación aproximada para hispanohablantes. El acento sale de una lista: en ruso no se puede deducir. */
 const ODD: Record<string, string> = {
   'что': 'shto', 'чтобы': 'shtóby', 'конечно': 'kaniéshna', 'здравствуйте': 'zdrástvuitie', 'здравствуй': 'zdrástvui', 'пожалуйста': 'pazhálusta', 'солнце': 'sóntse',
-  'сегодня': 'sivódnia', 'его': 'yivó', 'него': 'nivó', 'ничего': 'nichivó', 'сейчас': 'sichás', 'скучно': 'skúshna', 'чего': 'chivó', 'праздник': 'práznik', 'поздно': 'pózna', 'сердце': 'siértse', 'счастье': 'shshástye', 'счастлив': 'shshásliv', 'мужчина': 'mushshína', 'женщина': 'zhénshshina', 'лёгкий': 'lióijki', 'мягкий': 'miájki', 'много': 'mnóga', 'немного': 'nimnóga', 'строго': 'stróga', 'дорого': 'dóraga', 'чувствую': 'chústvuyu', 'чувствовать': 'chústvavat',
+  'сегодня': 'sivódnia', 'его': 'yivó', 'него': 'nivó', 'ничего': 'nichivó', 'сейчас': 'sichás', 'скучно': 'skúshna', 'чего': 'chivó', 'праздник': 'práznik', 'поздно': 'pózna', 'сердце': 'siértse', 'счастье': 'shshástye', 'счастлив': 'shshásliv', 'нарочно': 'naróshna', 'кого': 'kavó', 'того': 'tavó', 'мужчина': 'mushshína', 'женщина': 'zhénshshina', 'лёгкий': 'lióijki', 'мягкий': 'miájki', 'много': 'mnóga', 'немного': 'nimnóga', 'строго': 'stróga', 'дорого': 'dóraga', 'чувствую': 'chústvuyu', 'чувствовать': 'chústvavat',
 };
 const TILDE: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý' };
 const VOWEL = 'аеёиоуыэюя';
@@ -11,6 +11,11 @@ const PLAIN: Record<string, string> = { 'б': 'b', 'в': 'v', 'г': 'g', 'д': '
 const MUTE: Record<string, string> = { 'б': 'p', 'в': 'f', 'г': 'k', 'д': 't', 'ж': 'sh', 'з': 's' };
 /** Delante de б, г, д, ж, з la consonante se contagia: вокзал suena «vagzál». */
 const VOICED: Record<string, string> = { 'к': 'g', 'с': 'z', 'т': 'd', 'п': 'b' };
+const DEAF = 'кпстфхцчшщ';
+/** Palabras de fuera en las que la «е» suena dura, «e» y no «ie»: отель. */
+const HARD_E = /^(отел|тест|свитер|компьютер|интернет|бутерброд|стресс|ресепшен|теннис)/;
+/** Van pegadas a la palabra siguiente y sin acento propio: «до свидания» suena «da svidániya». */
+const WEAK = ['до', 'по', 'от', 'об', 'о', 'со', 'во'];
 const PREPOSITIONS = ['в', 'из', 'без', 'об', 'под', 'над', 'перед', 'через'];
 const marked: Record<string, number> = {};
 for (const w of STRESS.split(/\s+/)) marked[w.replace('+', '')] = w.indexOf('+');
@@ -25,9 +30,18 @@ export function stressOf(w: string, prev = ''): number {
   return spots.length === 1 ? spots[0] : -1;
 }
 
-function word(w: string, next: string, prev: string): string {
-  if (ODD[w]) return ODD[w];
-  const at = stressOf(w, prev);
+/** ¿Se ensordece la consonante i? Mira lo que sigue, saltando la «ь»: «дождь» acaba en «sht». */
+function deaf(w: string, i: number, glued: boolean): boolean {
+  const j = w[i + 1] === 'ь' ? i + 2 : i + 1;
+  if (!MUTE[w[i]]) return false;
+  if (j >= w.length) return !glued;
+  return DEAF.includes(w[j]) || (w[j] !== 'в' && deaf(w, j, glued));
+}
+
+function word(text: string, next: string, prev: string): string {
+  if (ODD[text]) return ODD[text];
+  const at = WEAK.includes(text) && /^[а-яё]/.test(next) ? -2 : stressOf(text, prev);
+  const w = text.replace(HARD_E, (x) => x.replace(/е/g, 'э'));
   const single = [...w].filter((c) => VOWEL.includes(c)).length < 2;
   let out = '';
   for (let i = 0; i < w.length; i++) {
@@ -38,7 +52,7 @@ function word(w: string, next: string, prev: string): string {
     // Una preposición se pronuncia pegada: «об этом» no ensordece la «б».
     const glued = PREPOSITIONS.includes(w) && !/^[кпстфхцчшщ]/.test(next);
     if (VOWEL.includes(c)) {
-      const on = i === at || at < 0;
+      const on = i === at || at === -1;
       const open = !before || VOWEL.includes(before) || before === 'ь' || before === 'ъ';
       const hush = 'жшц'.includes(before) && !!before;
       const soft = 'чщ'.includes(before) && !!before;
@@ -61,9 +75,15 @@ function word(w: string, next: string, prev: string): string {
     else if (c === 'т' && /^т(ся|ься)$/.test(w.slice(i))) { out += 'tsa'; break; }
     else if (c === 'г' && /[ое]/.test(before) && w.slice(i) === 'го' && w.length > 4) { out += 'v'; }
     else if (c === 'г' && /[еиё]/.test(after) && after) out += 'gu';
-    else if (MUTE[c] && ((last || (after === 'ь' && i === w.length - 2)) && !glued || /[кпстфхцчшщ]/.test(after) && !!after)) out += MUTE[c];
+    // Letras que no se dicen: лестница, чувство.
+    else if (c === 'т' && before === 'с' && after === 'н') continue;
+    else if (c === 'в' && /^(чу|здра)вств/.test(w) && after === 'с') continue;
+    else if (c === 'с' && after === 'ч') { out += 'shsh'; i++; }
+    else if (c === 'г' && /[кч]/.test(after) && after) out += 'j';
+    else if (/[зс]/.test(c) && /[жш]/.test(after) && after) out += PLAIN[after];
+    else if (deaf(w, i, glued)) out += MUTE[c];
     else if (c === 'з' && /^зд[кц]/.test(w.slice(i))) out += 's';
-    else if (VOICED[c] && /[бгджз]/.test(after) && after) out += VOICED[c];
+    else if (VOICED[c] && /^ь?[бгджз]/.test(w.slice(i + 1))) out += VOICED[c];
     else out += PLAIN[c] ?? c;
   }
   return out.replace(/([yý])y/, '$1');
