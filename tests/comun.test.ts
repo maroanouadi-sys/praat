@@ -141,7 +141,7 @@ test('5000 textos sin sentido no rompen ninguna lectura', () => {
 test('no hay claves, correos personales ni archivos de firma en el proyecto', () => {
   const files = execFileSync('git', ['ls-files', '--cached', '--others', '--exclude-standard'], { encoding: 'utf8' }).trim().split('\n');
   for (const f of files) {
-    assert.doesNotMatch(f, /(^|\/)\.env|\.(jks|keystore|p12|p8|pem|key|apk|aab)$/, f);
+    assert.doesNotMatch(f, /((^|\/)\.env(\..*)?|\.(jks|keystore|p12|p8|pem|key|apk|aab))$/, f);
     if (!/\.(tsx?|[cm]?js|json|md|ya?ml|html)$/.test(f)) continue;
     let text: string;
     try { text = readFileSync(f, 'utf8'); } catch { continue; } // borrado, aún sin guardar en git

@@ -199,7 +199,7 @@ export function tenses(v: Verb): Tense[] {
     { id: 'pret', nl: 'Pretérito perfeito', es: 'Indefinido o perfecto', spanish: `${s.pret} · ${me}${has} ${s.part}`, rows: rows((i) => after(v, v.pret[i], i)) },
     { id: 'impf', nl: 'Pretérito imperfeito', es: 'Imperfecto', spanish: s.impf, rows: rows((i) => after(v, v.impf[i], i)) },
     { id: 'plus', nl: 'Mais-que-perfeito', es: 'Pluscuamperfecto', spanish: `${me}había ${s.part}`, rows: rows((i) => `${after(v, TINHA[i], i)} ${v.part}`) },
-    { id: 'near', nl: 'Futuro próximo', es: 'Ir a + infinitivo', spanish: go, rows: rows((i) => `${VOU[i]} ${v.inf}${v.refl ? `-${SE[i]}` : ''}`.replace(/r-(?=nos|me|te|se)/, 'r-')) },
+    { id: 'near', nl: 'Futuro próximo', es: 'Ir a + infinitivo', spanish: go, rows: rows((i) => `${VOU[i]} ${v.inf}${v.refl ? `-${SE[i]}` : ''}`) },
     { id: 'fut', nl: 'Futuro', es: 'Futuro', spanish: s.fut, rows: rows((i) => inside(v, ['ei', 'ás', 'á', 'emos', 'ão'][i], i)) },
     { id: 'cond', nl: 'Condicional', es: 'Condicional', spanish: s.fut.replace(/[éá]( |$)/, 'ía$1'), rows: rows((i) => inside(v, ['ia', 'ias', 'ia', 'íamos', 'iam'][i], i)) },
     { id: 'subj', nl: 'Conjuntivo presente', es: 'Subjuntivo presente', spanish: `que ${sub.now}`, rows: rows((i) => before(v, v.subj[i], i)) },
