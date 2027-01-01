@@ -23,6 +23,7 @@ function Boss({ c }: { c: Cls }) {
   const k = CLASSES[c];
   const [quiz, setQuiz] = useState(() => bossQuiz(c));
   const [score, setScore] = useState<number | null>(null);
+  const [step, setStep] = useState(0);
   const [on, setOn] = useState(false);
   const next = ORDER[ORDER.indexOf(c) + 1];
   if (!on) return (
@@ -41,14 +42,14 @@ function Boss({ c }: { c: Cls }) {
       <Finish c={c} title={ok ? `¡${k.hero} está en tu equipo!` : '¡Casi, casi!'} stars={ok ? (score === 10 ? 3 : score >= 9 ? 2 : 1) : undefined}
         body={ok ? `Has acertado ${score} de 10. ${next ? `Ahora puedes conocer a ${CLASSES[next].hero}.` : '¡Ya conoces todos los tipos de palabras!'}` : `Has acertado ${score} de 10 y necesitas ${PASS}. Prueba otra vez: las preguntas cambian.`}>
         {ok ? next && <Button label={`Conocer a ${CLASSES[next].hero}`} icon="play" onPress={() => router.replace(`/etapa/${next}1` as Href)} />
-          : <Button label="Otra vez" icon="refresh" onPress={() => { setQuiz(bossQuiz(c)); setScore(null); }} />}
+          : <Button label="Otra vez" icon="refresh" onPress={() => { setQuiz(bossQuiz(c)); setStep(0); setScore(null); }} />}
         <Home />
       </Finish>
     );
   }
   return (
-    <Frame at={4} of={10} color={k.color} id="quiz">
-      <Quiz quiz={quiz} title="Gran reto" onDone={(e) => {
+    <Frame at={step} of={10} color={k.color} id="quiz">
+      <Quiz quiz={quiz} title="Gran reto" onStep={setStep} onDone={(e) => {
         const s = quiz.length - e;
         setScore(s);
         if (s >= PASS) update((x) => finish(x, `${c}!`, s === 10 ? 3 : s >= 9 ? 2 : 1));

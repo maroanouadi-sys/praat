@@ -3,7 +3,7 @@ import { router, type Href } from 'expo-router';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Column, T, type IconName } from '../../components/ui';
+import { Column, T, twice, type IconName } from '../../components/ui';
 import { CLASSES } from '../../data/classes';
 import type { Cls } from '../../lib/parse';
 import type { Game } from '../../lib/quiz';
@@ -20,7 +20,7 @@ const GAMES: { id: Game; title: string; body: string; icon: IconName; c: Cls }[]
 
 export default function Games() {
   const inset = useSafeAreaInsets();
-  const open = (id: Game) => router.push(`/juego/${id}` as Href);
+  const open = (id: Game) => { if (!twice(id)) router.push(`/juego/${id}` as Href); };
   return (
     <ScrollView style={{ backgroundColor: C.paper }} contentContainerStyle={{ paddingTop: inset.top + 14, paddingBottom: 24 }}>
       <Column style={{ gap: 14 }}>

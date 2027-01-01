@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Column, Creature, Pic, T } from '../../components/ui';
@@ -11,8 +11,14 @@ import { C } from '../../lib/theme';
 
 const ALL = STAGES.flatMap((s) => s.words.map((w) => ({ ...w, stage: s.id })));
 
+/** Letra más pequeña para las palabras largas, que no se pueden partir. */
+const fit = (s: string) => { const n = Math.max(...s.split(' ').map((x) => x.length)); return n > 12 ? 11.5 : n > 10 ? 14 : n > 9 ? 16 : 17; };
+
 export default function Words() {
   const inset = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
+  // En pantallas estrechas o con la letra grande, dos por fila: «strawberry» no cabe en tres.
+  const card = width / Math.min(fontScale, 1.3) < 350 ? '47%' : '31%';
   const { save } = useSave();
   const [open, setOpen] = useState<string[]>([]);
   const mine = ALL.filter((w) => save.stars[w.stage]);
@@ -40,9 +46,9 @@ export default function Words() {
                   return (
                     <Pressable key={id} accessibilityRole="button" accessibilityLabel={up ? `${w.en}: ${w.es}` : w.en}
                       onPress={() => { say(w.en, save.slow); setOpen(up ? open.filter((x) => x !== id) : [...open, id]); }}
-                      style={{ width: '31%', minHeight: 100, borderRadius: 16, backgroundColor: up ? C.mist : CLASSES[c].color, alignItems: 'center', justifyContent: 'center', padding: 6, gap: 2 }}>
+                      style={{ width: card, minHeight: 100, borderRadius: 16, backgroundColor: up ? C.mist : CLASSES[c].color, alignItems: 'center', justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 3, gap: 2 }}>
                       {!up && <Pic pic={w.pic} size={34} />}
-                      <T bold size={(up ? w.es : w.en).length > 10 ? 14 : 17} center en={!up} style={{ lineHeight: 20 }}>{up ? w.es : w.en}</T>
+                      <T fixed bold size={fit(up ? w.es : w.en)} center en={!up} style={{ lineHeight: 20 }}>{up ? w.es : w.en}</T>
                     </Pressable>
                   );
                 })}

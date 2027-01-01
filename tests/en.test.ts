@@ -5,8 +5,8 @@ import { test } from 'node:test';
 import { ART } from '../kids/data/art.ts';
 import { CLASSES, ORDER } from '../kids/data/classes.ts';
 import { WORLDS } from '../kids/data/worlds.ts';
-import { text } from '../kids/lib/parse.ts';
-import { bossQuiz, freeQuiz, others, ownWords, planOf, STAGES, stageQuiz, starsFor, strangers, type Question } from '../kids/lib/quiz.ts';
+import { chunks, text } from '../kids/lib/parse.ts';
+import { bossQuiz, clash, couldBe, freeQuiz, others, ownWords, planOf, STAGES, stageQuiz, starsFor, strangers, type Question } from '../kids/lib/quiz.ts';
 import { EMPTY, finish, isOpen, nextStop, PATH, played, restore } from '../kids/lib/storage.ts';
 
 test('nueve mundos con cinco etapas completas', () => {
@@ -44,12 +44,63 @@ test('los quizes siempre tienen una respuesta buena', () => {
   }
 });
 test('los juegos no mezclan dibujos ni tipos', () => {
-  for (const s of STAGES) for (const w of s.words) assert.equal(others(w, s.words, 3).length, 3, w.en);
+  for (const s of STAGES) for (const w of s.words) assert.ok(others(w, s.words, 5).length >= 5, w.en);
   for (const c of ORDER) {
     assert.equal(strangers(c, 8).length, 8);
     for (const w of strangers(c, 20)) assert.notEqual(w.c, c);
     for (const s of STAGES.filter((x) => x.c === c)) assert.ok(ownWords(s.words, c).length >= 6, s.id);
     assert.ok(ART[c].includes('<path'));
+  }
+});
+const ALL = STAGES.flatMap((s) => s.words);
+const word = (en: string, c?: string) => ALL.find((w) => w.en === en && (!c || w.c === c))!;
+test('ninguna pregunta tiene dos respuestas buenas', () => {
+  // Estas parejas se colaban juntas: las dos valían.
+  for (const [a, b] of [['a', 'an'], ['from', 'of'], ['also', 'too'], ['very', 'really'], ['bored', 'boring'], ['morning', 'tomorrow'], ['boat', 'ship'], ['their', 'there'], ['what', 'which']]) assert.ok(clash(word(a), word(b)), `${a} ${b}`);
+  for (const [a, b] of [['his', 'her'], ['in', 'on'], ['this', 'that'], ['dog', 'cat']]) assert.ok(!clash(word(a), word(b)), `${a} ${b}`);
+  const byEn = (en: string, es?: string) => ALL.filter((w) => w.en === en && (!es || w.es === es));
+  const byEs = (es: string) => ALL.filter((w) => w.es === es);
+  const check = (q: Question) => {
+    if (q.kind === 'tap') return;
+    const m = q.ask.match(/^¿Cómo se dice «(.+)»\?$/), s = q.ask.match(/^¿Qué significa «(.+)»\?$/), t = q.ask.match(/^«(.+?)» \((.+)\) es un tipo de palabra/);
+    const bad = q.options.filter((o) => o !== q.answer);
+    if (m && q.pic) for (const w of byEs(m[1]).filter((x) => x.en === q.answer)) for (const o of bad) assert.ok(!byEn(o).every((x) => clash(w, x)), `${q.ask} ${q.answer} / ${o}`);
+    if (s && q.say) for (const o of bad) assert.ok(!byEs(o).some((x) => x.en === s[1]), `${q.ask} ${o}`);
+    if (t) for (const o of bad) assert.ok(!couldBe(byEn(t[1], t[2])[0], ORDER.find((c) => CLASSES[c].name === o)!), `${q.ask} ${o}`);
+  };
+  for (let n = 0; n < 300; n++) {
+    for (const s of STAGES) stageQuiz(s).forEach(check);
+    for (const c of ORDER) bossQuiz(c).forEach(check);
+    freeQuiz(STAGES).forEach(check);
+  }
+});
+test('cazar y clasificar no usan palabras que valgan para los dos lados', () => {
+  assert.ok(couldBe(word('fast'), 'r') && couldBe(word('this'), 'p') && couldBe(word('together'), 'a') && !couldBe(word('dog'), 'v'));
+  for (const c of ORDER) {
+    for (const w of strangers(c, 99)) assert.ok(!couldBe(w, c), `${w.en} ${c}`);
+    for (const rival of (['n', 'v', 'a'] as const).filter((k) => k !== c)) {
+      assert.ok(strangers(c, 4, Math.random, rival).length === 4);
+      for (const s of STAGES.filter((x) => x.c === c)) {
+        const mine = ownWords(s.words, c, rival);
+        assert.ok(mine.length >= 5, `${s.id} ${rival}`);
+        for (const w of mine) assert.ok(!couldBe(w, rival), `${w.en} ${rival}`);
+      }
+    }
+  }
+});
+test('el quiz sorpresa trae siempre ocho preguntas', () => {
+  for (const s of STAGES) assert.equal(freeQuiz([s]).length, s.id === 'x5' ? 7 : 8, s.id);
+  assert.equal(freeQuiz(STAGES).length, 8);
+});
+test('cada palabra lleva la clase de lo que hace en la frase', () => {
+  for (const s of STAGES) {
+    for (const l of [...s.lines, ...s.tips]) {
+      // «This is my house»: sin sustantivo detrás no es determinante.
+      l.en.forEach((k, i) => { if (/^(this|that|these|those)$/i.test(k.t) && l.en[i + 1]?.c === 'v') assert.equal(k.c, 'p', text(l.en)); });
+      assert.equal(chunks(l.es).map((x) => x.before + x.k.t + x.after).join(' ').replace(/ /g, ''), text(l.es).replace(/ /g, ''));
+    }
+    // Hay juegos que solo enseñan lo que va antes de la coma: no puede quedar «¡toc».
+    for (const w of s.words) { const a = w.es.split(',')[0]; assert.equal((a.match(/¡/g) ?? []).length, (a.match(/!/g) ?? []).length, w.es); }
   }
 });
 test('se avanza paso a paso y se guarda lo mejor', () => {
