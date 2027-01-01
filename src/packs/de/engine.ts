@@ -135,13 +135,16 @@ export const summary = (v: Verb) => `${v.inf}, ${er(v)}, ${v.past[2]}${v.prefix 
 export const searchForms = (v: Verb) => [v.inf, nameOf(v), v.inf.slice(v.prefix.length), ...v.pres, ...v.past, v.part];
 export const extra = (v: Verb) => (v.kind === 'modal' ? `Con otro verbo, el Perfekt usa dos infinitivos: «ich habe arbeiten ${v.inf}». Al hablar se prefiere el Präteritum: «ich ${v.past[0]} arbeiten».` : null);
 
+/** En el sur se dice «ich bin gesessen»: con estos no se pregunta el auxiliar. */
+const SOUTH = /^(sitzen|stehen|liegen)$/;
+
 export function explain(v: Verb): string {
   const rule = v.kind === 'regular' ? `Regular: en pasado lleva -te y el participio acaba en -t.${/ieren$/.test(v.inf) ? ' Los verbos en -ieren no llevan ge-.' : ''}`
     : v.kind === 'mixto' ? (v.part.endsWith('n') || vowel(stemOf(v.inf)) === vowel(v.past[0].replace(/te$/, '')) ? 'Mixto: mezcla formas regulares e irregulares.' : 'Mixto: cambia la vocal, pero lleva las terminaciones regulares.')
     : v.kind === 'modal' ? 'Se usa con otro infinitivo al final de la frase, sin «zu».'
     : v.pattern === 'único' ? 'No sigue un patrón: apréndelo de memoria.'
     : `Patrón: ${v.pattern}.`;
-  const shift = v.kind !== 'modal' && v.pattern !== 'único' && v.kind !== 'regular' && vowel(stemOf(v.inf)) !== vowel(v.pres[2].replace(/e?t$/, '')) ? ` En presente cambia con du y er: ${er(v)}.` : '';
+  const shift = v.kind !== 'modal' && v.pattern !== 'único' && v.kind !== 'regular' && vowel(stemOf(v.inf)) !== vowel(v.pres[2].replace(/e?t$/, '')) ? ` En presente cambia con ${v.inf === 'wissen' ? 'ich, du y er' : 'du y er'}: ${er(v)}.` : '';
   return `${rule}${shift} Auxiliar: ${v.aux === 'beide' ? 'haben o sein' : v.aux}.${v.impersonal ? ' Solo se usa con «es».' : ''}`;
 }
 
@@ -178,7 +181,7 @@ export function formQuestion(v: Verb, rng: Rng): Question {
     // Terminación contraria: «gekaufen» o «getrinkt».
     const fake = v.prefix + ge + (v.kind === 'regular' ? base : `${stemOf(base)}${needsE(stemOf(base)) ? 'e' : ''}t`);
     const tail = (a: string, p: string) => join(a, self(v, i), p);
-    wrong = [...(v.aux === 'beide' ? [] : [tail(other, v.part)]), tail(aux, fake), tail(aux, v.inf)];
+    wrong = [...(v.aux === 'beide' || SOUTH.test(v.inf) ? [] : [tail(other, v.part)]), tail(aux, fake), tail(aux, v.inf)];
   } else {
     const tail = (f: string) => join(f, self(v, i), v.prefix);
     wrong = shuffle([...v.pres, ...v.past.slice(0, 4), `${stemOf(v.inf.slice(v.prefix.length))}te`], rng).map(tail);
@@ -196,7 +199,7 @@ export function formQuestion(v: Verb, rng: Rng): Question {
 }
 
 export function auxQuestion(v: Verb): Question | null {
-  if (v.kind === 'modal' || v.aux === 'beide') return null;
+  if (v.kind === 'modal' || v.aux === 'beide' || SOUTH.test(v.inf)) return null;
   const tail = join(self(v, 0), v.part);
   const right = `Ich ${v.aux === 'sein' ? 'bin' : 'habe'} ${tail}`;
   return {

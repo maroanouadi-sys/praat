@@ -112,7 +112,7 @@ export const VERBS: Verb[] = [
   I('A2', 'houden', 'houd houdt hield hielden gehouden', 'pasado en ie', 'mantener', 'mantengo,mantuve,mantenía,mantenido,mantendré', { note: '«Houden van» es querer o encantar. Se oye «ik hou».' }),
   I('A2', 'dragen', 'draag draagt droeg droegen gedragen', 'aa – oe – aa', 'llevar', undefined, { note: 'Llevar ropa o cargar con algo.' }),
   I('A2', 'sluiten', 'sluit sluit sloot sloten gesloten', 'ui – oo – o', 'cerrar', 'cierro'),
-  I('A2', 'verliezen', 'verlies verliest verloor verloren verloren', 'ie – oo – o', 'perder', 'pierdo'),
+  I('A2', 'verliezen', 'verlies verliest verloor verloren verloren', 'ie – oo – o', 'perder', 'pierdo', { aux: 'beide', note: 'Lo habitual es «ik heb… verloren»; también se dice «ik ben… verloren».' }),
   I('A2', 'winnen', 'win wint won wonnen gewonnen', 'i – o – o', 'ganar'),
   I('A2', 'vliegen', 'vlieg vliegt vloog vlogen gevlogen', 'ie – oo – o', 'volar', 'vuelo', { aux: 'beide', note: MOVE }),
   I('A2', 'zwemmen', 'zwem zwemt zwom zwommen gezwommen', 'e – o – o', 'nadar', undefined, { aux: 'beide', note: MOVE }),

@@ -125,7 +125,7 @@ export const FILTERS: FilterInfo<Verb>[] = [
 /** Errores verosímiles: otras formas del verbo y la terminación contraria (-te / -de). */
 function wrongForms(v: Verb, right: string, all: string[]): string[] {
   const swapped = v.kind === 'regular' ? [right.replace(/te(n?)$/, 'de$1'), right.replace(/de(n?)$/, 'te$1')] : [`${v.ik}te`, `${v.ik}de`];
-  return uniq([...swapped, ...all]).filter((f) => f !== right);
+  return uniq([...swapped, ...all]).filter((f) => f !== right && f !== 'zegde'); // «Zegde» se usa en Bélgica: no es un error.
 }
 
 export function formQuestion(v: Verb, rng: Rng): Question {
