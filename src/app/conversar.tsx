@@ -14,7 +14,7 @@ import { chatMessages, MAX_MS, MAX_TEXT, MAX_TURNS, readReply, readReport, repor
 
 export default function Conversar() {
   const insets = useSafeAreaInsets();
-  const { level, rate, finish } = useProgress();
+  const { level, rate, quiet, finish } = useProgress();
   const brain = useBrain();
   const [scene, setScene] = useState<Scene | null>(null);
   const [turns, setTurns] = useState<Turn[]>([]);
@@ -50,7 +50,7 @@ export default function Conversar() {
       if (ctl.signal.aborted) return;
       if (!r) throw null;
       setTurns([...list, { who: 'ia', reply: r }]);
-      say(r.nl, rate);
+      if (!quiet) say(r.nl, rate);
     } catch (e) {
       if (!ctl.signal.aborted) setProblem(problemText(e));
     }

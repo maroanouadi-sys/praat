@@ -1,5 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import { useEffect } from 'react';
+import { Pressable, ScrollView, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PlayButtons } from '../../components/SpeakPad';
@@ -9,8 +10,8 @@ import { chief, explain, extra, imperative, nameOf, spoken, tenses, WHO } from '
 import { info } from '../../data/info';
 import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
-import { say } from '../../lib/speech';
-import { C } from '../../lib/theme';
+import { hush, say } from '../../lib/speech';
+import { C, MAX } from '../../lib/theme';
 
 /** Lo que se dice: sin «(m.)» ni las personas alternativas. */
 const spokenRow = (r: { who: string; form: string }) => `${r.who.split(' /')[0].replace(/ ?\(.*\)/, '')} ${r.form}`.trim();
@@ -19,8 +20,12 @@ export default function Verbo() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const insets = useSafeAreaInsets();
   const { rate } = useProgress();
+  const { width } = useWindowDimensions();
+  /** Letras que caben en media columna. Una forma más larga se partiría: entonces, una por línea. */
+  const fits = ((Math.min(width, MAX) - 40) / 2 - 28) / 9.6;
   const v = VERBS.find((x) => x.id === id);
   const back = () => leave('/verbos');
+  useEffect(() => () => hush(), []);
 
   if (!v) {
     return (
@@ -65,7 +70,7 @@ export default function Verbo() {
             <View style={{ flexDirection: 'row', flexWrap: 'wrap', borderRadius: 14, backgroundColor: C.mist, paddingVertical: 8 }}>
               {t.rows.map((r, i) => (
                 <Pressable key={i} accessibilityRole="button" accessibilityLabel={`Escuchar: ${r.who} ${r.form}`} onPress={() => say(spokenRow(r), rate)}
-                  style={{ width: '50%', paddingHorizontal: 14, paddingVertical: 7 }}>
+                  style={{ width: t.rows.some((x) => x.form.split(' ').some((w) => w.length > fits)) ? '100%' : '50%', paddingHorizontal: 14, paddingVertical: 7 }}>
                   <T size={14} color={C.soft} lang="nl">{r.who} · {WHO[r.who]}</T>
                   <T medium size={17} lang="nl">{r.form}</T>
                   <Read text={spokenRow(r)} size={14} />

@@ -1,13 +1,13 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useProgress } from '../lib/progress';
 import type { Question } from '../lib/quiz';
-import { say } from '../lib/speech';
+import { hush, say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { Button, Column, IconButton, T } from './ui';
+import { Button, Column, IconButton, T, useSettled } from './ui';
 
 export function Quiz({ questions, rate, onLeave, onEnd }: {
   questions: Question[]; rate: number; onLeave: () => void; onEnd: (results: boolean[]) => void;
@@ -19,13 +19,17 @@ export function Quiz({ questions, rate, onLeave, onEnd }: {
   const [picked, setPicked] = useState<string | null>(null);
   const q = questions[step];
   const ok = picked === q.answer;
+  const settled = useSettled(step);
+  useEffect(() => () => hush(), []);
 
   const choose = (o: string) => {
+    if (!settled()) return;
     setPicked(o);
     setResults([...results, o === q.answer]);
     if (q.say && !quiet) say(q.say, rate);
   };
   const next = () => {
+    hush();
     if (step + 1 === questions.length) return onEnd(results);
     setStep(step + 1);
     setPicked(null);
@@ -35,7 +39,7 @@ export function Quiz({ questions, rate, onLeave, onEnd }: {
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 10 }}>
         <IconButton name="close" label="Salir" onPress={onLeave} />
-        <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: questions.length, now: results.length }}
+        <View accessibilityRole="progressbar" aria-valuemin={0} aria-valuemax={questions.length} aria-valuenow={results.length}
           style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
           <View style={{ height: 10, backgroundColor: C.delft, width: `${(results.length / questions.length) * 100}%` }} />
         </View>

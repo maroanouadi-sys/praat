@@ -7,7 +7,7 @@ export function Chips<V extends string>({ options, value, onChange, stretch }: {
   options: { value: V; label: string }[]; value: V; onChange: (v: V) => void; stretch?: boolean;
 }) {
   return (
-    <View style={{ flexDirection: 'row', flexWrap: stretch ? 'nowrap' : 'wrap', gap: 8 }}>
+    <View style={{ flexDirection: 'row', flexWrap: stretch ? 'nowrap' : 'wrap', gap: stretch && options.length > 5 ? 4 : 8 }}>
       {options.map((o) => {
         const on = o.value === value;
         return (

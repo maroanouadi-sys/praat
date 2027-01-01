@@ -1,6 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import * as Haptics from 'expo-haptics';
-import { useEffect, useRef, useState } from 'react';
+import { useFocusEffect } from 'expo-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Linking, Platform, Pressable, StyleSheet, View } from 'react-native';
 
 import { info } from '../data/info';
@@ -36,6 +37,11 @@ export function SpeakPad({ target, onResult, compact }: {
   const [selfDone, setSelfDone] = useState(false);
   const session = useRef<ReturnType<typeof listen> | null>(null);
 
+  // Al salir de la pantalla o cambiar de pestaña, el micrófono se cierra.
+  useFocusEffect(useCallback(() => () => {
+    session.current?.cancel();
+    setPhase((p) => (p === 'oyendo' ? 'listo' : p));
+  }, []));
   useEffect(() => () => session.current?.cancel(), []);
 
   // En silencio, el micrófono se cierra aunque estuviera escuchando.
@@ -151,7 +157,7 @@ export function SpeakPad({ target, onResult, compact }: {
 export function PlayButtons({ text, rate, light }: { text: string; rate: number; light?: boolean }) {
   const bg = light ? C.paper : C.mist;
   return (
-    <View style={{ flexDirection: 'row', gap: 10 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
       <Pressable accessibilityRole="button" accessibilityLabel="Escuchar" onPress={() => say(text, rate)} style={[s.play, { backgroundColor: bg }]}>
         <Ionicons name="volume-high" size={22} color={C.delft} />
         <T medium size={15}>Escuchar</T>

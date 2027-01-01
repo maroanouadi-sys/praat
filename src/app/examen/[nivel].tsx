@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { info } from '../../data/info';
 import { OpenAnswer } from '../../components/OpenAnswer';
 import { PlayButtons } from '../../components/SpeakPad';
-import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
+import { Button, Column, IconButton, T, TextLink, useSettled } from '../../components/ui';
 import { examOf } from '../../data/exams';
 import { EXAM_PASS, PARTS, buildExam, gradeExam, type ExamItem } from '../../lib/exam';
 import { LEVELS } from '../../lib/levels';
@@ -33,7 +33,9 @@ export default function Examen() {
   useEffect(() => scroll.current?.scrollTo({ y: 0, animated: false }), [step, items]);
 
   const start = () => { setItems(buildExam(exam)); setPoints([]); setPicks([]); setReadIt(false); };
+  const settled = useSettled(items ? step : 'inicio');
   const next = (p: number, pick: string | null = null) => {
+    if (!settled()) return;
     hush();
     const all = [...points, p];
     setPoints(all);
@@ -50,7 +52,7 @@ export default function Examen() {
       <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
         {exam.official.map((x) => (
           <Pressable key={x.url} accessibilityRole="link" onPress={() => open(x.url)}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, borderRadius: 12, borderWidth: 2, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 8 }}>
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 46, maxWidth: '100%', borderRadius: 12, borderWidth: 2, borderColor: C.line, paddingHorizontal: 14, paddingVertical: 8 }}>
             <T medium style={{ flexShrink: 1 }}>{x.label}</T>
             <Ionicons name="open-outline" size={18} color={C.delft} />
           </Pressable>
@@ -98,7 +100,7 @@ export default function Examen() {
             {parts.map((p) => (
               <View key={p.id} style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
                 <T medium size={18}>{p.title}</T>
-                <T medium size={18} color={p.score >= EXAM_PASS ? C.ok : C.bad}>{Math.round(p.score * 100)} % · {p.score >= EXAM_PASS ? 'bien' : 'a repasar'}</T>
+                <T medium size={18} color={p.score >= EXAM_PASS ? '#0B5A3A' : '#9A1F18'}>{Math.round(p.score * 100)} % · {p.score >= EXAM_PASS ? 'bien' : 'a repasar'}</T>
               </View>
             ))}
             <Button tone="white" label={ok && after ? 'Volver al curso' : 'Volver'} onPress={() => leave()} />
@@ -133,7 +135,7 @@ export default function Examen() {
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, paddingTop: insets.top }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 10 }}>
         <IconButton name="close" label="Salir del examen" onPress={() => leave()} />
-        <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: items.length, now: step }} style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
+        <View accessibilityRole="progressbar" aria-valuemin={0} aria-valuemax={items.length} aria-valuenow={step} style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
           <View style={{ height: 10, backgroundColor: C.delft, width: `${(step / items.length) * 100}%` }} />
         </View>
       </Column>

@@ -1,6 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { useState } from 'react';
-import { Pressable, View } from 'react-native';
+import { Pressable, View, useWindowDimensions } from 'react-native';
 
 import type { Topic } from '../data/grammar';
 import { info } from '../data/info';
@@ -53,10 +53,13 @@ export function TopicCard({ topic, rate }: { topic: Topic; rate: number }) {
 }
 
 function Side({ label, text, bg, strong }: { label: string; text: string; bg: string; strong?: boolean }) {
+  const { width } = useWindowDimensions();
+  // En pantallas estrechas, una palabra larga se partiría en dos líneas.
+  const small = width < 380 && /\S{11}/.test(text);
   return (
     <View style={{ flex: 1, backgroundColor: bg, borderRadius: 12, padding: 12, gap: 2 }}>
       <T size={13} color={C.soft}>{label}</T>
-      <T medium={!strong} bold={strong} color={strong ? C.delft : C.ink}>{text}</T>
+      <T size={small ? 14 : 16} medium={!strong} bold={strong} color={strong ? C.delft : C.ink}>{text}</T>
     </View>
   );
 }

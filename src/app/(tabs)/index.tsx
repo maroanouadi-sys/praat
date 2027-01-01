@@ -35,6 +35,7 @@ export default function Curso() {
   const lessons = units.flatMap((u) => u.lessons);
   const next = lessons.find((l) => !(l.id in done));
   const count = lessons.filter((l) => l.id in done).length;
+  const left = lessons.length - count;
   const run = streak(days, new Date());
   const house = Math.min((Math.min(width, MAX) - 40 - 16) / 3, 130);
   const sky = SKIES[level];
@@ -93,7 +94,7 @@ export default function Curso() {
           <View style={s.water}>
             <Column style={[s.street, { alignItems: 'flex-start' }]}>
               {unit.lessons.map((l) => (
-                <T key={l.id} center medium size={14} color={C.paper} style={{ width: house }}>{l.title}</T>
+                <T key={l.id} center medium size={house < 95 && /\S{12}/.test(l.title) ? 12 : 14} color={C.paper} style={{ width: house + 6, marginHorizontal: -3 }}>{l.title}</T>
               ))}
             </Column>
           </View>
@@ -104,7 +105,7 @@ export default function Curso() {
           <T heading bold size={22}>Examen de {level}</T>
           <T>
             {passed ? 'Simulacro aprobado. Puedes repetirlo cuando quieras.'
-              : next ? `Para el final del nivel: te faltan ${lessons.length - count} lecciones. Si ya sabes ${level}, puedes hacerlo ahora.`
+              : next ? `Para el final del nivel: ${left === 1 ? 'te falta 1 lección' : `te faltan ${left} lecciones`}. Si ya sabes ${level}, puedes hacerlo ahora.`
               : 'Has terminado las lecciones. Comprueba lo que sabes: leer, escuchar, hablar y escribir.'}
           </T>
           <Button tone={next || passed ? 'quiet' : 'main'} icon="school" label={level === 'A0' ? 'Ver el examen' : 'Simulacro y exámenes oficiales'} onPress={() => router.push(`/examen/${level}`)} />

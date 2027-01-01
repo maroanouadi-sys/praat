@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import type { ComponentProps, ReactNode } from 'react';
+import { useEffect, useRef, type ComponentProps, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
 
 import { info } from '../data/info';
@@ -31,6 +31,16 @@ export function T({
       {children}
     </Text>
   );
+}
+
+/**
+ * Un doble toque no debe contestar ni saltar lo que acaba de aparecer en el mismo sitio.
+ * Devuelve una función que dice si `step` lleva ya en pantalla el tiempo de un doble toque.
+ */
+export function useSettled(step: unknown) {
+  const since = useRef(0);
+  useEffect(() => { since.current = performance.now(); }, [step]);
+  return () => performance.now() - since.current > 350;
 }
 
 /** Pronunciación aproximada, en los idiomas cuya ortografía lo necesita. */

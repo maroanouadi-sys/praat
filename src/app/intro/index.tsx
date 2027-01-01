@@ -6,7 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Column, IconButton, T } from '../../components/ui';
 import { info } from '../../data/info';
 import { INTRO } from '../../data/intro';
-import { leave } from '../../lib/nav';
+import { leave, toStart } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { C } from '../../lib/theme';
 
@@ -47,7 +47,7 @@ export default function Intro() {
         <T size={15}>Si no oyes nada o suena a español, descarga la {info.voice} en los ajustes de texto a voz de tu móvil.{info.latin ? ' No necesitas teclado ruso: puedes escribir con letras latinas.' : ''}</T>
         {next
           ? <Button icon="train" label={intro.length ? 'Seguir el viaje' : 'Subir al metro'} onPress={() => router.push(`/intro/${next.id}`)} />
-          : <Button icon="home" label="Ir a la primera lección" onPress={() => router.replace('/')} />}
+          : <Button icon="home" label="Ir a la primera lección" onPress={toStart} />}
       </Column>
     </ScrollView>
   );

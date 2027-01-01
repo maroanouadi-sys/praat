@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { PlayButtons, SpeakPad } from '../../components/SpeakPad';
@@ -18,7 +18,8 @@ export default function Sonidos() {
   const word = sound.words[wordIndex];
 
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: 32 }}>
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
+    <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={{ backgroundColor: '#A9DBF0', paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 16 }}>
           <T heading bold size={34}>Los sonidos difíciles</T>
@@ -74,6 +75,7 @@ export default function Sonidos() {
         <SpeakPad key={word.nl} target={word.nl} onResult={() => {}} />
       </Column>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 

@@ -27,6 +27,8 @@ export default function TabsLayout() {
         tabBarActiveTintColor: C.delft,
         tabBarInactiveTintColor: C.soft,
         tabBarLabelStyle: { fontFamily: F.medium, fontSize: 12, lineHeight: 17 },
+        // La barra tiene altura fija: con letra grande, los nombres se cortarían.
+        tabBarAllowFontScaling: false,
         tabBarStyle: { backgroundColor: C.paper, borderTopColor: C.line, height: 72 + bottom, paddingTop: 6, paddingBottom: bottom + 6 },
         sceneStyle: { backgroundColor: C.paper },
       }}>

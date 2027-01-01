@@ -4,11 +4,12 @@ import { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, Column, IconButton, T } from '../../components/ui';
+import { Button, Column, IconButton, T, useSettled } from '../../components/ui';
 import { info } from '../../data/info';
 import { INTRO } from '../../data/intro';
 import type { IntroStep } from '../../data/types';
 import { shuffle } from '../../lib/exercises';
+import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { hush, say } from '../../lib/speech';
 import { C } from '../../lib/theme';
@@ -30,8 +31,10 @@ function Chapter({ at }: { at: number }) {
   const after = INTRO[at + 1];
   const last = step === chapter.steps.length - 1;
   useEffect(() => () => hush(), []);
+  const settled = useSettled(step);
 
   const go = () => {
+    if (!settled()) return;
     hush();
     if (!last) {
       setStep(step + 1);
@@ -39,13 +42,14 @@ function Chapter({ at }: { at: number }) {
       return;
     }
     finishIntro(chapter.id);
-    router.replace(after ? `/intro/${after.id}` : '/intro');
+    if (after) router.replace(`/intro/${after.id}`);
+    else leave('/intro');
   };
 
   return (
     <View style={{ flex: 1, backgroundColor: C.paper, paddingTop: insets.top + 8, paddingBottom: insets.bottom + 12 }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12 }}>
-        <IconButton name="close" label="Volver a las paradas" onPress={() => router.replace('/intro')} />
+        <IconButton name="close" label="Volver a las paradas" onPress={() => leave('/intro')} />
         <View accessibilityRole="progressbar" accessibilityLabel={`Paso ${step + 1} de ${chapter.steps.length}`} style={{ flex: 1, flexDirection: 'row', gap: 4 }}>
           {chapter.steps.map((_, i) => <View key={i} style={{ flex: 1, height: 8, borderRadius: 4, backgroundColor: i <= step ? C.delft : C.line }} />)}
         </View>

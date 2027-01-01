@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Platform, Pressable, ScrollView, Share, Switch, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Platform, Pressable, ScrollView, Share, Switch, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { info } from '../../data/info';
@@ -16,6 +16,10 @@ const RATES = [
   { label: 'Nativa', value: 1.05 },
 ];
 
+/** En la web, el círculo del interruptor activado tiene su propio ajuste; sin él sale verde. */
+const WEB_THUMB = Platform.OS === 'web' ? { activeThumbColor: C.paper } : {};
+const COPY_NOTE = 'Copia todo este texto y guárdalo en un sitio seguro.';
+
 export default function Ajustes() {
   const insets = useSafeAreaInsets();
   const progress = useProgress();
@@ -30,6 +34,7 @@ export default function Ajustes() {
   }, []);
 
   return (
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingTop: insets.top + 20, paddingBottom: 32 }}>
       <Column style={{ gap: 28 }}>
         <View style={{ gap: 6 }}>
@@ -64,7 +69,7 @@ export default function Ajustes() {
             <T heading bold size={20}>Modo silencio</T>
             <T size={15} color={C.soft}>Para el metro o la biblioteca: escribes en vez de hablar y nada suena solo.</T>
           </View>
-          <Switch accessibilityLabel="Modo silencio" value={quiet} onValueChange={setQuiet} trackColor={{ true: C.delft, false: C.line }} thumbColor={C.paper} />
+          <Switch accessibilityLabel="Modo silencio" value={quiet} onValueChange={setQuiet} trackColor={{ true: C.delft, false: C.line }} thumbColor={C.paper} {...WEB_THUMB} />
         </View>
 
         <View style={{ gap: 8 }}>
@@ -96,7 +101,7 @@ export default function Ajustes() {
               <T medium>Modo privado</T>
               <T size={15} color={C.soft}>Necesita el {info.name} descargado en el móvil.</T>
             </View>
-            <Switch accessibilityLabel="Modo privado" value={localOnly} onValueChange={setPrivate} trackColor={{ true: C.delft, false: C.line }} thumbColor={C.paper} />
+            <Switch accessibilityLabel="Modo privado" value={localOnly} onValueChange={setPrivate} trackColor={{ true: C.delft, false: C.line }} thumbColor={C.paper} {...WEB_THUMB} />
           </View>
         </View>
 
@@ -107,9 +112,10 @@ export default function Ajustes() {
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <Button tone="quiet" label="Guardar copia" style={{ flex: 1 }} onPress={() => {
               setNote('');
+              const show = () => { setCopy(exportCopy(progress)); setNote(COPY_NOTE); };
               // En la web no siempre se puede compartir: se enseña el texto para copiarlo.
-              if (Platform.OS === 'web') setCopy(exportCopy(progress));
-              else Share.share({ message: exportCopy(progress) }).catch(() => setCopy(exportCopy(progress)));
+              if (Platform.OS === 'web') show();
+              else Share.share({ message: exportCopy(progress) }).catch(show);
             }} />
             <Button tone="quiet" label="Recuperar" style={{ flex: 1 }} onPress={() => { setNote(''); setCopy(''); }} />
           </View>
@@ -125,7 +131,7 @@ export default function Ajustes() {
                 setCopy(null);
                 setNote('Progreso recuperado.');
               }} />
-              <View style={{ alignItems: 'flex-start', marginLeft: -8 }}><TextLink label="Cerrar" onPress={() => setCopy(null)} /></View>
+              <View style={{ alignItems: 'flex-start', marginLeft: -8 }}><TextLink label="Cerrar" onPress={() => { setCopy(null); setNote(''); }} /></View>
             </>
           )}
           {!!note && <T medium>{note}</T>}
@@ -146,5 +152,6 @@ export default function Ajustes() {
         )}
       </Column>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
