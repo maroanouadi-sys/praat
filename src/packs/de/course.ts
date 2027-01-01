@@ -21,7 +21,7 @@ Tschüss! | ¡Adiós! | chüs | «ü»: di una i con labios de u. Más formal: �
 < Bitte! Tschüss! | ¡De nada! ¡Adiós!
 - Tschüss! | ¡Adiós!
 # Presentarte | Decir quién eres y de dónde vienes
-Ich heiße Ana | Me llamo Ana | ij jáise ána | «ei» se lee «ai». La ß es una s larga.
+Ich heiße Ana | Me llamo Ana | ij jáise ána | «ei» se lee «ai». La ß suena como la s española.
 Wie heißt du? | ¿Cómo te llamas? | vi jáist du | La w suena como una v que vibra.
 Ich komme aus Spanien | Soy de España | ij kóme aus shpánien | «sp» y «st» al principio suenan «shp» y «sht».
 Woher kommst du? | ¿De dónde eres? | vojéa komst du | La r final casi desaparece: suena como una a floja.
@@ -93,7 +93,7 @@ Heute ist Montag | Hoy es lunes | jóite ist móontaak | Los días van sin artí
 == u3 | A1 | En la calle
 # De compras | Comprar ropa y comida
 Ich suche eine Jacke | Busco una chaqueta | ij súuje áine yáke | «Suchen» no lleva preposición.
-Haben Sie das in Größe M? | ¿Lo tiene en la talla M? | jáaben sii das in gröööse em | «Größe» es talla y también tamaño.
+Haben Sie das in Größe M? | ¿Lo tiene en la talla M? | jáaben sii das in grööse em | «Größe» es talla y también tamaño.
 Kann ich das anprobieren? | ¿Me lo puedo probar? | kan ij das ánprobiiren | El infinitivo se va al final.
 Das ist mir zu teuer | Es demasiado caro para mí | das ist mía tsu tóia | «Zu» delante de un adjetivo es «demasiado».
 Ich nehme es | Me lo quedo | ij néeme es | «Nehmen» es tomar o coger.
@@ -104,7 +104,7 @@ Kann ich mit Karte zahlen? | ¿Puedo pagar con tarjeta? | kan ij mit kárte tsá
 < Die hier ist neu. Sie kostet 90 Euro. | Esta es nueva. Cuesta 90 euros.
 - Das ist mir zu teuer | Es demasiado caro para mí
 < Und diese für 40? | ¿Y esta por 40?
-- Ich nehme es | Me lo quedo
+- Ich nehme sie | Me la quedo
 # Moverse | Preguntar el camino y coger el tren
 Wie komme ich zum Bahnhof? | ¿Cómo llego a la estación? | vi kóme ij tsum báanjoof | «Zum» es zu + dem.
 Gehen Sie geradeaus | Siga todo recto | guéen sii gueraade-áus | Izquierda: links. Derecha: rechts.
@@ -121,7 +121,7 @@ Der Zug hat Verspätung | El tren lleva retraso | dea tsuuk jat fershpéetung | 
 # Quedar | Proponer un plan y una hora
 Hast du heute Abend Zeit? | ¿Tienes tiempo esta noche? | jast du jóite áabent tsait | «Heute Abend»: «hoy noche».
 Wollen wir ins Kino gehen? | ¿Vamos al cine? | vólen via ins kíino guéen | «Wollen wir…?» propone un plan.
-Um wie viel Uhr? | ¿A qué hora? | um vi fil úa | Las horas llevan «um».
+Um wie viel Uhr? | ¿A qué hora? | um vi fiil úa | Las horas llevan «um».
 Um halb acht | A las siete y media | um jalp ajt | ¡Cuidado! «Halb acht» es media hora ANTES de las ocho.
 Morgen kann ich leider nicht | Mañana no puedo, lo siento | mórguen kan ij láida nijt | Si empiezas por «morgen», el verbo va justo detrás.
 Ich freue mich darauf | Tengo muchas ganas | ij fróie mij daráuf | Alegrarse de algo que va a pasar.
@@ -194,7 +194,7 @@ Ich brauche eine Krankmeldung | Necesito un parte de baja | ij bráuje áine kr�
 Ich möchte mich anmelden | Quiero empadronarme | ij mööjte mij ánmelden | El primer trámite al llegar a Alemania.
 Welche Unterlagen brauche ich? | ¿Qué papeles necesito? | vélje únterlaaguen bráuje ij | «Unterlagen» son los documentos.
 Ich habe das Formular ausgefüllt | He rellenado el formulario | ij jáabe das formuláa áusguefült | Participio al final: aus-ge-füllt.
-Wo muss ich unterschreiben? | ¿Dónde tengo que firmar? | vo mus ij untersháiben | «Escribir debajo»: firmar.
+Wo muss ich unterschreiben? | ¿Dónde tengo que firmar? | vo mus ij untershráiben | «Escribir debajo»: firmar.
 Wie lange dauert das? | ¿Cuánto tarda? | vi lángue dáuert das | «Dauern» es durar o tardar.
 Können Sie mir das erklären? | ¿Me lo puede explicar? | köönen sii mía das ercléeren | «Mir» primero, la cosa después.
 > En la oficina de empadronamiento.
@@ -311,7 +311,7 @@ Wie hoch ist die Kaltmiete? | ¿Cuánto es el alquiler sin gastos? | vi jooj ist
 Sind Haustiere erlaubt? | ¿Se admiten mascotas? | sint jáustiire erláupt | «Erlaubt» es permitido; «verboten», prohibido.
 Ab wann ist die Wohnung frei? | ¿Desde cuándo está libre el piso? | ap van ist di vóonung frai | «Ab»: a partir de.
 Die Heizung wird noch repariert | Todavía están arreglando la calefacción | di jáitsung virt noj reparíat | Pasiva: werden + participio.
-Wie viel Kaution muss ich zahlen? | ¿Cuánta fianza tengo que pagar? | vi fil kautsióon mus ij tsáalen | Suelen ser tres meses de alquiler.
+Wie viel Kaution muss ich zahlen? | ¿Cuánta fianza tengo que pagar? | vi fiil kautsióon mus ij tsáalen | Suelen ser tres meses de alquiler.
 > Visitas un piso con el propietario.
 < Und, gefällt sie Ihnen? | ¿Qué, le gusta?
 - Ja, ich interessiere mich für die Wohnung | Sí, me interesa el piso
@@ -321,7 +321,7 @@ Wie viel Kaution muss ich zahlen? | ¿Cuánta fianza tengo que pagar? | vi fil k
 - Und ab wann ist die Wohnung frei? | ¿Y desde cuándo está libre el piso?
 # La entrevista | Hablar de tu experiencia
 Ich habe fünf Jahre in der Pflege gearbeitet | Trabajé cinco años en cuidados | ij jáabe fünf yáare in dea pflégue gueárbaitet | El periodo va sin preposición.
-Ich bin für das Lager verantwortlich gewesen | He sido responsable del almacén | ij bin füa das láaga ferántvortlij guevéesen | Responsable «para»: verantwortlich für.
+Ich war für das Lager verantwortlich | Fui responsable del almacén | ij vaa füa das láaga ferántvortlij | Responsable «para»: verantwortlich für.
 Meine Stärke ist die Geduld | Mi punto fuerte es la paciencia | máine shtérke ist di guedúlt | Punto débil: die Schwäche.
 Ich lerne schnell und arbeite gern im Team | Aprendo rápido y me gusta trabajar en equipo | ij lérne shnel unt árbaite guern im tiim | La frase que nunca falla.
 Obwohl ich wenig Erfahrung habe, bin ich motiviert | Aunque tengo poca experiencia, estoy motivado | opvóol ij véenij erfáarung jáabe, bin ij motivíat | «Obwohl» manda el verbo al final.
@@ -441,7 +441,7 @@ Wo ist der Bahnhof? | ¿Dónde está la estación? | vo ist dea báanjoof | «Wo
 Wann kommst du? | ¿Cuándo vienes? | van komst du | «Wann» solo sirve para preguntar.
 Warum nicht? | ¿Por qué no? | varúm nijt | También es una forma de aceptar un plan.
 Wie viel kostet das? | ¿Cuánto cuesta esto? | vi fiil kóstet das | La v de «viel» suena como una f.
-Welches Wort? | ¿Qué palabra? | vélshes vort | «Welcher, welche, welches»: cuál, según el género.
+Welches Wort? | ¿Qué palabra? | véljes vort | «Welcher, welche, welches»: cuál, según el género.
 > Un niño de la familia te enseña un dibujo.
 < Schau mal! | ¡Mira!
 - Was ist das? | ¿Qué es esto?
@@ -451,8 +451,8 @@ Welches Wort? | ¿Qué palabra? | vélshes vort | «Welcher, welche, welches»: 
 # Hambre y sed | Decir qué te apetece
 Ich habe Hunger | Tengo hambre | ij jáabe júnga | Como en español: «tener» hambre.
 Ich habe Durst | Tengo sed | ij jáabe duast
-Ich möchte ein Wasser, bitte | Quiero un agua, por favor | ij móejte ain vása bíte | Sin más, te traerán agua con gas: pide «ohne Kohlensäure».
-Möchtest du etwas essen? | ¿Quieres comer algo? | móejtest du étvas ésen | «Etwas» es algo.
+Ich möchte ein Wasser, bitte | Quiero un agua, por favor | ij mööjte ain vása bíte | Sin más, te traerán agua con gas: pide «ohne Kohlensäure».
+Möchtest du etwas essen? | ¿Quieres comer algo? | mööjtest du étvas ésen | «Etwas» es algo.
 Gern! | ¡Con mucho gusto! | guean | Para aceptar.
 Nein danke, ich bin satt | No, gracias, estoy lleno | nain dánke ij bin sat | «Satt» solo se dice de la comida.
 Das schmeckt gut | Está rico | das shmekt guut | «Schmecken» es saber, tener sabor.
@@ -465,15 +465,15 @@ Das schmeckt gut | Está rico | das shmekt guut | «Schmecken» es saber, tener 
 - Nein danke, ich bin satt | No, gracias, estoy lleno
 # Colores y tamaños | Describir cosas sencillas
 Das Auto ist rot | El coche es rojo | das áuto ist root | Detrás del verbo, el adjetivo no cambia nunca.
-Ich möchte die blaue Tasche | Quiero el bolso azul | ij móejte di bláue táshe | Delante del nombre, gana una -e.
+Ich möchte die blaue Tasche | Quiero el bolso azul | ij mööjte di bláue táshe | Delante del nombre, gana una -e.
 Zu groß | Demasiado grande | tsu groos | «Zu» + adjetivo: demasiado.
 Haben Sie das kleiner? | ¿Lo tiene más pequeño? | jáaben si das kláina | Más pequeño: kleiner. Más grande: größer.
-Welche Farbe magst du? | ¿Qué color te gusta? | vélshe fárbe maakst du
+Welche Farbe magst du? | ¿Qué color te gusta? | vélje fárbe maakst du
 Schwarz oder weiß? | ¿Negro o blanco? | shvarts óoda vais | La z suena «ts».
 Das ist schön | Es bonito | das ist shöön | «sch» es «sh».
 > En una tienda de bolsos.
 < Diese Tasche ist neu. | Este bolso es nuevo.
-- Das ist schön, aber zu groß | Es bonito, pero demasiado grande
+- Sie ist schön, aber zu groß | Es bonito, pero demasiado grande
 < Und die hier? Schwarz oder weiß? | ¿Y este? ¿Negro o blanco?
 - Schwarz, bitte | Negro, por favor
 == u12 | A0 | Tu mundo
@@ -569,7 +569,7 @@ Haben Sie schon gewählt? | ¿Ya han elegido? | jáaben si shoon guevéelt | Lo 
 Ich nehme die Suppe | Tomaré la sopa | ij néeme di súpe | El presente sirve para decidir.
 Ist das vegetarisch? | ¿Es vegetariano? | ist das veguetáarish
 Ohne Zwiebeln, bitte | Sin cebolla, por favor | óone tsvíibeln bíte
-Wir möchten zahlen | Queremos pagar | via móejten tsáalen | Te preguntarán «Zusammen oder getrennt?»: ¿junto o separado?
+Wir möchten zahlen | Queremos pagar | via mööjten tsáalen | Te preguntarán «Zusammen oder getrennt?»: ¿junto o separado?
 Stimmt so | Quédese con el cambio | shtimt soo | Así se deja la propina: al pagar, no en la mesa.
 > Cenáis en un restaurante pequeño.
 < Haben Sie schon gewählt? | ¿Ya han elegido?
@@ -598,9 +598,9 @@ Fährt dieser Bus zum Zentrum? | ¿Este autobús va al centro? | féeat díisa b
 Wo muss ich umsteigen? | ¿Dónde tengo que hacer transbordo? | vo mus ij úmshtaiguen
 Ist hier noch frei? | ¿Está libre este sitio? | ist jíia noj frai | Se pregunta antes de sentarse.
 Der Zug fällt aus | El tren está cancelado | dea tsuuk felt aus | «Ausfallen»: suspenderse.
-Von welchem Gleis? | ¿De qué vía? | fon vélshem glais
+Von welchem Gleis? | ¿De qué vía? | fon véljem glais
 Ich habe den Anschluss verpasst | He perdido el enlace | ij jáabe den ánshlus feapást | «Verpassen»: perder un tren o una ocasión.
-Nächste Haltestelle: Rathaus | Próxima parada: ayuntamiento | néekste jálteshtele ráatjaus
+Nächste Haltestelle: Rathaus | Próxima parada: ayuntamiento | néejste jálteshtele ráatjaus
 > En un andén, con anuncios por megafonía.
 - Entschuldigung, fährt dieser Zug nach Ulm? | Perdone, ¿este tren va a Ulm?
 < Nein, der Zug nach Ulm fällt aus. | No, el tren a Ulm está cancelado.
@@ -642,11 +642,11 @@ Im Sommer ist es viel schöner | En verano es mucho más bonito | im sóma ist e
 # Los vecinos | Presentarte y pedir favores
 Ich bin gerade eingezogen | Acabo de mudarme | ij bin gueráade áinguetsooguen | «Gerade» + pasado: acabar de.
 Ich wohne im dritten Stock | Vivo en el tercero | ij vóone im dríten shtok
-Könnten Sie das Paket annehmen? | ¿Podría recoger el paquete? | kóenten si das pakéet ánneemen | Es normal que un vecino recoja paquetes.
-Können Sie mir einen Eimer leihen? | ¿Me puede prestar un cubo? | kóenen si mia áinen áima láien
+Könnten Sie das Paket annehmen? | ¿Podría recoger el paquete? | köönten si das pakéet ánneemen | Es normal que un vecino recoja paquetes.
+Können Sie mir einen Eimer leihen? | ¿Me puede prestar un cubo? | köönen si mia áinen áima láien
 Wann wird der Müll abgeholt? | ¿Cuándo recogen la basura? | van virt dea mül ápguejolt
 Kommen Sie doch mal vorbei | Pásese un día | kómen si doj mal fóabai | «Doch mal» le quita formalidad.
-Am Sonntag ist Ruhetag | El domingo hay que guardar silencio | am sóntaak ist rúuetaak | Ni taladro ni aspiradora.
+Am Sonntag ist Ruhetag | El domingo es día de descanso | am sóntaak ist rúuetaak | Ni taladro ni aspiradora.
 > Te cruzas con una vecina en la escalera.
 - Guten Tag, ich bin gerade eingezogen | Buenas tardes, acabo de mudarme
 < Ah, willkommen! In welchem Stock? | ¡Ah, bienvenido! ¿En qué piso?
@@ -656,11 +656,11 @@ Am Sonntag ist Ruhetag | El domingo hay que guardar silencio | am sóntaak ist r
 < Am Dienstag. | El martes.
 == u16 | A2 | Resolver problemas
 # Banco y correo | Abrir una cuenta y enviar un paquete
-Ich möchte ein Konto eröffnen | Quiero abrir una cuenta | ij móejte ain kóonto eaöfnen
+Ich möchte ein Konto eröffnen | Quiero abrir una cuenta | ij mööjte ain kóonto eaöfnen
 Wo kann ich Geld abheben? | ¿Dónde puedo sacar dinero? | vo kan ij guelt ápjeeben | Mucha gente paga aún en efectivo: lleva algo.
 Meine Karte ist weg | He perdido la tarjeta | máine kárte ist vek | «Weg sein»: no estar, haber desaparecido.
-Können Sie sie sperren? | ¿Puede bloquearla? | kóenen si si shpéren
-Ich möchte ein Paket nach Spanien schicken | Quiero enviar un paquete a España | ij móejte ain pakéet naj shpánien shíken
+Können Sie sie sperren? | ¿Puede bloquearla? | köönen si si shpéren
+Ich möchte ein Paket nach Spanien schicken | Quiero enviar un paquete a España | ij mööjte ain pakéet naj shpánien shíken
 Wie lange dauert das? | ¿Cuánto tarda? | vi lánge dáuat das
 Unterschreiben Sie hier, bitte | Firme aquí, por favor | untashráiben si jíia bíte
 > En la oficina de correos.
@@ -688,7 +688,7 @@ Wenn es nicht besser wird, gehen Sie zum Arzt | Si no mejora, vaya al médico | 
 Die Heizung ist kaputt | La calefacción está rota | di jáitsung ist kapút | «Kaputt» sirve para todo lo que no funciona.
 Das Wasser läuft nicht ab | El agua no se va | das vása loift nijt ap
 Seit gestern haben wir keinen Strom | Desde ayer no tenemos luz | sait guéstean jáaben via káinen shtroom
-Können Sie jemanden schicken? | ¿Puede enviar a alguien? | kóenen si yéemanden shíken
+Können Sie jemanden schicken? | ¿Puede enviar a alguien? | köönen si yéemanden shíken
 Wann passt es Ihnen? | ¿Cuándo le viene bien? | van past es íinen
 Es tropft von der Decke | Gotea del techo | es tropft fon dea déke | «Decke» es techo y también manta.
 Wer bezahlt die Reparatur? | ¿Quién paga la reparación? | vea betsáalt di reparatúua
@@ -752,7 +752,7 @@ Bis wann muss ich antworten? | ¿Hasta cuándo tengo para responder? | bis van m
 Ich muss den Antrag noch abgeben | Todavía tengo que entregar la solicitud | ij mus den ántraak noj ápgueeben
 Mir fehlt noch eine Bescheinigung | Me falta un certificado | mia feelt noj áine besháinigung
 Ich habe Widerspruch eingelegt | He presentado un recurso | ij jáabe víidashpruj áingueleekt
-Könnten Sie mir das schriftlich geben? | ¿Me lo podría dar por escrito? | kóenten si mia das shríftlij guéeben | Útil en cualquier trámite.
+Könnten Sie mir das schriftlich geben? | ¿Me lo podría dar por escrito? | köönten si mia das shríftlij guéeben | Útil en cualquier trámite.
 > En una oficina, con una carta en la mano.
 - Ich habe einen Brief vom Finanzamt bekommen | He recibido una carta de Hacienda
 < Zeigen Sie mal. Sie müssen den Antrag abgeben. | A ver. Tiene que entregar la solicitud.
@@ -760,7 +760,7 @@ Könnten Sie mir das schriftlich geben? | ¿Me lo podría dar por escrito? | kó
 < Bis Ende des Monats. | Hasta fin de mes.
 - Könnten Sie mir das schriftlich geben? | ¿Me lo podría dar por escrito?
 # Hijos y colegio | Hablar con la guardería y el colegio
-Ich möchte mein Kind anmelden | Quiero matricular a mi hijo | ij móejte main kint ánmelden
+Ich möchte mein Kind anmelden | Quiero matricular a mi hijo | ij mööjte main kint ánmelden
 Gibt es noch freie Plätze? | ¿Quedan plazas? | guipt es noj fráie pléetse
 Meine Tochter kann heute nicht kommen | Mi hija no puede ir hoy | máine tójta kan jóite nijt kómen
 Wie kommt er im Unterricht mit? | ¿Cómo le va en clase? | vi komt ea im úntarijt mit | «Mitkommen» es también seguir el ritmo.
@@ -811,7 +811,7 @@ Ich wende mich an Sie, weil ich eine Frage habe | Me dirijo a usted porque tengo
 Wären Sie so freundlich, mir zu antworten? | ¿Sería tan amable de responderme? | véeren si soo fróintlij mia tsu ántvorten
 Hiermit kündige ich den Vertrag | Por la presente rescindo el contrato | jíiamit kündigue ij den featráak
 Für Rückfragen stehe ich gern zur Verfügung | Quedo a su disposición para cualquier duda | füa rükfraaguen shtée ij guean tsua feafüügung
-Ich bedanke mich im Voraus | Le doy las gracias de antemano | ij bedánke mij im foráus
+Ich bedanke mich im Voraus | Le doy las gracias de antemano | ij bedánke mij im fóoraus
 Mit freundlichen Grüßen | Atentamente | mit fróintlijen grüüsen | Cierra todo correo formal.
 > Llamas a una empresa por un contrato.
 - Guten Tag, ich wende mich an Sie wegen meines Vertrags | Buenos días, me dirijo a usted por mi contrato

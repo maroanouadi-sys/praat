@@ -76,9 +76,9 @@ export function tenses(v: Verb): Tense[] {
   return out;
 }
 
-/** Imperativo: la forma de «ik». Los modales no lo tienen. */
+/** Imperativo: la forma de «ik». No lo tienen los modales ni lo que solo hace una cosa (kosten). */
 export function imperative(v: Verb): string | null {
-  if (v.kind === 'modal' || v.impersonal) return null;
+  if (v.kind === 'modal' || v.impersonal || isThing(v)) return null;
   if (v.inf === 'zijn') return 'wees';
   return [v.ik, v.refl ? 'je' : '', v.prefix].filter(Boolean).join(' ');
 }

@@ -184,7 +184,7 @@ die Hausordnung | las normas de la casa | di jáusordnung
 > Firmas el contrato.
 < Hier ist der Vertrag. | Aquí tiene el contrato.
 - Sind die Nebenkosten inklusive? | ¿Los gastos están incluidos?
-< Ja. Die Kaution beträgt zwei Mieten. | Sí. La fianza son dos meses.
+< Ja. Die Kaution beträgt zwei Monatsmieten. | Sí. La fianza son dos meses.
 - Und wie lang ist die Kündigungsfrist? | ¿Y qué plazo hay para rescindirlo?
 # El trabajo | Moverte en una empresa
 die Firma | la empresa | di fírma | Falso amigo: la firma es «die Unterschrift».
@@ -268,7 +268,7 @@ großzügig | generoso | gróostsüüguij
 geizig | tacaño | gáitsij | «Geiz» es la avaricia.
 aufgeschlossen | abierto, receptivo | áufgueshlosen
 rücksichtsvoll | considerado | rüksijtsfol
-eingebildet | creído | áinguebildet | Falso amigo de «inteligente»: viene de «imaginarse».
+eingebildet | creído | áinguebildet | Viene de «sich einbilden», imaginarse algo. «Culto» es «gebildet».
 ausgeglichen | equilibrado | áusguegliijen
 die Eigenschaft | la cualidad, la característica | di áiguenshaft
 die Schwäche | la debilidad | di shvéje

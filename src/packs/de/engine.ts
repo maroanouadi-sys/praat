@@ -24,7 +24,8 @@ export type Verb = {
   spanish: Spanish;
 };
 
-const INSEPARABLE = /^(umarmen$)|^(be|ge|er|ver|zer|ent|emp|miss|hinter|über|unter|wider|wieder)(?=.*[aeiouäöü].*e?n$)/;
+/** Tras el prefijo queda un verbo entero, con su vocal: «be-stellen» sí, «bellen» no. */
+const INSEPARABLE = /^(umarmen$)|^(be|ge|er|ver|zer|ent|emp|miss|hinter|über|unter|wider|wieder)(?=.*[aeiouäöü].*(en|[lr]n)$)/;
 /** Hacen falta para pronunciar la terminación: arbeit-e-st, öffn-e-t, pero lern-t. */
 const needsE = (stem: string) => /[td]$|[^aeiouäöülrh][mn]$|ch[mn]$/.test(stem) && !/(mm|nn)$/.test(stem);
 const hiss = (stem: string) => /[sßzx]$/.test(stem);
@@ -81,7 +82,7 @@ export function parseVerb(line: string): Verb {
     refl: flags.includes('r') ? 'mich' : flags.includes('d') ? 'mir' : undefined,
     impersonal: flags.includes('i') || undefined,
     pres: present(base, er === '=' ? undefined : er), past: preterite(pastSg!), part: prefix + core!, konj: prefix ? undefined : KONJ[base],
-    pattern: kind === 'irregular' && !PRESENT[base] ? `${vowel(stem)} – ${vowel(pastSg!)} – ${vowel(core!.replace(/e?n$/, ''))}` : kind === 'irregular' ? 'único' : undefined,
+    pattern: kind === 'irregular' && !PRESENT[base] ? `${vowel(stem)} – ${vowel(pastSg!)} – ${vowel(core!.replace(/ien$/, 'ie').replace(/e?n$/, ''))}` : kind === 'irregular' ? 'único' : undefined,
     note: note || undefined, spanish: spanishOf(es, forms),
   };
 }
@@ -136,7 +137,7 @@ export const extra = (v: Verb) => (v.kind === 'modal' ? `Con otro verbo, el Perf
 
 export function explain(v: Verb): string {
   const rule = v.kind === 'regular' ? `Regular: en pasado lleva -te y el participio acaba en -t.${/ieren$/.test(v.inf) ? ' Los verbos en -ieren no llevan ge-.' : ''}`
-    : v.kind === 'mixto' ? 'Mixto: cambia la vocal, pero lleva las terminaciones regulares.'
+    : v.kind === 'mixto' ? (v.part.endsWith('n') || vowel(stemOf(v.inf)) === vowel(v.past[0].replace(/te$/, '')) ? 'Mixto: mezcla formas regulares e irregulares.' : 'Mixto: cambia la vocal, pero lleva las terminaciones regulares.')
     : v.kind === 'modal' ? 'Se usa con otro infinitivo al final de la frase, sin «zu».'
     : v.pattern === 'único' ? 'No sigue un patrón: apréndelo de memoria.'
     : `Patrón: ${v.pattern}.`;
@@ -156,6 +157,8 @@ export const FILTERS: FilterInfo<Verb>[] = [
 
 const pick = <T>(list: T[], rng: Rng): T => list[Math.floor(rng() * list.length)];
 const uniq = (list: string[]) => [...new Set(list)];
+/** Formas que también son correctas y no pueden salir como error: «er backt» o «er bäckt». */
+const ALSO: Record<string, string> = { backen: 'backt' };
 const easy = (v: Verb) => v.level === 'A0' || v.level === 'A1';
 
 export function formQuestion(v: Verb, rng: Rng): Question {
@@ -180,7 +183,7 @@ export function formQuestion(v: Verb, rng: Rng): Question {
     const tail = (f: string) => join(f, self(v, i), v.prefix);
     wrong = shuffle([...v.pres, ...v.past.slice(0, 4), `${stemOf(v.inf.slice(v.prefix.length))}te`], rng).map(tail);
   }
-  const options = uniq(wrong).filter((f) => f !== right).slice(0, 2);
+  const options = uniq(wrong).filter((f) => f !== right && f !== ALSO[v.inf]).slice(0, 2);
   const es = meaning(v, which !== 'pres', person);
   return {
     ask: `${who} … (${nameOf(v)})`,

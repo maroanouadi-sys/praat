@@ -413,7 +413,7 @@ export const VERBS: Verb[] = [
   R('A2', 'besparen', 'bespaar', 'ahorrar', undefined, { note: 'Gastar menos. Guardar dinero es «sparen».' }),
   R('A2', 'ruilen', 'ruil', 'cambiar', undefined, { note: 'Cambiar una cosa por otra, por ejemplo en una tienda.' }),
   R('A2', 'verlengen', 'verleng', 'renovar', 'renuevo', { note: 'Un contrato, un carné o un plazo.' }),
-  I('A2', 'afzeggen', 'zeg zegt zei zeiden afgezegd', 'mixto', 'cancelar', undefined, { kind: 'mixto', prefix: 'af', note: 'Cancelar una cita que ya tenías.' }),
+  R('A2', 'afzeggen', 'zeg', 'cancelar', undefined, { prefix: 'af', note: 'Cancelar una cita que ya tenías. En pasado también se oye «zei af».' }),
   R('A2', 'melden', 'meld', 'notificar', '~,notifiqué', { note: '«Zich ziek melden»: avisar de que estás de baja.' }),
   R('A2', 'klikken', 'klik', 'hacer clic', 'hago,hice,hacía,hecho,haré'),
   R('A2', 'downloaden', 'download', 'descargar', '~,descargué'),
