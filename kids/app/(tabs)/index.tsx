@@ -1,9 +1,9 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router, type Href } from 'expo-router';
-import { Pressable, ScrollView, View } from 'react-native';
+import { Pressable, ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Bob, Button, Column, Creature, IconButton, Pic, Stars, T } from '../../components/ui';
+import { Bob, Button, Column, Creature, IconButton, Pic, Stars, T, twice } from '../../components/ui';
 import { CLASSES } from '../../data/classes';
 import { WORLDS } from '../../data/worlds';
 import type { Cls } from '../../lib/parse';
@@ -16,6 +16,7 @@ const go = (id: string) => router.push((id[1] === '!' ? `/reto/${id[0]}` : `/eta
 
 export default function Adventure() {
   const inset = useSafeAreaInsets();
+  const { width, fontScale } = useWindowDimensions();
   const { save } = useSave();
   const next = nextStop(save);
   const c = (next?.[0] ?? 'n') as Cls;
@@ -27,14 +28,14 @@ export default function Adventure() {
       <View style={{ backgroundColor: info.color, paddingTop: inset.top + 6, paddingBottom: 26 }}>
         <Column>
           <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-            <T heading bold size={34} style={{ flex: 1 }}>Palabros</T>
+            <T fixed={1.1} heading bold size={34} style={{ flex: 1 }}>Palabros</T>
             <View accessible accessibilityLabel={`Tienes ${total} estrellas`} style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: C.night, borderRadius: 20, paddingHorizontal: 12, paddingVertical: 5 }}>
               <Ionicons name="star" size={20} color={C.star} /><T bold color="#fff">{total}</T>
             </View>
             <IconButton name="settings-sharp" label="Para mayores" onPress={() => router.push('/mayores' as Href)} />
           </View>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 }}>
-            <Bob by={8} style={{ marginLeft: -6 }}><Creature c={c} size={150} halo /></Bob>
+            <Bob by={8} style={{ marginLeft: -6 }}><Creature c={c} size={width / fontScale < 360 ? 110 : 150} halo /></Bob>
             <View style={{ flex: 1, backgroundColor: C.paper, borderRadius: 18, borderBottomLeftRadius: 2, padding: 12 }}>
               <T medium size={17}>{next ? info.hello : '¡Lo has conseguido! Ya somos un equipo de nueve.'}</T>
             </View>
@@ -45,7 +46,7 @@ export default function Adventure() {
       <Column style={{ paddingVertical: 20, gap: 10 }}>
         <T bold size={19} color="#fff">{friends(save).length} de 9 Palabros en tu equipo</T>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between' }}>
-          {WORLDS.map((w) => <Creature key={w.c} c={w.c} size={32} hidden={!save.stars[`${w.c}!`]} />)}
+          {WORLDS.map((w) => <Creature key={w.c} c={w.c} size={30} hidden={!save.stars[`${w.c}!`]} />)}
         </View>
       </Column>
       {WORLDS.map((w, n) => {
@@ -58,7 +59,7 @@ export default function Adventure() {
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
                 <Creature c={w.c} size={76} hidden={!open} halo={open} />
                 <View style={{ flex: 1 }}>
-                  <T heading bold size={24} color={open ? C.ink : '#fff'}>{n + 1}. {k.many}</T>
+                  <T fixed={1.1} heading bold size={24} color={open ? C.ink : '#fff'}>{n + 1}. {k.many}</T>
                   <T medium color={open ? C.ink : '#D6D2F5'}>{k.job}. En inglés: {k.en}.</T>
                 </View>
               </View>
@@ -67,12 +68,12 @@ export default function Adventure() {
                   {stops.map((s) => {
                     const ok = isOpen(save, s.id);
                     return (
-                      <Pressable key={s.id} accessibilityRole="button" accessibilityLabel={ok ? s.title : `${s.title}, cerrada`} accessibilityState={{ disabled: !ok }} disabled={!ok} onPress={() => go(s.id)}
+                      <Pressable key={s.id} accessibilityRole="button" accessibilityLabel={ok ? s.title : `${s.title}, cerrada`} accessibilityState={{ disabled: !ok }} disabled={!ok} onPress={() => { if (!twice(s.id)) go(s.id); }}
                         style={({ pressed }) => ({ width: '33.33%', alignItems: 'center', gap: 4, paddingHorizontal: 3, opacity: pressed ? 0.7 : 1 })}>
                         <View style={{ width: 78, height: 78, borderRadius: 39, alignItems: 'center', justifyContent: 'center', backgroundColor: ok ? C.paper : 'rgba(27,27,58,0.18)', borderWidth: s.id === next ? 5 : 0, borderColor: C.night }}>
                           {ok ? <Pic pic={s.pic} size={38} /> : <Ionicons name="lock-closed" size={28} color="rgba(27,27,58,0.55)" />}
                         </View>
-                        <T medium size={15} center style={{ lineHeight: 18 }}>{s.title}</T>
+                        <T fixed={1.1} medium size={15} center style={{ lineHeight: 18 }}>{s.title}</T>
                         {!!save.stars[s.id] && <Stars n={save.stars[s.id]} />}
                       </Pressable>
                     );

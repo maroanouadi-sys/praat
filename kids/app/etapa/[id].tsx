@@ -25,6 +25,7 @@ export default function StageScreen() {
 function Run({ s }: { s: Stage }) {
   const { save, update } = useSave();
   const [play] = useState(() => playOf(s));
+  const [fresh] = useState(!save.stars[s.id]);
   const plan = planOf(s);
   const [at, setAt] = useState(0);
   const [errors, setErrors] = useState(0);
@@ -37,7 +38,7 @@ function Run({ s }: { s: Stage }) {
     const next = nextStop(save);
     return (
       <Finish c={s.c} title="¡Etapa superada!" stars={starsFor(errors)}
-        body={save.today >= 3 ? `Tienes ${s.words.length} palabras nuevas. Hoy ya has aprendido un montón: descansa o juega un rato, y mañana más.` : `Tienes ${s.words.length} palabras nuevas en tu colección.`}>
+        body={!fresh ? `Has repasado ${s.words.length} palabras. ¡Así se te quedan para siempre!` : save.today >= 3 ? `Tienes ${s.words.length} palabras nuevas. Hoy ya has aprendido un montón: descansa o juega un rato, y mañana más.` : `Tienes ${s.words.length} palabras nuevas en tu colección.`}>
         {next && save.today < 3 && <Button label={next[1] === '!' ? 'Ir al gran reto' : 'Siguiente etapa'} icon="play" onPress={() => router.replace((next[1] === '!' ? `/reto/${next[0]}` : `/etapa/${next}`) as Href)} />}
         <Home />
       </Finish>
@@ -65,9 +66,9 @@ function Run({ s }: { s: Stage }) {
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10 }}>
             {s.words.map((w) => (
               <Pressable key={w.en} accessibilityRole="button" accessibilityLabel={`${w.en}: ${w.es}`} onPress={() => { speak(w.en); if (!heard.includes(w.en)) setHeard([...heard, w.en]); }}
-                style={({ pressed }) => ({ width: '46%', flexGrow: 1, minHeight: 118, borderRadius: 18, backgroundColor: heard.includes(w.en) ? CLASSES[w.c].color : C.mist, alignItems: 'center', justifyContent: 'center', padding: 8, opacity: pressed ? 0.7 : 1 })}>
+                style={({ pressed }) => ({ width: '46%', flexGrow: 1, minHeight: 118, borderRadius: 18, backgroundColor: heard.includes(w.en) ? CLASSES[w.c].color : C.mist, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, paddingHorizontal: 4, opacity: pressed ? 0.7 : 1 })}>
                 <Pic pic={w.pic} size={40} />
-                <T bold size={19} center en>{w.en}</T>
+                <T fixed bold size={w.en.length > 12 ? 14 : w.en.length > 9 ? 16 : 19} center en>{w.en}</T>
                 <T size={15} center>{w.es}</T>
                 {!heard.includes(w.en) && <Ionicons name="volume-high" size={18} color={C.soft} style={{ position: 'absolute', top: 8, right: 10 }} />}
               </Pressable>

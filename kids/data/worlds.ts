@@ -49,7 +49,7 @@ park | parque | 🌳
 ? ¿Cuál es un nombre propio? | Sevilla | ciudad | colegio
 # La merienda | Uno o muchos: el plural
 ! Para decir que hay más de uno usamos el plural. En inglés casi siempre se añade una s. | un/d plátano/n , dos/d plátanos/n | one/d banana/n , two/d bananas/n
-! Si acaba en s, x, ch, sh o en muchas palabras con o, se añade es. | un/d tomate/n , tres/d tomates/n | one/d tomato/n , three/d tomatoes/n
+! Si acaba en s, x, ch o sh, se añade es. Y también en muchas que acaban en o. | un/d tomate/n , tres/d tomates/n | one/d tomato/n , three/d tomatoes/n
 apple | manzana | 🍎
 banana | plátano | 🍌
 egg | huevo | 🥚
@@ -92,7 +92,7 @@ grandmother | abuela | 👵
 grandfather | abuelo | 👴
 baby | bebé | 👶
 family | familia | 👨‍👩‍👧‍👦
-> My/d brother/n is/v nine/d . | Mi/d hermano/n tiene/v nueve/d años/n .
+> My/d brother/n is/v nine/d years/n old/a . | Mi/d hermano/n tiene/v nueve/d años/n .
 > My/d mother's/n car/n is/v blue/a . | El/d coche/n de/i mi/d madre/n es/v azul/a .
 > The/d baby/n sleeps/v . | El/d bebé/n duerme/v .
 > I/p love/v my/d family/n . | Quiero/v a/i mi/d familia/n .
@@ -103,7 +103,7 @@ family | familia | 👨‍👩‍👧‍👦
 ! Los determinantes van delante del sustantivo y lo presentan. Los más famosos son los artículos. | el/d coche/n , una/d naranja/n | the/d car/n , an/d orange/n
 ! «The» vale para el, la, los y las. «A» es un o una, y se convierte en «an» si la palabra empieza con sonido de vocal. | un/d coche/n , un/d paraguas/n | a/d car/n , an/d umbrella/n
 a | un, una | 1️⃣
-an | un, una (ante vocal) | 🅰️
+an | un, una (ante vocal) | ☝️
 the | el, la, los, las | 👉
 car | coche | 🚗 | n
 umbrella | paraguas | ☂️ | n
@@ -137,14 +137,14 @@ scissors | tijeras | ✂️ | n
 ! Los posesivos dicen de quién es algo: mi, tu, su. | mi/d casa/n , tus/d juguetes/n | my/d house/n , your/d toys/n
 ! «Su» se divide en inglés: his si es de él, her si es de ella, its si es de un animal o cosa y their si es de varios. | su/d bici/n | his/d bike/n , her/d bike/n
 my | mi, mis | 🙋
-your | tu, vuestro | 🫵
+your | tu, vuestro | 👉
 his | su, de él | 👦
 her | su, de ella | 👧
 its | su, de un animal o cosa | 🐾
 our | nuestro, nuestra | 👨‍👩‍👧‍👦
 their | su, de ellos | 👥
 toy | juguete | 🧸 | n
-> This/d is/v my/d house/n . | Esta/p es/v mi/d casa/n .
+> This/p is/v my/d house/n . | Esta/p es/v mi/d casa/n .
 > Her/d dog/n is/v white/a . | El/d perro/n de/i ella/p es/v blanco/a .
 > Our/d school/n is/v new/a . | Nuestro/d colegio/n es/v nuevo/a .
 > His/d toys/n are/v in/i the/d box/n . | Sus/d juguetes/n están/v en/i la/d caja/n .
@@ -152,7 +152,7 @@ toy | juguete | 🧸 | n
 ? ¿Cambia my si hay muchos? | No, siempre es my | Sí, es mys | Sí, es mies
 # Números | Contar también es determinar
 ! Los números también son determinantes cuando dicen cuántos hay. | doce/d huevos/n | twelve/d eggs/n
-! Truco: los que acaban en -teen son del 13 al 19 y los que acaban en -ty, las decenas. | trece/d , treinta/d | thirteen/d , thirty/d
+! Truco: los que acaban en ‑teen son del 13 al 19 y los que acaban en ‑ty, las decenas. | trece/d , treinta/d | thirteen/d , thirty/d
 eleven | once | 11
 twelve | doce | 12
 thirteen | trece | 13
@@ -164,7 +164,7 @@ a hundred | cien | 100
 > There/r are/v twelve/d eggs/n . | Hay/v doce/d huevos/n .
 > I/p have/v twenty/d pencils/n . | Tengo/v veinte/d lápices/n .
 > We/p need/v thirty/d chairs/n . | Necesitamos/v treinta/d sillas/n .
-> My/d grandmother/n is/v seventy/d . | Mi/d abuela/n tiene/v setenta/d años/n .
+> My/d grandmother/n is/v seventy/d years/n old/a . | Mi/d abuela/n tiene/v setenta/d años/n .
 ? ¿Qué número es thirteen? | 13 | 30 | 3
 ? ¿Cómo se dice 50? | fifty | fifteen | five
 # Cuántos hay | Algunos, muchos, todos
@@ -229,7 +229,7 @@ tired | cansado | 😴
 hungry | con hambre | 🍽️
 thirsty | con sed | 🥤
 scared | asustado | 😱
-bored | aburrido | 🥱
+bored | aburrido | 😑
 > I/p am/v hungry/a . | Tengo/v hambre/n .
 > The/d baby/n is/v tired/a . | El/d bebé/n está/v cansado/a .
 > Are/v you/p sad/a ? | ¿ Estás/v triste/a ?
@@ -237,7 +237,7 @@ bored | aburrido | 🥱
 ? ¿Cómo se dice «tengo sed»? | I am thirsty | I have thirsty | I thirsty have
 ? ¿Qué palabra es un adjetivo? | happy | jump | dog
 # Quién gana | Comparar
-! Para comparar, al adjetivo corto se le pone -er. Después va «than». | más/r alto/a que/c Leo/n | taller/a than/c Leo/n
+! Para comparar, al adjetivo corto se le pone ‑er. Después va «than». | más/r alto/a que/c Leo/n | taller/a than/c Leo/n
 ! Los rebeldes: good se convierte en better, y bad, en worse. | mejor/a , peor/a | better/a , worse/a
 bigger | más grande | 🐘🐭
 smaller | más pequeño | 🐭🐘
@@ -254,7 +254,7 @@ worse | peor | 👎
 ? ¿Cómo se dice «más rápido»? | faster | more fast | fastest
 ? ¿Cuál significa «mejor»? | better | gooder | worse
 # El campeón | El que más de todos
-! Para decir «el más…», usa the y -est. | el/d animal/n más/r grande/a | the/d biggest/a animal/n
+! Para decir «el más…», usa the y ‑est. | el/d animal/n más/r grande/a | the/d biggest/a animal/n
 ! Los adjetivos largos llevan «the most». Y otros dos rebeldes: the best y the worst. | el/d mejor/a | the/d best/a
 hot | caliente | 🔥
 cold | frío | ❄️
@@ -272,7 +272,7 @@ difficult | difícil | 🤯
 ? ¿Qué es lo contrario de clean? | dirty | easy | cold
 == v
 # Acción | Qué es un verbo
-! Los verbos dicen lo que haces: correr, saltar, comer. Sin verbo no hay frase. | Yo/p corro/v . | I/p run/v .
+! Los verbos dicen lo que haces: correr, saltar, comer. Sin verbo no hay oración. | Yo/p corro/v . | I/p run/v .
 ! En español el verbo cambia mucho: corro, corres, corren. En inglés casi nada: run, run, run. | tú/p saltas/v , ellos/p saltan/v | you/p jump/v , they/p jump/v
 run | correr | 🏃
 jump | saltar | 🦘
@@ -323,7 +323,7 @@ ride | montar | 🚴
 ? My sister ___ a bike. ¿Qué falta? | rides | ride | riding
 ? ¿Cuál está bien? | He does not sing | He does not sings | He not sing
 # Ahora mismo | Lo que está pasando
-! Para lo que pasa ahora: am, is o are, y el verbo con -ing. Es nuestro -ando, -iendo. | Estoy/v leyendo/v . | I/p am/v reading/v .
+! Para lo que pasa ahora: am, is o are, y el verbo con ‑ing. Es nuestro ‑ando, ‑iendo. | Estoy/v leyendo/v . | I/p am/v reading/v .
 ! Si el verbo acaba en e muda, la pierde. Y algunos cortos doblan la última letra. | montando/v , corriendo/v | riding/v , running/v
 watch | ver, mirar | 📺
 listen | escuchar | 🎧
@@ -338,9 +338,9 @@ brush | cepillar | 🦷
 > The/d dog/n is/v sleeping/v . | El/d perro/n está/v durmiendo/v .
 > Open/v the/d door/n , please/x . | Abre/v la/d puerta/n , por_favor/x .
 ? ¿Cómo se dice «está corriendo»? | He is running | He is run | He running is
-? ¿Qué pone -ing? | Que pasa ahora | Que pasó ayer | Que es de alguien
+? ¿Qué nos dice ‑ing? | Que pasa ahora | Que pasó ayer | Que es de alguien
 # Ayer | El pasado
-! Para el pasado, muchos verbos añaden -ed. Y es igual para todas las personas. | Ayer/r jugué/v . | Yesterday/r I/p played/v .
+! Para el pasado, muchos verbos añaden ‑ed. Y es igual para todas las personas. | Ayer/r jugué/v . | Yesterday/r I/p played/v .
 ! Los irregulares se inventan su pasado: go se vuelve went; eat, ate; see, saw. | Fui/v al/i parque/n . | I/p went/v to/i the/d park/n .
 played | jugué, jugó | 🎮⏪
 watched | vi, miré | 📺⏪
@@ -361,7 +361,7 @@ made | hice, hizo | 🛠️⏪
 ! Los pronombres sustituyen a un sustantivo para no repetirlo. | Leo/n corre/v . Él/p corre/v . | Leo/n runs/v . He/p runs/v .
 ! En español lo puedes quitar: «corro». En inglés, ¡nunca! Siempre hay que decir quién. | Llueve/v . | It/p rains/v .
 I | yo | 🙋
-you | tú, vosotros | 🫵
+you | tú, vosotros | 👉
 he | él | 👦
 she | ella | 👧
 it | eso, un animal o cosa | 📦
@@ -376,7 +376,7 @@ robot | robot | 🤖 | n
 ? «Es un robot» se dice… | It is a robot | Is a robot | He a robot
 # A mí, a ti | Quién recibe
 ! Otros pronombres reciben la acción: me, te, lo, la, nos. | Marta/n me/p ayuda/v . | Marta/n helps/v me/p .
-! En español van delante del verbo. En inglés, ¡detrás! | Lo/p veo/v . | I/p see/v him/p .
+! En español suelen ir delante del verbo. En inglés, ¡detrás! | Lo/p veo/v . | I/p see/v him/p .
 me | me, a mí | 🙋
 him | lo, a él | 👦
 her | la, a ella | 👧
@@ -395,9 +395,9 @@ bike | bici | 🚲 | n
 ! Estos pronombres dicen de quién es algo sin repetir el nombre. | Es/v mi/d llave/n . Es/v mía/p . | It/p is/v my/d key/n . It/p is/v mine/p .
 ! Casi todos son el posesivo con una s: your se vuelve yours; her, hers. | Es/v tuyo/p . | It/p is/v yours/p .
 mine | mío, mía | 🙋
-yours | tuyo, tuya | 🫵
+yours | tuyo, tuya | 👉
 hers | suyo, de ella | 👧
-ours | nuestro | 👨‍👩‍👧‍👦
+ours | nuestro, nuestra | 👨‍👩‍👧‍👦
 theirs | suyo, de ellos | 👥
 key | llave | 🔑 | n
 hat | sombrero | 🎩 | n
@@ -462,7 +462,7 @@ box | caja | 📦 | n
 ? ¿Qué hace una preposición? | Dice cómo se relacionan las cosas | Dice una acción | Pone nombre
 # En movimiento | Arriba, abajo, a través
 ! Otras preposiciones cuentan por dónde te mueves. | Corro/v por/i el/d bosque/n . | I/p run/v through/i the/d forest/n .
-! En inglés combinan con cualquier verbo: jump over, run across, climb up. | Salto/v por_encima_de/i la/d valla/n . | I/p jump/v over/i the/d fence/n .
+! En inglés combinan con muchos verbos: jump over, run across, climb up. | Salto/v por_encima_de/i la/d valla/n . | I/p jump/v over/i the/d fence/n .
 into | hacia dentro de | 📥
 out of | fuera de | 📤
 up | hacia arriba | ⬆️
@@ -506,7 +506,7 @@ of | de | 🧩
 about | sobre, de qué trata | 💭
 story | cuento | 📚 | n
 > I/p am/v from/i Spain/n . | Soy/v de/i España/n .
-> This/d is/v for/i you/p . | Esto/p es/v para/i ti/p .
+> This/p is/v for/i you/p . | Esto/p es/v para/i ti/p .
 > I/p play/v with/i my/d friends/n . | Juego/v con/i mis/d amigos/n .
 > It/p is/v a/d story/n about/i a/d dragon/n . | Es/v un/d cuento/n sobre/i un/d dragón/n .
 ? A pizza ___ cheese. ¿«Sin queso»? | without | with | from
@@ -529,9 +529,9 @@ beach | playa | 🏖️ | n
 ? I go ___ train. ¿Qué falta? | by | in | with
 ? ¿Cómo se dice «voy a la tienda»? | I go to the shop | I go the shop | I go at the shop
 == r
-# ¿Cómo lo haces? | Los que acaban en -ly
+# ¿Cómo lo haces? | Los que acaban en ‑ly
 ! Los adverbios acompañan al verbo y dicen cómo, cuándo o dónde pasa algo. | Camino/v lentamente/r . | I/p walk/v slowly/r .
-! Nuestro -mente es -ly en inglés: slow, slowly. Dos rebeldes: well y badly. | Canta/v bien/r . | She/p sings/v well/r .
+! Nuestro ‑mente es ‑ly en inglés: slow, slowly. Y un rebelde: good se convierte en well. | Canta/v bien/r . | She/p sings/v well/r .
 slowly | lentamente | 🐌
 quickly | rápidamente | ⚡
 quietly | en silencio | 🤫
@@ -561,7 +561,7 @@ again | otra vez | 🔄
 > She/p never/r eats/v fish/n . | Ella/p nunca/r come/v pescado/n .
 > We/p sometimes/r play/v chess/n . | A_veces/r jugamos/v al/i ajedrez/n .
 > He/p is/v often/r tired/a . | A_menudo/r está/v cansado/a .
-? ¿Cuál es más veces? | always | sometimes | never
+? ¿Cuál quiere decir más veces? | always | sometimes | never
 ? ¿Cuál está bien? | I never run | I run never | Never I run
 # ¿Cuándo? | Hoy, ayer, mañana
 ! Estos adverbios sitúan la acción en el tiempo. | Hoy/r nado/v . | Today/r I/p swim/v .
@@ -570,7 +570,7 @@ now | ahora | ⌚
 today | hoy | 📅
 yesterday | ayer | ⏪
 tomorrow | mañana, el día siguiente | ⏩
-soon | pronto | 🔜
+soon | pronto, dentro de poco | 🔜
 later | más tarde | 🕗
 early | temprano | 🐓
 late | tarde | 🏃⏰
@@ -612,12 +612,12 @@ together | juntos | 🤝
 > The/d soup/n is/v too/r hot/a . | La/d sopa/n está/v demasiado/r caliente/a .
 > I/p am/v not/r tired/a . | No/r estoy/v cansado/a .
 > We/p play/v together/r . | Jugamos/v juntos/a .
-? «Me aprieta, es ___ pequeño» | too small | too smaller | small too much
+? ¿Cómo se dice «demasiado pequeño»? | too small | too smaller | small too much
 ? ¿Dónde va not? I am ___ hungry | Detrás de am | Al principio | Delante de I
 == c
 # Y, o | Pegamento para palabras
 ! Las conjunciones son pegamento: unen palabras y frases. | pan/n y/c queso/n | bread/n and/c cheese/n
-! «Or» da a elegir. Y nunca cambia, como hace nuestra o delante de otra o. | ¿ Leche/n o/c zumo/n ? | Milk/n or/c juice/n ?
+! «Or» da a elegir. Nuestra o a veces se vuelve u: siete u ocho. ¡Or no cambia nunca! | ¿ Leche/n o/c zumo/n ? | Milk/n or/c juice/n ?
 and | y | ➕
 or | o | ⚖️
 milk | leche | 🥛 | n
@@ -626,7 +626,7 @@ bread | pan | 🍞 | n
 cheese | queso | 🧀 | n
 rice | arroz | 🍚 | n
 chicken | pollo | 🍗 | n
-> I/p like/v bread/n and/c cheese/n . | Me/p gusta/v el/d pan/n con/i queso/n .
+> I/p like/v bread/n and/c cheese/n . | Me/p gustan/v el/d pan/n y/c el/d queso/n .
 > Do/v you/p want/v milk/n or/c juice/n ? | ¿ Quieres/v leche/n o/c zumo/n ?
 > We/p eat/v chicken/n and/c rice/n . | Comemos/v pollo/n y/c arroz/n .
 > Tom/n and/c Ana/n are/v friends/n . | Tom/n y/c Ana/n son/v amigos/n .
@@ -647,7 +647,7 @@ quiet | callado | 🤐 | a
 > My/d cat/n is/v naughty/a but/c funny/a . | Mi/d gato/n es/v travieso/a pero/c gracioso/a .
 > I/p like/v dogs/n but/c I/p love/v cats/n . | Me/p gustan/v los/d perros/n pero/c adoro/v los/d gatos/n .
 > The/d film/n is/v long/a but/c good/a . | La/d peli/n es/v larga/a pero/c buena/a .
-? I like apples ___ I do not like bananas. | but | and or | or
+? I like apples ___ I do not like bananas. | but | if | or
 ? ¿Qué palabra es una conjunción? | but | brave | behind
 # Porque | Causas y consecuencias
 ! «Because» explica por qué. Va siempre junto, en una sola palabra. | porque/c llueve/v | because/c it/p rains/v
@@ -714,7 +714,7 @@ good night | buenas noches | 🌙💤
 congratulations | felicidades | 🎉
 > Hello/x , I/p am/v Leo/n ! | ¡ Hola/x , soy/v Leo/n !
 > Can/v I/p have/v some/d water/n , please/x ? | ¿ Me/p das/v agua/n , por_favor/x ?
-> Sorry/x , I/p am/v late/r . | Perdón/x , llego/v tarde/r .
+> Sorry/x , I/p am/v late/a . | Perdón/x , llego/v tarde/r .
 > Thank_you/x for/i the/d present/n ! | ¡ Gracias/x por/i el/d regalo/n !
 ? ¿Cuándo dices good night? | Al irte a dormir | Al llegar por la tarde | Al pedir algo
 ? Pisas a alguien sin querer. ¿Qué dices? | Sorry! | Please! | Hello!
@@ -728,10 +728,10 @@ yum | ¡ñam! | 😋
 hooray | ¡hurra! | 🥳
 oops | ¡uy! | 🙊
 brr | ¡qué frío! | 🥶
-phew | ¡uf, menos mal! | 😮‍💨
+phew | ¡uf!, ¡menos mal! | 😮‍💨
 > Wow/x , your/d robot/n is/v big/a ! | ¡ Hala/x , tu/d robot/n es/v grande/a !
 > Ouch/x , my/d foot/n ! | ¡ Ay/x , mi/d pie/n !
-> Yuck/x , this/d milk/n is/v old/a ! | ¡ Puaj/x , esta/d leche/n es/v vieja/a !
+> Yuck/x , this/d milk/n is/v bad/a ! | ¡ Puaj/x , esta/d leche/n está/v mala/a !
 > Hooray/x , we/p are/v the/d best/a ! | ¡ Hurra/x , somos/v los/d mejores/a !
 ? Se te cae el vaso. ¿Qué dices? | Oops! | Hooray! | Yum!
 ? Has probado algo asqueroso. | Yuck! | Yum! | Phew!
@@ -743,9 +743,9 @@ miaow | ¡miau! | 🐱
 moo | ¡muu! | 🐮
 bang | ¡pum! | 💥
 splash | ¡chof! | 💦
-knock knock | ¡toc, toc! | ✊🚪
-tick-tock | tic, tac | 🕰️
-ding-dong | ¡din, don! | 🔔
+knock knock | ¡toc toc! | ✊🚪
+tick-tock | ¡tictac! | 🕰️
+ding-dong | ¡din don! | 🔔
 > The/d dog/n says/v woof/x ! | ¡ El/d perro/n dice/v guau/x !
 > Knock_knock/x ! Who/p is/v there/r ? | ¡ Toc_toc/x ! ¿ Quién/p es/v ?
 > The/d cow/n says/v moo/x . | La/d vaca/n dice/v muu/x .
@@ -753,7 +753,7 @@ ding-dong | ¡din, don! | 🔔
 ? ¿Qué dice un perro en inglés? | woof | guau | moo
 ? ¿Cómo se llama una palabra que imita un ruido? | Onomatopeya | Apóstrofo | Plural
 # En el juego | Animar a tu equipo
-! Estas expresiones se gritan jugando. Úsalas en el patio. | ¡ Vamos/x ! | Come_on/x !
+! Estas expresiones se gritan jugando. Úsalas en el patio. | ¡ Venga/x ! | Come_on/x !
 ! Son varias palabras, pero funcionan como una sola exclamación. | ¡ Bien_hecho/x ! | Well_done/x !
 come on | ¡venga! | 📣
 let's go | ¡vamos! | 🏁
@@ -777,7 +777,7 @@ treasure | tesoro | 💎 | n
 map | mapa | 🗺️ | n
 island | isla | 🏝️ | n
 pirate | pirata | 🏴‍☠️ | n
-ship | barco grande | 🚢 | n
+ship | barco (grande) | 🚢 | n
 monster | monstruo | 👾 | n
 dragon | dragón | 🐉 | n
 > The/d brave/a pirate/n has/v a/d map/n . | El/d pirata/n valiente/a tiene/v un/d mapa/n .

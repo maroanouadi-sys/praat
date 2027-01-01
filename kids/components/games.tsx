@@ -3,12 +3,12 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { CLASSES } from '../data/classes';
-import { text, type Cls, type Pair, type Stage, type Word } from '../lib/parse';
+import { chunks, text, type Cls, type Pair, type Stage, type Word } from '../lib/parse';
 import { canSpell, others, ownWords, pick, shuffle, stageQuiz, strangers, type Game, type Question } from '../lib/quiz';
 import { useSave } from '../lib/save';
 import { say } from '../lib/speech';
 import { C } from '../lib/theme';
-import { Bob, Button, buzz, Colored, Creature, Pic, Shake, T } from './ui';
+import { Bob, Button, buzz, Colored, Creature, Pic, Shake, T, twice } from './ui';
 
 type Done = (errors: number) => void;
 export type Play = { words: Word[]; lines: Pair[]; c: Cls; quiz: Question[] };
@@ -30,6 +30,9 @@ function Task({ title, sub, children }: { title: string; sub?: string; children:
     </View>
   );
 }
+
+/** «congratulations» no cabe en una carta ni en una burbuja de un móvil pequeño. */
+const fits = (w: Word) => w.en.length < 13;
 
 const box = { borderRadius: 18, borderWidth: 3, borderColor: C.line, backgroundColor: C.paper, alignItems: 'center', justifyContent: 'center' } as const;
 
@@ -90,8 +93,9 @@ function Listen({ words, onDone }: Play & { onDone: Done }) {
 function Memory({ words, onDone }: Play & { onDone: Done }) {
   const speak = useSay();
   const [cards] = useState(() => {
-    const [first] = pick(words, 1);
-    return shuffle([first, ...others(first, words, 5)].flatMap((w) => [{ w, side: 'pic' }, { w, side: 'en' }]));
+    const short = words.filter(fits);
+    const [first] = pick(short, 1);
+    return shuffle([first, ...others(first, short, 5)].flatMap((w) => [{ w, side: 'pic' }, { w, side: 'en' }]));
   });
   const [up, setUp] = useState<number[]>([]);
   const [won, setWon] = useState<string[]>([]);
@@ -118,10 +122,10 @@ function Memory({ words, onDone }: Play & { onDone: Done }) {
           const open = done || up.includes(i);
           return (
             <Pressable key={i} accessibilityRole="button" accessibilityLabel={open ? (k.side === 'en' ? k.w.en : k.w.es) : `Carta ${i + 1}`} onPress={() => flip(i)}
-              style={[box, { width: '30%', flexGrow: 1, height: 88, padding: 4 }, !open && { backgroundColor: C.night, borderColor: C.night }, done && { borderColor: C.ok, backgroundColor: C.okBg }]}>
+              style={[box, { width: '30%', flexGrow: 1, minHeight: 88, padding: 4 }, !open && { backgroundColor: C.night, borderColor: C.night }, done && { borderColor: C.ok, backgroundColor: C.okBg }]}>
               {!open ? <Ionicons name="help" size={34} color="#8F88D6" />
-                : k.side === 'en' ? <T bold size={k.w.en.length > 9 ? 13 : 17} center en>{k.w.en}</T>
-                : <><Pic pic={k.w.pic} size={30} /><T size={13} center style={{ lineHeight: 15 }}>{k.w.es.split(',')[0]}</T></>}
+                : k.side === 'en' ? <T fixed={1.1} bold size={k.w.en.length > 9 ? 13 : 17} center en>{k.w.en}</T>
+                : <><Pic pic={k.w.pic} size={30} /><T fixed size={13} center style={{ lineHeight: 15 }}>{k.w.es.split(',')[0]}</T></>}
             </Pressable>
           );
         })}
@@ -136,7 +140,7 @@ function Hunt({ words, c, onDone }: Play & { onDone: Done }) {
   const info = CLASSES[c];
   const speak = useSay();
   const [items] = useState(() => {
-    const good = pick(ownWords(words, c), 6);
+    const good = pick(ownWords(words.filter(fits), c), 6);
     return shuffle([...good, ...strangers(c, 12 - good.length)]);
   });
   const goal = items.filter((w) => w.c === c).length;
@@ -145,13 +149,14 @@ function Hunt({ words, c, onDone }: Play & { onDone: Done }) {
   const [last, setLast] = useState<Word | null>(null);
   const errors = Object.values(bad).reduce((a, b) => a + b, 0);
   const tap = (w: Word) => {
+    if (twice(w.en)) return;
     speak(w.en);
     setLast(w);
     if (w.c === c) { buzz(true); setPopped([...popped, w.en]); } else { buzz(false); setBad({ ...bad, [w.en]: (bad[w.en] ?? 0) + 1 }); }
   };
   return (
     <Task title={`¡Atrapa los ${goal} ${info.many.toLowerCase()}!`.replace(/los (\d) (interjecciones|conjunciones|preposiciones)/, 'las $1 $2')} sub={`${info.job}. En inglés: ${info.en}.`}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 76 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 76 }} accessibilityLiveRegion="polite">
         <Creature c={c} size={72} />
         <T medium style={{ flex: 1 }} color={last && last.c !== c ? C.bad : C.ink}>
           {!last ? 'Toca las burbujas que son como yo.' : last.c === c ? `¡Sí! ${last.en}: ${last.es}.` : `Uy, «${last.en}» es ${CLASSES[last.c].name}: ${CLASSES[last.c].job.toLowerCase()}.`}
@@ -164,9 +169,9 @@ function Hunt({ words, c, onDone }: Play & { onDone: Done }) {
           <Bob key={w.en} delay={(i * 170) % 900} by={5} style={{ width: '30%', flexGrow: 1 }}>
             <Shake on={bad[w.en] ?? 0}>
               <Pressable accessibilityRole="button" accessibilityLabel={w.en} onPress={() => tap(w)}
-                style={{ height: 86, borderRadius: 43, backgroundColor: '#DDF1FF', borderWidth: 3, borderColor: '#A9D8FA', alignItems: 'center', justifyContent: 'center', padding: 4 }}>
-                <T bold size={w.en.length > 9 ? 13 : 17} center en style={{ lineHeight: 20 }}>{w.en}</T>
-                <T size={13} center color={C.soft} style={{ lineHeight: 15 }}>{w.es.split(',')[0]}</T>
+                style={{ minHeight: 86, borderRadius: 43, backgroundColor: '#DDF1FF', borderWidth: 3, borderColor: '#A9D8FA', alignItems: 'center', justifyContent: 'center', padding: 4 }}>
+                <T fixed={1.1} bold size={w.en.length > 9 ? 13 : 17} center en style={{ lineHeight: 20 }}>{w.en}</T>
+                <T fixed size={13} center color={C.soft} style={{ lineHeight: 15 }}>{w.es.split(',')[0]}</T>
               </Pressable>
             </Shake>
           </Bob>
@@ -182,7 +187,7 @@ function Sort({ words, c, onDone }: Play & { onDone: Done }) {
   const speak = useSay();
   const [{ rival, items }] = useState(() => {
     const rival: Cls = c === 'n' ? 'v' : pick((['n', 'v', 'a'] as Cls[]).filter((k) => k !== c), 1)[0];
-    return { rival, items: shuffle([...pick(ownWords(words, c), 5), ...strangers(c, 4, Math.random, rival)]) };
+    return { rival, items: shuffle([...pick(ownWords(words, c, rival), 5), ...strangers(c, 4, Math.random, rival)]) };
   });
   const [at, setAt] = useState(0);
   const [errors, setErrors] = useState(0);
@@ -190,7 +195,7 @@ function Sort({ words, c, onDone }: Play & { onDone: Done }) {
   const w = items[at];
   const tap = (k: Cls) => {
     if (won) return;
-    if (k !== w.c) { buzz(false); return setErrors(errors + 1); }
+    if (k !== w.c) { if (!twice(`${at}${k}`)) { buzz(false); setErrors(errors + 1); } return; }
     buzz(true); speak(w.en); setWon(true);
   };
   const next = useRef(() => {});
@@ -240,10 +245,11 @@ function Build({ lines, onDone }: Play & { onDone: Done }) {
   const { l, tiles } = rounds[at];
   const goal = l.en.filter((k) => k.c);
   const won = used.length === goal.length;
+  const capitals = goal.filter((k) => /^[A-Z]/.test(k.t)).length;
   let count = 0;
   const shown = l.en.filter((k) => (k.c ? count++ < used.length : count > 0 && count <= used.length));
   const tap = (i: number) => {
-    if (tiles[i].t !== goal[used.length].t) { buzz(false); setErrors(errors + 1); return setMiss({ ...miss, [i]: (miss[i] ?? 0) + 1 }); }
+    if (tiles[i].t !== goal[used.length].t) { if (twice(`${at}-${i}`)) return; buzz(false); setErrors(errors + 1); return setMiss({ ...miss, [i]: (miss[i] ?? 0) + 1 }); }
     const all = used.length + 1 === goal.length;
     speak(all ? text(l.en) : tiles[i].t);
     if (all) buzz(true);
@@ -254,7 +260,7 @@ function Build({ lines, onDone }: Play & { onDone: Done }) {
     setAt(at + 1); setUsed([]); setMiss({});
   };
   return (
-    <Task title="Monta la frase en inglés" sub="Cada color es un tipo de palabra. Empieza por la que lleva mayúscula.">
+    <Task title="Monta la frase en inglés" sub={`Cada color es un tipo de palabra. ${capitals === 1 ? 'Empieza por la que lleva mayúscula.' : 'Fíjate en la frase en español.'}`}>
       <Colored line={l.es} size={18} />
       <View style={[box, { minHeight: 96, padding: 12, alignItems: 'flex-start' }, won && { borderColor: C.ok, backgroundColor: C.okBg }]}>
         {used.length ? <Colored line={shown} size={20} en /> : <T color={C.soft}>Toca los bloques en orden.</T>}
@@ -295,7 +301,7 @@ function Spell({ words, onDone }: Play & { onDone: Done }) {
   const won = used.length === w.en.length;
   useEffect(() => { speak(w.en); }, [w]); // eslint-disable-line react-hooks/exhaustive-deps
   const tap = (i: number) => {
-    if (letters[i] !== w.en[used.length]) { buzz(false); setErrors(errors + 1); return setMiss({ ...miss, [i]: (miss[i] ?? 0) + 1 }); }
+    if (letters[i] !== w.en[used.length]) { if (twice(`${at}-${i}`)) return; buzz(false); setErrors(errors + 1); return setMiss({ ...miss, [i]: (miss[i] ?? 0) + 1 }); }
     if (used.length + 1 === w.en.length) { buzz(true); speak(w.en); }
     setUsed([...used, i]);
   };
@@ -312,7 +318,7 @@ function Spell({ words, onDone }: Play & { onDone: Done }) {
       <View accessible accessibilityLabel={`Llevas ${used.length} de ${w.en.length} letras`} style={{ flexDirection: 'row', justifyContent: 'center', gap: 5 }}>
         {[...w.en].map((l, i) => (
           <View key={i} style={{ flex: 1, maxWidth: 44, height: 50, borderBottomWidth: 5, borderColor: i < used.length ? C.ok : C.line, alignItems: 'center', justifyContent: 'center' }}>
-            <T bold size={27} color={won ? C.ok : C.ink}>{i < used.length ? l : ' '}</T>
+            <T fixed bold size={27} color={won ? C.ok : C.ink}>{i < used.length ? l : ' '}</T>
           </View>
         ))}
       </View>
@@ -322,7 +328,7 @@ function Spell({ words, onDone }: Play & { onDone: Done }) {
             <Shake key={i} on={miss[i] ?? 0}>
               <Pressable accessibilityRole="button" accessibilityLabel={`Letra ${l}`} disabled={used.includes(i)} onPress={() => tap(i)}
                 style={{ width: 56, height: 56, borderRadius: 14, backgroundColor: C.star, borderBottomWidth: 4, borderColor: 'rgba(27,27,58,0.25)', alignItems: 'center', justifyContent: 'center', opacity: used.includes(i) ? 0.15 : 1 }}>
-                <T bold size={26}>{l}</T>
+                <T fixed bold size={26}>{l}</T>
               </Pressable>
             </Shake>
           ))}
@@ -333,7 +339,7 @@ function Spell({ words, onDone }: Play & { onDone: Done }) {
 }
 
 /** Preguntas de una en una. Si fallas, ves la buena y sigues. */
-export function Quiz({ quiz, onDone, title = 'Quiz' }: { quiz: Question[]; onDone: Done; title?: string }) {
+export function Quiz({ quiz, onDone, onStep, title = 'Quiz' }: { quiz: Question[]; onDone: Done; onStep?: (at: number) => void; title?: string }) {
   const speak = useSay();
   const [at, setAt] = useState(0);
   const [errors, setErrors] = useState(0);
@@ -350,7 +356,7 @@ export function Quiz({ quiz, onDone, title = 'Quiz' }: { quiz: Question[]; onDon
   };
   const next = () => {
     if (at + 1 === quiz.length) return onDone(errors);
-    setAt(at + 1); setChosen(null);
+    setAt(at + 1); setChosen(null); onStep?.(at + 1);
   };
   const name = q.kind === 'tap' ? CLASSES[q.c].name : '';
   return (
@@ -358,12 +364,15 @@ export function Quiz({ quiz, onDone, title = 'Quiz' }: { quiz: Question[]; onDon
       {q.kind === 'tap' ? (
         <>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'center' }}>
-            {q.line.map((k, i) => k.c ? (
-              <Pressable key={i} accessibilityRole="button" accessibilityLabel={k.t} onPress={() => choose(i, k.c === q.c)}
-                style={{ minHeight: 54, paddingHorizontal: 14, borderRadius: 14, justifyContent: 'center', borderWidth: 3, borderColor: chosen === i ? (right ? C.ok : C.bad) : C.line, backgroundColor: chosen !== null ? CLASSES[k.c].color : C.paper }}>
+            {chunks(q.line).map(({ k, i, after }) => (
+              <View key={i} style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
+              <Pressable accessibilityRole="button" accessibilityLabel={k.t} onPress={() => choose(i, k.c === q.c)}
+                style={{ minHeight: 54, minWidth: 48, alignItems: 'center', paddingHorizontal: 14, borderRadius: 14, justifyContent: 'center', borderWidth: 3, borderColor: chosen === i ? (right ? C.ok : C.bad) : C.line, backgroundColor: chosen !== null ? CLASSES[k.c!].color : C.paper }}>
                 <T bold size={21} en>{k.t}</T>
               </Pressable>
-            ) : <T key={i} bold size={24}>{k.t}</T>)}
+              {!!after && <T bold size={24}>{after}</T>}
+              </View>
+            ))}
           </View>
           <T color={C.soft}>{text(q.es)}</T>
         </>
@@ -385,9 +394,9 @@ export function Quiz({ quiz, onDone, title = 'Quiz' }: { quiz: Question[]; onDon
       )}
       {right !== null && (
         <>
-          <T bold color={right ? C.ok : C.bad}>
+          <View accessibilityLiveRegion="polite"><T bold color={right ? C.ok : C.bad}>
             {right ? '¡Muy bien!' : q.kind === 'tap' ? `Casi. Era «${q.line.filter((k) => k.c === q.c).map((k) => k.t).join('» o «')}».` : `Casi. Es «${q.answer}».`}
-          </T>
+          </T></View>
           <Button label="Siguiente" onPress={next} />
         </>
       )}

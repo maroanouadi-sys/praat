@@ -45,3 +45,14 @@ export function parseWorlds(text: string): World[] {
 
 /** Junta los trozos como se escriben: sin espacio antes de un punto ni después de «¿». */
 export const text = (list: Tok[]) => list.map((k, i) => (i && !/^[.,!?]$/.test(k.t) && !/^[¡¿]$/.test(list[i - 1].t) ? ' ' : '') + k.t).join('');
+
+/** Cada palabra con los signos que la tocan, para que un punto no salte solo a la línea siguiente. «i» es su sitio en la frase. */
+export const chunks = (list: Tok[]) => {
+  const out: { k: Tok; i: number; before: string; after: string }[] = [];
+  let before = '';
+  list.forEach((k, i) => {
+    if (k.c) { out.push({ k, i, before, after: '' }); before = ''; } else if (/^[¡¿]$/.test(k.t) || !out.length) before += k.t;
+    else out[out.length - 1].after += k.t;
+  });
+  return out;
+};
