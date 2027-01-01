@@ -1,0 +1,17 @@
+# Propone arreglos cuando una pieza ajena tiene un fallo conocido. Nunca los aplica solo: antes pasan las pruebas.
+# Para npm solo actúa si en Settings > Advanced Security están activados «Dependabot alerts» y «security updates».
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    # Las versiones corrientes las marca Expo: aquí solo interesan las de seguridad.
+    open-pull-requests-limit: 0
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      acciones:
+        patterns: ['*']

@@ -3,7 +3,9 @@ import { Tabs } from 'expo-router/js-tabs';
 import type { ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { Oops } from '../../components/Oops';
 import type { IconName } from '../../components/ui';
+import { Guard } from '../../lib/guard';
 import { useProgress } from '../../lib/progress';
 import { dueIds } from '../../lib/srs';
 import { C, F } from '../../lib/theme';
@@ -19,6 +21,7 @@ export default function TabsLayout() {
   const due = dueIds(cards, Date.now()).length;
   return (
     <Tabs
+      screenLayout={({ children }) => <Guard fallback={(retry) => <Oops retry={retry} />}>{children}</Guard>}
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: C.delft,

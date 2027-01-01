@@ -28,7 +28,7 @@ export function OpenAnswer({ open, spoken, rate, onMark }: { open: Open; spoken:
     setNote('');
     setText('');
     setListening(true);
-    ear.current = listen('', {
+    ear.current = listen({
       onPartial: setText,
       onDone: ([best]) => { setListening(false); setText(best ?? ''); },
       onProblem: (p) => {

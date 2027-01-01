@@ -9,6 +9,7 @@ import { Chips } from '../components/Chips';
 import { Button, Column, IconButton, T, TextLink } from '../components/ui';
 import { COURSE, type Phrase } from '../data/course';
 import { LEVELS, type Level } from '../lib/levels';
+import { leave } from '../lib/nav';
 import { useProgress } from '../lib/progress';
 import { say } from '../lib/speech';
 import { isLearned } from '../lib/srs';
@@ -39,7 +40,7 @@ export default function Tarjetas() {
         <View style={{ marginBottom: 18 }}>
           <View style={{ backgroundColor: '#FFC4CF', paddingTop: insets.top + 8, paddingBottom: 22 }}>
             <Column style={{ gap: 12 }}>
-              <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={() => (router.canGoBack() ? router.back() : router.replace('/repaso'))} /></View>
+              <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={() => leave('/repaso')} /></View>
               <T heading bold size={34}>Mis tarjetas</T>
               <T>{learned.length} de {ALL.length} aprendidas. Toca una para girarla. Si fallas una en el repaso, sale de aquí hasta que la recuperes.</T>
             </Column>

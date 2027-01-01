@@ -1,5 +1,4 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Pressable, ScrollView, StyleSheet, TextInput, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -7,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { info } from '../data/info';
 import { Button, Column, IconButton, T, TextLink } from '../components/ui';
 import { problemText, useBrain } from '../lib/brain';
+import { leave } from '../lib/nav';
 import { useProgress } from '../lib/progress';
 import { canListen, hush, listen, say } from '../lib/speech';
 import { C, F } from '../lib/theme';
@@ -34,7 +34,6 @@ export default function Conversar() {
 
   useEffect(() => () => { request.current?.abort(); ear.current?.cancel(); hush(); }, []);
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const spoken = turns.filter((t) => t.who === 'tu').length;
   const last = turns[turns.length - 1];
   const reply = last?.who === 'ia' ? last.reply : null;
@@ -81,7 +80,7 @@ export default function Conversar() {
     hush();
     setProblem('');
     setListening(true);
-    ear.current = listen('', {
+    ear.current = listen({
       onPartial: setText,
       onDone: ([best]) => { setListening(false); setText(''); send(best ?? ''); },
       onProblem: (p) => {
@@ -117,7 +116,7 @@ export default function Conversar() {
 
   const header = (
     <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, paddingLeft: 10 }}>
-      <IconButton name="close" label="Salir de la conversación" onPress={leave} />
+      <IconButton name="close" label="Salir de la conversación" onPress={() => leave()} />
       <T medium style={{ flex: 1 }}>{scene ? scene.title : 'Conversar'} · {level}</T>
       {scene && !report && spoken > 0 && <TextLink label="Terminar" onPress={busy ? () => {} : close} />}
     </Column>
@@ -172,7 +171,7 @@ export default function Conversar() {
               </View>
             ))}
             <Button label="Otra conversación" icon="chatbubbles" onPress={() => setScene(null)} />
-            <Button tone="quiet" label="Volver al curso" onPress={leave} />
+            <Button tone="quiet" label="Volver al curso" onPress={() => leave()} />
           </Column>
         </ScrollView>
       </View>

@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { View } from 'react-native';
 
@@ -6,6 +6,7 @@ import { Quiz } from '../components/Quiz';
 import { Button, Column, T } from '../components/ui';
 import { CLASSES } from '../data/classes';
 import { LEVELS, type Level } from '../lib/levels';
+import { leave } from '../lib/nav';
 import { useProgress } from '../lib/progress';
 import { buildClasses, buildIdioms, buildPractice } from '../lib/quiz';
 import { C } from '../lib/theme';
@@ -20,11 +21,11 @@ export default function Practica() {
   const level = LEVELS.find((l) => l === nivel) ?? progress.level;
   const [round, setRound] = useState(() => ({ n: 0, questions: build(level) }));
   const [right, setRight] = useState<number | null>(null);
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/verbos'));
+  const back = () => leave('/verbos');
 
   if (right === null) {
     return (
-      <Quiz key={round.n} questions={round.questions} rate={rate} onLeave={leave}
+      <Quiz key={round.n} questions={round.questions} rate={rate} onLeave={back}
         onEnd={(r) => {
           finish({ score: 0, phrases: {}, spoken: 0 });
           setRight(r.filter(Boolean).length);
@@ -37,7 +38,7 @@ export default function Practica() {
         <T heading bold size={44} center>{right} de {round.questions.length}</T>
         <T center>{right / round.questions.length >= 0.8 ? 'Muy bien. Prueba con el siguiente nivel cuando quieras.' : idioms ? 'Repasa las fichas de modismos y vuelve a intentarlo.' : classes ? 'Repasa la lista y vuelve a intentarlo.' : 'Repasa las fichas de tiempos y vuelve a intentarlo.'}</T>
         <Button tone="white" label="Otra ronda" icon="refresh" onPress={() => { setRight(null); setRound({ n: round.n + 1, questions: build(level) }); }} />
-        <Button label="Volver" onPress={leave} style={{ backgroundColor: C.orange }} />
+        <Button label="Volver" onPress={back} style={{ backgroundColor: C.orange }} />
       </Column>
     </View>
   );

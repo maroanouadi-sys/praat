@@ -75,7 +75,6 @@ const U_TO_O = /^(sub|fug|sacud|consum|acud|cusp|sum)$/;
 const tail = (inf: string) => (inf.endsWith('ôr') ? 'or' : inf.slice(-2));
 /** La letra que mantiene el sonido delante de cada vocal: ficar → fiquei, conhecer → conheço. */
 const soft = (root: string) => root.replace(/c$/, 'qu').replace(/g$/, 'gu').replace(/ç$/, 'c');
-const hard = (root: string) => root.replace(/gu$/, 'g').replace(/c$/, 'ç').replace(/g$/, (m, at, all) => (/gu$/.test(all) ? m : 'j'));
 
 function regular(inf: string) {
   const end = tail(inf);

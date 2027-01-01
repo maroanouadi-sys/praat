@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, Linking, Pressable, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -11,6 +11,7 @@ import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
 import { examOf } from '../../data/exams';
 import { EXAM_PASS, PARTS, buildExam, gradeExam, type ExamItem } from '../../lib/exam';
 import { LEVELS } from '../../lib/levels';
+import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { hush } from '../../lib/speech';
 import { C } from '../../lib/theme';
@@ -31,7 +32,6 @@ export default function Examen() {
   useEffect(() => () => hush(), []);
   useEffect(() => scroll.current?.scrollTo({ y: 0, animated: false }), [step, items]);
 
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
   const start = () => { setItems(buildExam(exam)); setPoints([]); setPicks([]); setReadIt(false); };
   const next = (p: number, pick: string | null = null) => {
     hush();
@@ -66,7 +66,7 @@ export default function Examen() {
       <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
         <View style={{ backgroundColor: C.head, paddingTop: insets.top + 8, paddingBottom: 26 }}>
           <Column style={{ gap: 14 }}>
-            <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={leave} /></View>
+            <View style={{ marginLeft: -10 }}><IconButton name="close" label="Salir" onPress={() => leave()} /></View>
             <T heading bold size={34}>Examen de {level}</T>
             <T>Simulacro de {info.app}: 20 preguntas en cuatro partes. Apruebas con un {EXAM_PASS * 100} % en cada una.</T>
             {best !== undefined && <T medium>{best >= EXAM_PASS ? 'Ya lo has aprobado.' : 'Aún no lo has aprobado.'} Tu parte más floja: {Math.round(best * 100)} %.</T>}
@@ -101,7 +101,7 @@ export default function Examen() {
                 <T medium size={18} color={p.score >= EXAM_PASS ? C.ok : C.bad}>{Math.round(p.score * 100)} % · {p.score >= EXAM_PASS ? 'bien' : 'a repasar'}</T>
               </View>
             ))}
-            <Button tone="white" label={ok && after ? 'Volver al curso' : 'Volver'} onPress={leave} />
+            <Button tone="white" label={ok && after ? 'Volver al curso' : 'Volver'} onPress={() => leave()} />
             <TextLink color={C.ink} label="Repetir el simulacro" onPress={start} />
           </Column>
         </View>
@@ -132,7 +132,7 @@ export default function Examen() {
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, paddingTop: insets.top }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 10 }}>
-        <IconButton name="close" label="Salir del examen" onPress={leave} />
+        <IconButton name="close" label="Salir del examen" onPress={() => leave()} />
         <View accessibilityRole="progressbar" accessibilityValue={{ min: 0, max: items.length, now: step }} style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
           <View style={{ height: 10, backgroundColor: C.delft, width: `${(step / items.length) * 100}%` }} />
         </View>

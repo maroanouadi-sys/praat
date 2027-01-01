@@ -2,13 +2,13 @@ import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /** Un mismo código, varias apps. APP_LANG elige cuál: nl (por defecto), de, pt, gb (inglés), pl, ru o en (Palabros, la infantil, con pantallas propias en kids/). */
 const APPS = {
-  nl: { name: 'Praat', id: 'neerlandes', language: 'neerlandés', assets: './assets', color: '#FF7A1F', version: '1.3.1', versionCode: 5 },
-  de: { name: 'Sprich', id: 'aleman', language: 'alemán', assets: './assets/de', color: '#F0B429', version: '1.1.0', versionCode: 2 },
-  pt: { name: 'Fala', id: 'portugues', language: 'portugués', assets: './assets/pt', color: '#FF8F6B', version: '1.1.0', versionCode: 2 },
-  gb: { name: 'Talk', id: 'ingles', language: 'inglés', assets: './assets/gb', color: '#7CC4EE', version: '1.0.0', versionCode: 1 },
-  pl: { name: 'Mów', id: 'polaco', language: 'polaco', assets: './assets/pl', color: '#FF93B4', version: '1.0.0', versionCode: 1 },
-  ru: { name: 'Govori', id: 'ruso', language: 'ruso', assets: './assets/ru', color: '#8FE0C4', version: '1.0.0', versionCode: 1 },
-  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.0.1', versionCode: 2 },
+  nl: { name: 'Praat', id: 'neerlandes', language: 'neerlandés', assets: './assets', color: '#FF7A1F', version: '1.4.0', versionCode: 6 },
+  de: { name: 'Sprich', id: 'aleman', language: 'alemán', assets: './assets/de', color: '#F0B429', version: '1.2.0', versionCode: 3 },
+  pt: { name: 'Fala', id: 'portugues', language: 'portugués', assets: './assets/pt', color: '#FF8F6B', version: '1.2.0', versionCode: 3 },
+  gb: { name: 'Talk', id: 'ingles', language: 'inglés', assets: './assets/gb', color: '#7CC4EE', version: '1.1.0', versionCode: 2 },
+  pl: { name: 'Mów', id: 'polaco', language: 'polaco', assets: './assets/pl', color: '#FF93B4', version: '1.1.0', versionCode: 2 },
+  ru: { name: 'Govori', id: 'ruso', language: 'ruso', assets: './assets/ru', color: '#8FE0C4', version: '1.1.0', versionCode: 2 },
+  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.1.0', versionCode: 3 },
 };
 const app = APPS[(process.env.APP_LANG || 'nl') as keyof typeof APPS];
 /** Sin tildes ni mayúsculas: «Mów» pasa a «mow». */

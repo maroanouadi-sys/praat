@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { goHome } from '../components/frame';
 import { Button, Column, IconButton, T } from '../components/ui';
 import { shuffle } from '../lib/quiz';
+import { HEALTH_TEXT } from '../../src/lib/vault';
 import { useSave } from '../lib/save';
 import { say } from '../lib/speech';
 import { EMPTY } from '../lib/storage';
@@ -21,7 +22,7 @@ function Row({ label, body, on, set }: { label: string; body: string; on: boolea
 
 export default function Adults() {
   const inset = useSafeAreaInsets();
-  const { save, update } = useSave();
+  const { save, health, update } = useSave();
   const [[a, b, options]] = useState(() => {
     const x = 6 + Math.floor(Math.random() * 4), y = 12 + Math.floor(Math.random() * 7);
     return [x, y, shuffle([x * y, x * y + 10, x * y - 10, x * y + x, x * y - x, x * y + 1])] as [number, number, number[]];
@@ -51,6 +52,8 @@ export default function Adults() {
             <T>Una o dos etapas al día bastan: cada una dura unos minutos. Repetir otro día una etapa ya hecha ayuda a recordarla. Pídele que diga las palabras en voz alta.</T>
             <T heading bold size={21}>Privacidad</T>
             <T>Sin anuncios, compras, cuentas, chat ni enlaces. No pide el nombre ni usa el micrófono. Solo guarda las estrellas y estos ajustes, dentro del dispositivo.</T>
+            <T heading bold size={21}>Revisión automática</T>
+            <T>{HEALTH_TEXT[health]}</T>
             <T heading bold size={21}>Empezar de cero</T>
             {!sure ? <Button label="Borrar las estrellas" color={C.mist} onPress={() => setSure(true)} /> : (
               <>

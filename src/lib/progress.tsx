@@ -6,10 +6,13 @@ import type { Level } from './levels';
 import { setLocalOnly } from './speech';
 import { dayKey, nextCard } from './srs';
 import { EMPTY, restore, type Progress } from './storage';
+import { openVault, type Health } from './vault';
 
-const KEY = info.key;
+const vault = openVault(AsyncStorage, info.key, restore);
 
 type Ctx = Progress & {
+  /** Cómo está lo guardado: sano, recuperado o con problemas. */
+  health: Health;
   finish: (r: { lessonId?: string; score: number; phrases: Record<string, boolean>; spoken: number }) => void;
   /** Guarda un simulacro; se queda la mejor nota. */
   finishExam: (level: Level, weakest: number) => void;
@@ -27,56 +30,57 @@ const Context = createContext<Ctx | null>(null);
 
 export function ProgressProvider({ children }: { children: ReactNode }) {
   const [state, setState] = useState<Progress | null>(null);
+  const [health, setHealth] = useState<Health>('bien');
   const current = useRef<Progress>(EMPTY);
 
   useEffect(() => {
-    AsyncStorage.getItem(KEY)
-      .then(restore)
-      .catch(() => EMPTY)
-      .then((p) => {
-        current.current = p;
-        setLocalOnly(p.localOnly);
-        setState(p);
-      });
+    vault.onHealth(setHealth);
+    void vault.load().then(({ data, health: found }) => {
+      current.current = data;
+      setLocalOnly(data.localOnly);
+      setHealth(found);
+      setState(data);
+    });
   }, []);
 
   if (!state) return null;
 
+  /** Lo que cambia siempre que se practica: hoy cuenta para la racha. */
+  const practised = (p: Progress) => {
+    const today = dayKey(new Date());
+    return { ...p, days: p.days.includes(today) ? p.days : [...p.days, today] };
+  };
+
   const save = (next: Progress) => {
     current.current = next;
     setState(next);
-    AsyncStorage.setItem(KEY, JSON.stringify(next)).catch(() => {});
+    vault.save(next);
   };
 
   const value: Ctx = {
     ...state,
+    health,
     finish: ({ lessonId, score, phrases, spoken }) => {
       const p = current.current;
-      const now = new Date();
-      const today = dayKey(now);
       const cards = { ...p.cards };
-      for (const [id, ok] of Object.entries(phrases)) cards[id] = nextCard(cards[id], ok, now.getTime());
+      for (const [id, ok] of Object.entries(phrases)) cards[id] = nextCard(cards[id], ok, Date.now());
       save({
-        ...p,
+        ...practised(p),
         cards,
         spoken: p.spoken + spoken,
-        days: p.days.includes(today) ? p.days : [...p.days, today],
         done: lessonId ? { ...p.done, [lessonId]: Math.max(p.done[lessonId] ?? 0, score) } : p.done,
       });
     },
     finishExam: (level, weakest) => {
       const p = current.current;
-      const today = dayKey(new Date());
       save({
-        ...p,
-        days: p.days.includes(today) ? p.days : [...p.days, today],
+        ...practised(p),
         exams: { ...p.exams, [level]: Math.max(p.exams[level] ?? 0, weakest) },
       });
     },
     finishIntro: (id) => {
       const p = current.current;
-      const today = dayKey(new Date());
-      save({ ...p, days: p.days.includes(today) ? p.days : [...p.days, today], intro: p.intro.includes(id) ? p.intro : [...p.intro, id] });
+      save({ ...practised(p), intro: p.intro.includes(id) ? p.intro : [...p.intro, id] });
     },
     setRate: (rate) => save({ ...current.current, rate }),
     setLevel: (level) => save({ ...current.current, level }),

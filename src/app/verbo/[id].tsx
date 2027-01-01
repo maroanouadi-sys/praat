@@ -7,6 +7,7 @@ import { Button, Column, IconButton, Read, T } from '../../components/ui';
 import { VERBS } from '../../data/verbs';
 import { chief, explain, extra, imperative, nameOf, spoken, tenses, WHO } from '../../data/engine';
 import { info } from '../../data/info';
+import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { say } from '../../lib/speech';
 import { C } from '../../lib/theme';
@@ -19,13 +20,13 @@ export default function Verbo() {
   const insets = useSafeAreaInsets();
   const { rate } = useProgress();
   const v = VERBS.find((x) => x.id === id);
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/verbos'));
+  const back = () => leave('/verbos');
 
   if (!v) {
     return (
       <Column style={{ flex: 1, justifyContent: 'center', gap: 16 }}>
         <T heading bold size={26} center>Ese verbo no está en la lista</T>
-        <Button label="Volver" onPress={leave} />
+        <Button label="Volver" onPress={back} />
       </Column>
     );
   }
@@ -38,7 +39,7 @@ export default function Verbo() {
     <ScrollView contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
       <View style={{ backgroundColor: C.head, paddingTop: insets.top + 8, paddingBottom: 22 }}>
         <Column style={{ gap: 12 }}>
-          <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
+          <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={back} /></View>
           <T heading bold size={40} lang="nl">{nameOf(v)}</T>
           <Read text={nameOf(v)} size={19} />
           <T size={19}>{v.es} · {v.level}</T>

@@ -1,4 +1,4 @@
-import { router, useLocalSearchParams } from 'expo-router';
+import { useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, View, type ScrollViewInstance } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,6 +9,7 @@ import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
 import { LESSONS, PHRASES } from '../../data/course';
 import { FRAMES } from '../../data/frames';
 import { buildDrill, buildLesson, buildReview, type Exercise } from '../../lib/exercises';
+import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { hush } from '../../lib/speech';
 import { dueIds } from '../../lib/srs';
@@ -34,12 +35,12 @@ export default function Leccion() {
   // Último resultado de cada ejercicio; repetir un ejercicio lo corrige.
   const results = useRef<Record<number, boolean>>({});
   const spoken = useRef(0);
+  const ended = useRef(false);
   const scroll = useRef<ScrollViewInstance>(null);
 
   useEffect(() => () => hush(), []);
 
   const ex = exercises[step];
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
 
   const speaking = ex?.kind === 'repetir' || ex?.kind === 'recordar';
   const answer = (ok: boolean) => {
@@ -56,6 +57,9 @@ export default function Leccion() {
       scroll.current?.scrollTo({ y: 0, animated: false });
       return;
     }
+    // Un doble toque en «Terminar» no cuenta la lección dos veces.
+    if (ended.current) return;
+    ended.current = true;
     // Una frase va bien si se respondió algo sobre ella y nada falló; si no, vuelve hoy al repaso.
     const phrases: Record<string, boolean> = {};
     exercises.forEach((e, i) => {
@@ -75,7 +79,7 @@ export default function Leccion() {
       <View style={{ flex: 1, justifyContent: 'center' }}>
         <Column style={{ gap: 16 }}>
           <T heading bold size={28} center>No hay frases para repasar ahora</T>
-          <Button label="Volver" onPress={leave} />
+          <Button label="Volver" onPress={() => leave()} />
         </Column>
       </View>
     );
@@ -100,7 +104,7 @@ export default function Leccion() {
                 ? ` ${summary.weak} ${summary.weak === 1 ? 'frase te espera' : 'frases te esperan'} en Repaso.`
                 : ' Mañana las repasamos.'}
             </T>
-            <Button label="Continuar" onPress={leave} />
+            <Button label="Continuar" onPress={() => leave()} />
           </Column>
         </View>
       </View>
@@ -110,7 +114,7 @@ export default function Leccion() {
   return (
     <KeyboardAvoidingView behavior="padding" style={{ flex: 1, paddingTop: insets.top }}>
       <Column style={{ flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 8, paddingLeft: 10 }}>
-        <IconButton name="close" label="Salir de la lección" onPress={leave} />
+        <IconButton name="close" label="Salir de la lección" onPress={() => leave()} />
         <View
           accessibilityRole="progressbar"
           accessibilityValue={{ min: 0, max: exercises.length, now: step }}

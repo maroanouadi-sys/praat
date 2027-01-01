@@ -3,13 +3,14 @@ import type { ReactNode } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { leave } from '../../src/lib/nav';
 import type { Cls } from '../lib/parse';
 import { CLASSES } from '../data/classes';
 import { hush } from '../lib/speech';
 import { C } from '../lib/theme';
 import { Bob, Button, Column, Creature, IconButton, Stars, T } from './ui';
 
-export const goHome = () => { hush(); if (router.canGoBack()) router.back(); else router.replace('/'); };
+export const goHome = () => { hush(); leave(); };
 
 /** Pantalla de juego: salir, barra de progreso y contenido. */
 export function Frame({ at, of, color, children, id }: { at: number; of: number; color: string; children: ReactNode; id: string | number }) {

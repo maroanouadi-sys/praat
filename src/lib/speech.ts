@@ -76,7 +76,7 @@ type Handlers = {
 };
 
 /** Escucha una frase. Llama exactamente una vez a onDone o a onProblem, salvo si se cancela. */
-export function listen(target: string, h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; cancel: () => void } {
+export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; cancel: () => void } {
   const mod = recognizer;
   let settled = false;
   let latest: string[] = [];

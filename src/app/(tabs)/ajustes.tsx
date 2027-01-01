@@ -7,6 +7,7 @@ import { Button, Column, T, TextLink } from '../../components/ui';
 import { useProgress } from '../../lib/progress';
 import { canListen, loadVoice, say } from '../../lib/speech';
 import { exportCopy, importCopy } from '../../lib/storage';
+import { HEALTH_TEXT } from '../../lib/vault';
 import { C, F } from '../../lib/theme';
 
 const RATES = [
@@ -101,6 +102,7 @@ export default function Ajustes() {
 
         <View style={{ gap: 12 }}>
           <T heading bold size={20}>Copia de tu progreso</T>
+          <T color={progress.health === 'bien' ? C.ok : C.bad}>{HEALTH_TEXT[progress.health]}</T>
           <T>Guárdala antes de cambiar de móvil o de reinstalar la app. No contiene datos personales.</T>
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <Button tone="quiet" label="Guardar copia" style={{ flex: 1 }} onPress={() => {
@@ -118,7 +120,7 @@ export default function Ajustes() {
                 style={{ height: 110, borderWidth: 2, borderColor: C.line, borderRadius: 14, padding: 14, fontFamily: F.body, fontSize: 15, color: C.ink, textAlignVertical: 'top' }} />
               <Button label="Sustituir mi progreso por esta copia" disabled={!copy.trim()} onPress={() => {
                 const p = importCopy(copy);
-                if (!p) return setNote('Esa copia no es válida. Pega el texto completo, desde «PRAAT1».');
+                if (!p) return setNote(`Esa copia no es válida. Pega el texto completo, desde «${info.mark}» hasta el final.`);
                 progress.load(p);
                 setCopy(null);
                 setNote('Progreso recuperado.');

@@ -2,16 +2,21 @@ import { Rubik_400Regular } from '@expo-google-fonts/rubik/400Regular';
 import { Rubik_500Medium } from '@expo-google-fonts/rubik/500Medium';
 import { Rubik_700Bold } from '@expo-google-fonts/rubik/700Bold';
 import { useFonts } from 'expo-font';
-import { SplashScreen, Stack } from 'expo-router';
+import { SplashScreen, Stack, type ErrorBoundaryProps } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect } from 'react';
 import { AppState } from 'react-native';
 
+import { Guard } from '../../src/lib/guard';
+import { Oops } from '../components/Oops';
 import { SaveProvider } from '../lib/save';
 import { hush, loadVoice } from '../lib/speech';
 import { C } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync();
+
+/** Último recurso: si falla lo que envuelve a todas las pantallas. */
+export const ErrorBoundary = ({ retry }: ErrorBoundaryProps) => <Oops retry={retry} home={false} />;
 
 export default function RootLayout() {
   const [loaded, error] = useFonts({ Rubik_400Regular, Rubik_500Medium, Rubik_700Bold });
@@ -26,7 +31,7 @@ export default function RootLayout() {
   return (
     <SaveProvider>
       <StatusBar style="dark" />
-      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }} />
+      <Stack screenLayout={({ children }) => <Guard fallback={(retry) => <Oops retry={retry} />}>{children}</Guard>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }} />
     </SaveProvider>
   );
 }

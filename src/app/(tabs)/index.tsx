@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, View, useWindowDimensions } from 're
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chips } from '../../components/Chips';
+import { HEALTH_TEXT } from '../../lib/vault';
 import { House } from '../../components/House';
 import { Button, Column, T, TextLink } from '../../components/ui';
 import { COURSE } from '../../data/course';
@@ -28,7 +29,7 @@ const SKIES = {
 export default function Curso() {
   const insets = useSafeAreaInsets();
   const { width } = useWindowDimensions();
-  const { done, days, exams, intro, level, setLevel } = useProgress();
+  const { done, days, exams, intro, level, setLevel, health } = useProgress();
   const brain = useBrain();
   const units = COURSE.filter((u) => u.level === level);
   const lessons = units.flatMap((u) => u.lessons);
@@ -53,6 +54,7 @@ export default function Curso() {
                 <T color={sky.fg}>
                   {count} de {lessons.length} lecciones{run > 0 ? ` · ${run} ${run === 1 ? 'día seguido' : 'días seguidos'}` : ''}
                 </T>
+                {health !== 'bien' && <View accessibilityLiveRegion="polite" style={{ backgroundColor: C.paper, borderRadius: 18, padding: 18 }}><T>{HEALTH_TEXT[health]}</T></View>}
                 {welcome && (
                   <View style={{ backgroundColor: C.paper, borderRadius: 18, padding: 18, gap: 10 }}>
                     <T heading bold size={22}>{intro.length ? 'Sigue tu primer viaje' : `¿Nunca has visto el ${info.name}?`}</T>

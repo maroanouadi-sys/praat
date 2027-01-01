@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Button, Column, IconButton, T } from '../../components/ui';
 import { info } from '../../data/info';
 import { INTRO } from '../../data/intro';
+import { leave } from '../../lib/nav';
 import { useProgress } from '../../lib/progress';
 import { C } from '../../lib/theme';
 
@@ -15,11 +16,10 @@ export default function Intro() {
   const { intro } = useProgress();
   if (!INTRO.length) return <Redirect href="/" />;
   const next = INTRO.find((c) => !intro.includes(c.id));
-  const leave = () => (router.canGoBack() ? router.back() : router.replace('/'));
   return (
     <ScrollView style={{ backgroundColor: C.a0 }} contentContainerStyle={{ paddingTop: insets.top + 8, paddingBottom: insets.bottom + 32 }}>
       <Column style={{ gap: 14 }}>
-        <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={leave} /></View>
+        <View style={{ marginLeft: -10 }}><IconButton name="arrow-back" label="Volver" onPress={() => leave()} /></View>
         <T heading bold size={36}>Tu primer viaje al {info.name}</T>
         <T size={18}>{INTRO.length} paradas cortas para empezar desde cero. No hace falta saber nada, ni memorizar. Puedes bajarte cuando quieras.</T>
         <View style={{ backgroundColor: C.paper, borderRadius: 22, paddingVertical: 10, paddingHorizontal: 18 }}>

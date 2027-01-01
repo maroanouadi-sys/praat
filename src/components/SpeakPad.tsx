@@ -51,7 +51,7 @@ export function SpeakPad({ target, onResult, compact }: {
     setResult(null);
     setProblem(null);
     setPhase('oyendo');
-    session.current = listen(target, {
+    session.current = listen({
       onPartial: setPartial,
       onDone: (heard) => {
         const r = score(target, heard);

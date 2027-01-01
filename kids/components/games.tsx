@@ -1,5 +1,5 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Pressable, View } from 'react-native';
 
 import { CLASSES } from '../data/classes';
@@ -192,11 +192,20 @@ function Sort({ words, c, onDone }: Play & { onDone: Done }) {
     if (won) return;
     if (k !== w.c) { buzz(false); return setErrors(errors + 1); }
     buzz(true); speak(w.en); setWon(true);
-    setTimeout(() => {
+  };
+  const next = useRef(() => {});
+  useEffect(() => {
+    next.current = () => {
       if (at + 1 === items.length) return onDone(errors);
       setAt(at + 1); setWon(false);
-    }, 900);
-  };
+    };
+  });
+  // Si se sale de la pantalla antes, no debe seguir jugando solo.
+  useEffect(() => {
+    if (!won) return;
+    const t = setTimeout(() => next.current(), 900);
+    return () => clearTimeout(t);
+  }, [won]);
   return (
     <Task title="¿A qué casa va?" sub={`Lleva cada palabra con su amigo. ${at + 1} de ${items.length}`}>
       <Shake on={errors}>
