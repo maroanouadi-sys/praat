@@ -110,3 +110,19 @@ test('una frase que se manda callar antes de sonar no suena', async () => {
   await tick();
   assert.ok(!fake.calls.includes('say tres'));
 });
+
+test('si suena una frase con el micrófono abierto, se deja de escuchar: no puede oírse a sí misma', async () => {
+  reset();
+  const a = open();
+  await tick();
+  fake.emit('start');
+  say('goedemorgen');
+  await tick();
+  heard('goedemorgen', true);
+  assert.deepEqual(a.seen, ['mal sin-voz']);
+  assert.ok(fake.calls.indexOf('abort') < fake.calls.indexOf('say goedemorgen'));
+  const b = open();
+  await tick();
+  fake.emit('start'); heard('hallo', true);
+  assert.deepEqual(b.seen, ['ok hallo']);
+});

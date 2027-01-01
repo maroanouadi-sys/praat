@@ -134,6 +134,11 @@ test('300 cierres a mitad de guardado: queda lo último o lo anterior, nunca men
   }
 });
 
+test('una copia con solo la introducción hecha también vale', () => {
+  assert.deepEqual(importCopy(exportCopy({ ...restore(null), intro: ['i1'] }))?.intro, ['i1']);
+  assert.equal(importCopy(exportCopy(restore(null))), null);
+});
+
 test('con dos pestañas abiertas, lo que guarda una no borra lo de la otra', () => {
   const ears = new Set<(e: object) => void>();
   const g = globalThis as Record<string, unknown>;

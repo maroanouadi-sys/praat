@@ -3,7 +3,7 @@ import { read } from './read.ts';
 
 export const SOUNDS = parseSounds(`
 acento | acento | Dónde va la fuerza | Puede caer en cualquier sílaba y no se escribe. Por eso la app pone la tilde en la pronunciación. Si hay «ё», el acento está ahí. | вода = agua ; книга = libro ; хорошо = bien ; самолёт = avión
-о | о → a | La o que se vuelve a | La «о» solo suena o con acento. Sin él, suena a. | молоко = leche ; окно = ventana ; город = ciudad ; она = ella
+о | о → a | La o que se vuelve a | La «о» solo suena «o» si lleva el acento. Sin él, suena «a». | молоко = leche ; окно = ventana ; город = ciudad ; она = ella
 е | е / я | Vocales que se encogen | Sin acento, «е» y «я» suenan casi como una i. | сестра = hermana ; река = río ; язык = lengua ; девять = nueve
 ы | ы / и | Dos íes | «И» es la nuestra. «Ы» se hace con la lengua más atrás, como si dijeras u sin redondear los labios. | ты = tú ; мы = nosotros ; сыр = queso ; сын = hijo
 ж | ж / ш | Zumbido y silencio | «Ш» es «shhh». «Ж» es lo mismo con zumbido: la ll argentina de «lluvia». | жена = esposa ; нож = cuchillo ; школа = escuela ; каша = gachas

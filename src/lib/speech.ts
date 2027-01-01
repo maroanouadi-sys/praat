@@ -33,6 +33,8 @@ export async function loadVoice(): Promise<boolean> {
 }
 
 export function say(text: string, rate = 0.9) {
+  // Con el micrófono abierto se oiría a sí misma y daría la frase por buena.
+  closeMic?.();
   hush();
   const mine = ++turn;
   if (voice) return Speech.speak(text, { language: LANG, voice, rate });
@@ -51,6 +53,8 @@ export function say(text: string, rate = 0.9) {
 /** Cada frase nueva o silencio invalida la anterior, aunque aún no haya empezado a sonar. */
 let turn = 0;
 let stopCloud: (() => void) | undefined;
+/** Cierra la escucha en curso, si la hay. */
+let closeMic: (() => void) | undefined;
 
 export function hush() {
   turn++;
@@ -92,10 +96,16 @@ export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; 
   let latest: string[] = [];
   let subs: { remove: () => void }[] = [];
   let timer: ReturnType<typeof setTimeout> | undefined;
+  const close = () => {
+    if (settled) return;
+    settle(() => h.onProblem('sin-voz'));
+    abort();
+  };
 
   const settle = (fn?: () => void) => {
     if (settled) return;
     settled = true;
+    if (closeMic === close) closeMic = undefined;
     clearTimeout(timer);
     subs.forEach((s) => s.remove());
     subs = [];
@@ -112,6 +122,7 @@ export function listen(h: Handlers, maxMs = MAX_LISTEN_MS): { stop: () => void; 
     if (localOnly && !mod.supportsOnDeviceRecognition()) return settle(() => h.onProblem('sin-local'));
     hush();
 
+    closeMic = close;
     const echo = () => !started && Date.now() < echoUntil;
     subs = [
       mod.addListener('start', () => { started = true; }),

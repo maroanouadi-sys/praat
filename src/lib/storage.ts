@@ -74,5 +74,5 @@ export function importCopy(text: string): Progress | null {
   const raw = body.match(/^[^]*?"suma":"[0-9a-f]{8}"}/)?.[0].trim() ?? body.slice(0, body.lastIndexOf('}') + 1).trim();
   if (!['sano', 'antiguo'].includes(inspect(raw))) return null;
   const p = restore(raw);
-  return Object.keys(p.done).length || Object.keys(p.cards).length || p.days.length ? p : null;
+  return Object.keys(p.done).length || Object.keys(p.cards).length || Object.keys(p.exams).length || p.days.length || p.intro.length ? p : null;
 }
