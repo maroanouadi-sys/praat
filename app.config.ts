@@ -8,7 +8,7 @@ const APPS = {
   gb: { name: 'Talk', id: 'ingles', language: 'inglés', assets: './assets/gb', color: '#7CC4EE', version: '1.1.0', versionCode: 2 },
   pl: { name: 'Mów', id: 'polaco', language: 'polaco', assets: './assets/pl', color: '#FF93B4', version: '1.1.0', versionCode: 2 },
   ru: { name: 'Govori', id: 'ruso', language: 'ruso', assets: './assets/ru', color: '#8FE0C4', version: '1.1.0', versionCode: 2 },
-  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.1.0', versionCode: 3 },
+  en: { name: 'Palabros', id: 'palabros', language: 'inglés', assets: './assets/en', color: '#FFD23F', version: '1.1.1', versionCode: 4 },
 };
 const app = APPS[(process.env.APP_LANG || 'nl') as keyof typeof APPS];
 /** Sin tildes ni mayúsculas: «Mów» pasa a «mow». */
