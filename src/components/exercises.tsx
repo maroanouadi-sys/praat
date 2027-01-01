@@ -133,7 +133,7 @@ export function Order({ exercise, rate, onResult }: Common & { exercise: Of<'ord
       </View>
       {right === null && full && <Button tone="quiet" label="Comprobar" onPress={check} />}
       {right !== null && (
-        <View style={[s.tip, { backgroundColor: right ? C.okBg : C.badBg }]}>
+        <View accessibilityLiveRegion="polite" style={[s.tip, { backgroundColor: right ? C.okBg : C.badBg }]}>
           <T medium color={right ? C.ok : C.bad}>{right ? '¡Eso es!' : 'El orden correcto es:'}</T>
           <T medium size={19} lang="nl">{phrase.nl}</T>
         </View>

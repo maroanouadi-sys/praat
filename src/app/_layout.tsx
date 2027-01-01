@@ -16,6 +16,8 @@ import { C } from '../lib/theme';
 
 SplashScreen.preventAutoHideAsync();
 
+const SCREENS = ['leccion/[id]', 'verbo/[id]', 'examen/[nivel]', 'intro/index', 'intro/[id]', 'practica', 'nivel', 'tarjetas', 'conversar'];
+
 /** Último recurso: si falla lo que envuelve a todas las pantallas. */
 export const ErrorBoundary = ({ retry }: ErrorBoundaryProps) => <Oops retry={retry} home={false} />;
 
@@ -36,7 +38,10 @@ export default function RootLayout() {
   return (
     <ProgressProvider>
       <StatusBar style="dark" />
-      <Stack screenLayout={({ children }) => <Guard fallback={(retry) => <Oops retry={retry} />}>{children}</Guard>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }} />
+      <Stack screenLayout={({ children }) => <Guard fallback={(retry) => <Oops retry={retry} />}>{children}</Guard>} screenOptions={{ headerShown: false, contentStyle: { backgroundColor: C.paper } }}>
+        {/* Un doble toque en un botón no abre la misma pantalla dos veces. */}
+        {SCREENS.map((name) => <Stack.Screen key={name} name={name} dangerouslySingular />)}
+      </Stack>
     </ProgressProvider>
   );
 }

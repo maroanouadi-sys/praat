@@ -34,21 +34,26 @@ export function WordClasses({ kind, words, rate }: { kind: WordClass; words: (Wo
       <T color={C.soft}>{words.length} {words.length === 1 ? 'palabra' : 'palabras'}</T>
       <View>
         {words.slice(0, limit).map((w) => (
-          <Pressable key={`${w.nl}${w.es}`} accessibilityRole="button"
+          <View key={`${w.nl}${w.es}`} style={{ borderBottomWidth: 1, borderColor: C.line }}>
+          <Pressable accessibilityRole="button"
             accessibilityLabel={w.verbId ? `Ver el verbo ${w.nl}, ${w.es}` : `Escuchar: ${w.nl}, ${w.es}`}
             onPress={() => (w.verbId ? router.push(`/verbo/${w.verbId}`) : say(w.nl.replace(' … ', ', '), rate))}
-            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingVertical: 10, borderBottomWidth: 1, borderColor: C.line }}>
+            style={{ flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 52, paddingTop: 10, paddingBottom: w.example ? 0 : 10 }}>
             <Ionicons name={w.verbId ? 'chevron-forward' : 'volume-high'} size={20} color={C.delft} />
             <View style={{ flex: 1 }}>
               <T><T bold size={18} color={C.delft} lang="nl">{w.nl}</T>  {w.es}</T>
               <Read text={w.nl} />
-              {w.example && (
-                // El ejemplo se escucha aparte, tocándolo.
-                <T size={15} onPress={() => say(w.example!.nl, rate)}><T size={15} medium lang="nl">{w.example.nl}</T>: {w.example.es}</T>
-              )}
             </View>
             <T medium size={14} color={C.soft}>{w.level}</T>
           </Pressable>
+          {w.example && (
+            // El ejemplo se escucha aparte, tocándolo.
+            <Pressable accessibilityRole="button" accessibilityLabel={`Escuchar el ejemplo: ${w.example.nl}. ${w.example.es}`} onPress={() => say(w.example!.nl, rate)}
+              style={{ minHeight: 44, justifyContent: 'center', paddingLeft: 32, paddingBottom: 6 }}>
+              <T size={15}><T size={15} medium lang="nl">{w.example.nl}</T>: {w.example.es}</T>
+            </Pressable>
+          )}
+          </View>
         ))}
         {!words.length && <T style={{ paddingVertical: 20 }}>No he encontrado nada. Prueba con otra palabra o con otro nivel.</T>}
       </View>

@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Dialogue, Listen, Order, Recall, Repeat } from '../../components/exercises';
 import { House } from '../../components/House';
-import { Button, Column, IconButton, T, TextLink } from '../../components/ui';
+import { Button, Column, IconButton, T, TextLink, useSettled } from '../../components/ui';
 import { LESSONS, PHRASES } from '../../data/course';
 import { FRAMES } from '../../data/frames';
 import { buildDrill, buildLesson, buildReview, type Exercise } from '../../lib/exercises';
@@ -49,7 +49,9 @@ export default function Leccion() {
     setAnswered(true);
   };
 
+  const settled = useSettled(step);
   const next = () => {
+    if (!settled()) return;
     hush();
     if (step + 1 < exercises.length) {
       setStep(step + 1);
@@ -117,7 +119,7 @@ export default function Leccion() {
         <IconButton name="close" label="Salir de la lección" onPress={() => leave()} />
         <View
           accessibilityRole="progressbar"
-          accessibilityValue={{ min: 0, max: exercises.length, now: step }}
+          aria-valuemin={0} aria-valuemax={exercises.length} aria-valuenow={step}
           style={{ flex: 1, height: 10, borderRadius: 5, backgroundColor: C.mist, overflow: 'hidden' }}>
           <View style={{ height: 10, borderRadius: 5, backgroundColor: C.delft, width: `${((step + (answered ? 1 : 0)) / exercises.length) * 100}%` }} />
         </View>

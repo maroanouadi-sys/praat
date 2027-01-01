@@ -11,6 +11,7 @@ import { Button, T, TextLink } from './ui';
 export function WritePad({ target, onResult, onSpeak }: { target: string; onResult: (ok: boolean) => void; onSpeak?: () => void }) {
   const [text, setText] = useState('');
   const [result, setResult] = useState<Score | null>(null);
+  const [focused, setFocused] = useState(false);
 
   const check = () => {
     if (!text.trim()) return;
@@ -31,6 +32,8 @@ export function WritePad({ target, onResult, onSpeak }: { target: string; onResu
       <TextInput
         value={text}
         onChangeText={(t) => { setText(t); setResult(null); }}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         onSubmitEditing={check}
         submitBehavior="submit"
         returnKeyType="done"
@@ -41,7 +44,7 @@ export function WritePad({ target, onResult, onSpeak }: { target: string; onResu
         autoCapitalize="none"
         spellCheck={false}
         maxLength={200}
-        style={{ minHeight: 56, borderWidth: 2, borderColor: result ? verdict!.fg : C.line, borderRadius: 14, paddingHorizontal: 16, fontFamily: F.body, fontSize: 18, color: C.ink, outlineWidth: 0 }}
+        style={{ minHeight: 56, borderWidth: 2, borderColor: result ? verdict!.fg : focused ? C.delft : C.line, borderRadius: 14, paddingHorizontal: 16, fontFamily: F.body, fontSize: 18, color: C.ink, outlineWidth: 0, outlineStyle: 'solid' }}
       />
       {!result && <Button tone="quiet" label="Comprobar" onPress={check} disabled={!text.trim()} />}
       {verdict && result && (

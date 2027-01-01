@@ -1,7 +1,7 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
 import { router } from 'expo-router';
 import { memo, useState } from 'react';
-import { Pressable, ScrollView, TextInput, View } from 'react-native';
+import { KeyboardAvoidingView, Pressable, ScrollView, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Chips } from '../../components/Chips';
@@ -52,6 +52,7 @@ export default function Verbos() {
   const target = shown === 'todos' ? level : shown;
 
   return (
+    <KeyboardAvoidingView behavior="padding" style={{ flex: 1 }}>
     <ScrollView keyboardShouldPersistTaps="handled" contentContainerStyle={{ paddingBottom: 32 }}>
       <View style={{ backgroundColor: C.head, paddingTop: insets.top + 20, paddingBottom: 22 }}>
         <Column style={{ gap: 14 }}>
@@ -112,15 +113,17 @@ export default function Verbos() {
         )}
       </Column>
     </ScrollView>
+    </KeyboardAvoidingView>
   );
 }
 
 function Search({ value, onChange, label, hint }: { value: string; onChange: (t: string) => void; label: string; hint: string }) {
+  const [focused, setFocused] = useState(false);
   return (
-    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 2, borderColor: C.line, borderRadius: 14, paddingHorizontal: 14 }}>
+    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10, borderWidth: 2, borderColor: focused ? C.delft : C.line, borderRadius: 14, paddingHorizontal: 14 }}>
       <Ionicons name="search" size={20} color={C.soft} />
-      <TextInput value={value} onChangeText={onChange} placeholder={hint} placeholderTextColor={C.soft} accessibilityLabel={label}
-        autoCapitalize="none" autoCorrect={false} maxLength={40} style={{ flex: 1, minHeight: 50, fontFamily: F.body, fontSize: 17, color: C.ink, outlineWidth: 0 }} />
+      <TextInput value={value} onChangeText={onChange} onFocus={() => setFocused(true)} onBlur={() => setFocused(false)} placeholder={hint} placeholderTextColor={C.soft} accessibilityLabel={label}
+        autoCapitalize="none" autoCorrect={false} maxLength={40} style={{ flex: 1, minWidth: 0, minHeight: 50, fontFamily: F.body, fontSize: 17, color: C.ink, outlineWidth: 0, outlineStyle: 'solid' }} />
     </View>
   );
 }
@@ -130,7 +133,7 @@ const VerbRow = memo(function VerbRow({ v }: { v: Verb }) {
     <Pressable accessibilityRole="button" accessibilityLabel={`${nameOf(v)}, ${v.es}, ${KIND[v.kind]}`} onPress={() => router.push(`/verbo/${v.id}`)}
           style={{ paddingVertical: 12, borderBottomWidth: 1, borderColor: C.line, flexDirection: 'row', alignItems: 'center', gap: 10 }}>
           <View style={{ flex: 1 }}>
-        <T><T bold size={18} lang="nl">{nameOf(v)}</T>  {v.es}</T>
+        <T><T bold size={nameOf(v).length > 12 ? 16 : 18} lang="nl">{nameOf(v)}</T>  {v.es}</T>
         <T size={15} color={C.soft} lang="nl">{chief(v)}</T>
           </View>
           <View style={{ borderRadius: 8, paddingHorizontal: 9, paddingVertical: 4, backgroundColor: v.kind === 'regular' ? C.okBg : C.almostBg }}>
