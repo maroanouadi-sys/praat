@@ -113,6 +113,44 @@ test('con muchos guardados seguidos queda el último', async () => {
   assert.equal((await m.open().load()).data.spoken, 50);
 });
 
+test('300 cierres a mitad de guardado: queda lo último o lo anterior, nunca menos', async () => {
+  const d = dice(21);
+  for (let n = 0; n < 300; n++) {
+    const disk = new Map<string, string>();
+    let left = 1 + d(9);
+    // La escritura en la que se cierra la app puede no llegar, quedar a medias o entrar entera; después ya no se escribe nada.
+    const store: Store = {
+      getItem: async (k) => disk.get(k) ?? null,
+      setItem: async (k, v) => { if (left <= 0) return new Promise(() => {}); if (--left === 0) { const cut = d(3); if (cut) disk.set(k, cut === 1 ? v.slice(0, d(v.length)) : v); } else disk.set(k, v); },
+    };
+    const v = openVault(store, 'p', restore, 0);
+    const before = left;
+    for (let i = 1; i <= 5; i++) { v.save({ ...P, spoken: i }); await new Promise((r) => setImmediate(r)); }
+    left = 99;
+    const got = await openVault(store, 'p', restore, 0).load();
+    const sure = Math.floor((before - 1) / 2);
+    assert.ok(got.data.spoken >= sure && got.data.spoken <= sure + 1, `${before}: ${got.data.spoken}`);
+    if (got.data.spoken) assert.deepEqual(got.data.done, P.done);
+  }
+});
+
+test('con dos pestañas abiertas, lo que guarda una no borra lo de la otra', () => {
+  const ears = new Set<(e: object) => void>();
+  const g = globalThis as Record<string, unknown>;
+  g.addEventListener = (_: string, f: (e: object) => void) => ears.add(f);
+  g.removeEventListener = (_: string, f: (e: object) => void) => ears.delete(f);
+  const seen: Progress[] = [];
+  const off = phone().open().onOther((p) => seen.push(p));
+  const say = (key: string | null, newValue: string | null) => ears.forEach((f) => f({ key, newValue }));
+  say('p', seal(P));
+  for (const [k, v] of [['otra', seal(P)], ['p.copia', seal(P)], ['p', null], [null, null], ['p', '{roto'], ['p', '{}']] as const) say(k, v);
+  assert.deepEqual(seen, [P]);
+  off();
+  assert.equal(ears.size, 0);
+  delete g.addEventListener;
+  delete g.removeEventListener;
+});
+
 test('un reloj que estuvo mal no esconde frases para siempre ni inventa días', () => {
   const now = Date.UTC(2027, 0, 1);
   const r = restore('{"cards":{"u1l1-0":{"box":1,"due":9e14}},"days":["2031-01-01","2026-02-31","2026-12-31","2026-12-31","2026-99-99"]}', now);
@@ -123,6 +161,7 @@ test('un reloj que estuvo mal no esconde frases para siempre ni inventa días', 
 test('una copia pegada a medias o cambiada se rechaza; con texto detrás, vale', () => {
   const copy = exportCopy(P);
   assert.deepEqual(importCopy(`${copy}\nEnviado desde mi móvil`)?.done, P.done);
+  for (const after of [' {gracias}', ' :}', `\n${copy}`]) assert.deepEqual(importCopy(copy + after)?.done, P.done, after);
   assert.deepEqual(importCopy(copy.replace(/,"suma":"\w+"/, ''))?.done, P.done);
   assert.equal(importCopy(copy.slice(0, -30)), null);
   assert.equal(importCopy(copy.replace('0.75', '0.95')), null);

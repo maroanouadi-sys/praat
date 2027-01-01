@@ -11,9 +11,12 @@ export function spanish(inf: string, forms?: string): Spanish {
   const base = se ? verb.slice(0, -2) : verb;
   const root = base.slice(0, -2);
   const ar = base.endsWith('ar');
+  // La letra cambia para que el sonido no cambie: pegar → pegué, rezar → recé, averiguar → averigüé; coger → cojo, vencer → venzo.
+  const before = ar ? root.replace(/gu$/, 'gü').replace(/g$/, 'gu').replace(/c$/, 'qu').replace(/z$/, 'c') : root;
+  const first = ar ? root : root.replace(/g$/, 'j').replace(/gu$/, 'g').replace(/([^aeiou])c$/, '$1z');
   const regular = ar
-    ? [`${root}o`, `${root}é`, `${root}aba`, `${root}ado`, `${base}é`]
-    : [`${root}o`, `${root}í`, `${root}ía`, `${root}ido`, `${base}é`];
+    ? [`${root}o`, `${before}é`, `${root}aba`, `${root}ado`, `${base}é`]
+    : [`${first}o`, `${root}í`, `${root}ía`, `${root}ido`, `${base}é`];
   // «~» marca cambios solo de ortografía (busqué), que no hacen irregular al verbo.
   const spelling = forms?.startsWith('~');
   const given = forms?.replace('~', '').split(',') ?? [];

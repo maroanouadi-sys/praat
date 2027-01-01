@@ -19,7 +19,8 @@ export function shuffle<T>(items: T[], rng: Rng = Math.random): T[] {
   return a;
 }
 
-const words = (p: Phrase) => p.nl.replace(/[?!,.]/g, '').split(' ');
+/** Sin signos: una raya o unos puntos suspensivos sueltos no son una ficha. */
+const words = (p: Phrase) => p.nl.replace(/[?!,.]/g, '').split(' ').filter((w) => /[\p{L}\d]/u.test(w));
 
 function listen(phrase: Phrase, pool: Phrase[], rng: Rng): Exercise {
   const others = shuffle(pool.filter((p) => p.es !== phrase.es), rng).slice(0, 2);
@@ -59,9 +60,12 @@ export function buildReview(due: Phrase[]): Exercise[] {
   return due.slice(0, 12).map((phrase) => ({ kind: 'recordar', phrase }));
 }
 
+/** «A el» y «de el» se juntan delante del artículo; «él» y los nombres propios («de El Cairo») no cambian. */
+export const contract = (es: string) => es.replace(/(?<!\p{L})(a|de) el(?!\p{L})/giu, (all, w: string) => (all.endsWith('el') ? w + 'l' : all));
+
 const fill = (frame: Frame, i: number): Phrase => {
   const [nl, es] = frame.slots[i];
-  return { id: `${frame.id}-${i}`, nl: frame.nl.replace('{x}', nl), es: frame.es.replace('{x}', es), pron: '', tip: frame.tip };
+  return { id: `${frame.id}-${i}`, nl: frame.nl.replace('{x}', nl), es: contract(frame.es.replace('{x}', es)), pron: '', tip: frame.tip };
 };
 
 /** Frases por bloques: se oye un modelo y se construyen otras tres cambiando la pieza. */

@@ -38,49 +38,73 @@ export function distance(a: string, b: string): number {
 
 const similarity = (a: string, b: string) => 1 - distance(a, b) / Math.max(a.length, b.length, 1);
 
+/** Lo que da la vuelta a la frase. Sin esa palabra se entiende lo contrario, por bien que suene el resto. */
+const NOT = {
+  nl: /^(niet|geen|nooit)$/, de: /^(nicht|nie|kein(e[nmrs]?)?)$/, pt: /^(nao|nunca)$/, pl: /^(nie|nigdy)$/, ru: /^(не|нет|никогда|ni|nit)$/,
+  en: /^(not|never|cannot|(ai|ca|could|did|do|does|had|has|have|is|are|must|need|should|was|were|wo|would)nt)$/,
+}[info.base] ?? /^$/;
+/** Casi iguales a una negación, pero dicen lo contrario: «een» y «geen», «can» y «can't». */
+const YES = { nl: /^een$/, de: /^eine?[nmrs]?$/, en: /^(can|could|did|do|does|had|has|have|is|are|must|need|should|was|were|would)$/ }[info.base] ?? /^$/;
+
 function scoreOne(target: string, heard: string): Score {
   const shown = target.split(/\s+/).filter(Boolean);
-  const want = shown.map((s) => normalize(s).join(''));
+  const plain = shown.map((s) => normalize(s).join(''));
+  // Los puntos suspensivos y las rayas no se dicen.
+  const at = plain.flatMap((w, i) => (w ? [i] : []));
+  const want = at.map((i) => plain[i]);
   const got = normalize(heard);
   const n = want.length;
   const m = got.length;
 
-  // El neerlandés y el alemán unen palabras y los reconocedores las separan («goede morgen»):
-  // si junto suena casi igual, vale.
-  if (m !== n) {
-    const joined = similarity(want.join(''), got.join(''));
-    if (joined >= 0.9) return { value: joined, words: shown.map((word) => ({ word, state: 'bien' })) };
-  }
-
   // Alineación que maximiza el parecido conservando el orden de las palabras.
-  const best = Array.from({ length: n + 1 }, () => new Array<number>(m + 1).fill(0));
-  for (let i = 1; i <= n; i++) {
-    for (let j = 1; j <= m; j++) {
-      best[i][j] = Math.max(best[i - 1][j], best[i][j - 1], best[i - 1][j - 1] + credit(want[i - 1], got[j - 1]));
+  // Los reconocedores separan palabras unidas («goede morgen») y al revés: por eso un paso puede juntar hasta tres.
+  type Step = { score: number; i: number; j: number; credit: number };
+  const best: Step[][] = Array.from({ length: n + 1 }, () => Array.from({ length: m + 1 }, () => ({ score: 0, i: 0, j: 0, credit: 0 })));
+  for (let i = 0; i <= n; i++) {
+    for (let j = 0; j <= m; j++) {
+      const from = (di: number, dj: number, c: number): Step => ({ score: best[i - di][j - dj].score + c * di, i: di, j: dj, credit: c });
+      const steps = [
+        ...(i ? [from(1, 0, 0)] : []),
+        ...(j ? [from(0, 1, 0)] : []),
+        ...(i && j ? [from(1, 1, credit(want[i - 1], got[j - 1]))] : []),
+        ...JOINS.filter(([di, dj]) => di <= i && dj <= j).map(([di, dj]) => {
+          const [a, b] = [want.slice(i - di, i), got.slice(j - dj, j)];
+          const gap = distance(a.join(''), b.join(''));
+          // Si falta tanto como mide la palabra más corta, no está pegada: no se ha dicho.
+          const close = gap < Math.min(...[...a, ...b].map((x) => x.length));
+          const s = 1 - gap / Math.max(a.join('').length, b.join('').length);
+          // Una palabra partida admite una letra mal oída. Dos pegadas, menos: «der Mieter» no es «Vermieter».
+          return from(di, dj, close && (s >= 0.9 || (di === 1 && gap === 1)) ? s : 0);
+        }),
+      ];
+      if (steps.length) best[i][j] = steps.reduce((a, b) => (b.score > a.score ? b : a));
     }
   }
   const match = new Array<number>(n).fill(0);
-  for (let i = n, j = m; i > 0 && j > 0; ) {
-    if (best[i][j] === best[i - 1][j]) i--;
-    else if (best[i][j] === best[i][j - 1]) j--;
-    else {
-      match[i - 1] = credit(want[i - 1], got[j - 1]);
-      i--;
-      j--;
-    }
+  let extra = m - n;
+  let opposite = false;
+  for (let i = n, j = m; i > 0 || j > 0; ) {
+    const step = best[i][j];
+    const [w, g] = [want[i - 1] ?? '', got[j - 1] ?? ''];
+    if (step.credit) {
+      for (let k = 1; k <= step.i; k++) match[i - k] = step.credit;
+      extra -= step.j - step.i;
+      if (step.i === 1 && step.j === 1 && ((NOT.test(w) && YES.test(g)) || (YES.test(w) && NOT.test(g)))) opposite = true;
+    } else if ((step.i && NOT.test(w)) || (step.j && NOT.test(g))) opposite = true;
+    i -= step.i;
+    j -= step.j;
   }
 
   const letters = want.reduce((sum, w) => sum + w.length, 0) || 1;
   const hit = want.reduce((sum, w, i) => sum + w.length * match[i], 0) / letters;
-  const extra = Math.max(0, m - n) * 0.05;
-  return {
-    value: Math.max(0, hit - extra),
-    words: shown.map((word, i) => ({
-      word,
-      state: match[i] >= 0.85 ? 'bien' : match[i] > 0 ? 'casi' : 'falta',
-    })),
-  };
+  const value = Math.max(0, hit - Math.max(0, extra) * 0.05);
+  const words = shown.map((word): WordResult => ({ word, state: 'bien' }));
+  at.forEach((i, k) => { words[i].state = match[k] >= 0.85 ? 'bien' : match[k] > 0 ? 'casi' : 'falta'; });
+  return { value: opposite ? Math.min(value, PASS - 0.01) : value, words };
 }
+
+/** Cuántas palabras del original y de lo oído se pueden leer como una sola. */
+const JOINS = [[1, 2], [2, 1], [1, 3], [3, 1]];
 
 /** Un parecido por debajo de la mitad es otra palabra, no un intento. */
 function credit(a: string, b: string): number {

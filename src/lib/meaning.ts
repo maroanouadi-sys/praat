@@ -8,14 +8,14 @@ export const isThing = (v: Verb) => info.things.includes(v.inf);
 
 /** Familias irregulares: valen también para sus compuestos (mantener, proponer). Presente: él, nosotros. */
 const PRES: Record<string, [string, string]> = {
-  ser: ['es', 'somos'], ir: ['va', 'vamos'], dar: ['da', 'damos'], ver: ['ve', 'vemos'], estar: ['está', 'estamos'], 'oír': ['oye', 'oímos'], haber: ['ha', 'hemos'],
+  ser: ['es', 'somos'], ir: ['va', 'vamos'], dar: ['da', 'damos'], ver: ['ve', 'vemos'], estar: ['está', 'estamos'], 'oír': ['oye', 'oímos'], haber: ['ha', 'hemos'], prever: ['prevé', 'prevemos'],
 };
 const PRES_FAMILY: [RegExp, string][] = [
   [/tener$/, 'tiene'], [/venir$/, 'viene'], [/decir$/, 'dice'], [/(hacer|poner|traer|caer|valer|salir|saber|caber)$/, ''], [/(cer|cir)$/, ''],
 ];
 /** Indefinido irregular: él y nosotros. El resto sale por reglas. */
 const PRET: Record<string, [string, string]> = {
-  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], 'reír': ['rio', 'reímos'], 'sonreír': ['sonrió', 'sonreímos'], 'freír': ['frió', 'freímos'],
+  ser: ['fue', 'fuimos'], ir: ['fue', 'fuimos'], dar: ['dio', 'dimos'], ver: ['vio', 'vimos'], 'reír': ['rio', 'reímos'], 'sonreír': ['sonrió', 'sonreímos'], 'freír': ['frio', 'freímos'], criar: ['crio', 'criamos'], guiar: ['guio', 'guiamos'],
 };
 const WHO = ['yo', 'él', 'nosotros'];
 const SELF = ['me', 'se', 'nos'];
@@ -35,14 +35,14 @@ export function meaning(v: Verb, past: boolean, person: Person): string[] {
   const inf = self ? first.slice(0, -2) : first;
   const root = inf.slice(0, -2);
   const end = inf.slice(-2).replace('í', 'i');
-  // «Estamos sentados», en plural.
-  const rest = tail.length ? ` ${tail.join(' ')}`.replace(/ado$/, person === 2 ? 'ados' : 'ado') : '';
+  // «Estamos sentados», en plural; pero «tenemos cuidado» y «damos por sentado».
+  const rest = tail.length ? ` ${tail.join(' ')}`.replace(/ado$/, inf === 'estar' && person === 2 ? 'ados' : 'ado') : '';
   const verbOf = (f: string) => f.replace(/^me /, '').split(' ')[0];
 
   const pres = () => {
     if (person === 0) return verbOf(s.pres);
     if (PRES[inf]) return PRES[inf][person - 1];
-    if (person === 2) return root + { ar: 'amos', er: 'emos', ir: 'imos' }[end];
+    if (person === 2) return root + { ar: 'amos', er: 'emos', ir: /[aeo]$/.test(root) ? 'ímos' : 'imos' }[end];
     const family = PRES_FAMILY.find(([r]) => r.test(inf));
     // «Convenzo» y «conozco» pierden su letra; «cuezo» y «tuerzo» conservan el cambio de vocal.
     if (family && !/^(coc|torc|retorc)/.test(inf)) return family[1] ? inf.replace(family[0], family[1]) : `${root}e`;
@@ -63,7 +63,7 @@ export function meaning(v: Verb, past: boolean, person: Person): string[] {
     // Ya viene en tercera persona: hizo viento, estuvo vigente.
     if (person === 1 && /[aeiou][^aeiou]+o$/.test(f)) return f;
     // Fuertes: puse → puso, hice → hizo, traje → trajo.
-    if (/[^é]e$/.test(f)) return person === 1 ? `${f.slice(0, -1).replace(/^(.*)hic$/, '$1hiz')}o` : `${f.slice(0, -1)}imos`;
+    if (/[^é]e$/.test(f)) return person === 1 ? `${f.slice(0, -1).replace(/([hf])ic$/, '$1iz')}o` : `${f.slice(0, -1)}imos`;
     if (person === 2) return root + (end === 'ar' ? 'amos' : /[aeo]$/.test(root) ? 'ímos' : 'imos');
     if (end === 'ar') return `${root}ó`;
     if (/[aeou]$/.test(root) && !/[gq]u$/.test(root)) return `${root}yó`;

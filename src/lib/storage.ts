@@ -70,7 +70,8 @@ export function importCopy(text: string): Progress | null {
   const at = text.indexOf(MARK);
   if (at < 0 || text.length > 500_000) return null;
   // Al pegarla puede venir con texto detrás. Si falta un trozo o se ha cambiado algo, la huella no coincide.
-  const raw = text.slice(at + MARK.length, text.lastIndexOf('}') + 1).trim();
+  const body = text.slice(at + MARK.length);
+  const raw = body.match(/^[^]*?"suma":"[0-9a-f]{8}"}/)?.[0].trim() ?? body.slice(0, body.lastIndexOf('}') + 1).trim();
   if (!['sano', 'antiguo'].includes(inspect(raw))) return null;
   const p = restore(raw);
   return Object.keys(p.done).length || Object.keys(p.cards).length || p.days.length ? p : null;

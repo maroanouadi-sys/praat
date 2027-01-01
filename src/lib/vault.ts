@@ -110,5 +110,14 @@ export function openVault<T extends object>(store: Store, key: string, restore: 
     return { data: restore(null), health: main.state === 'roto' || copy.state === 'roto' ? 'perdido' : 'bien' };
   };
 
-  return { load, save, onHealth: (f: (h: Health) => void) => { tell = f; } };
+  /** En la web puede haber dos pestañas abiertas: lo que guarda la otra se recoge aquí, o el próximo guardado lo borraría. */
+  const onOther = (f: (data: T) => void) => {
+    const hear = (e: { key: string | null; newValue: string | null }) => {
+      if (e.key === key && inspect(e.newValue) === 'sano') f(restore(e.newValue));
+    };
+    globalThis.addEventListener?.('storage', hear);
+    return () => globalThis.removeEventListener?.('storage', hear);
+  };
+
+  return { load, save, onOther, onHealth: (f: (h: Health) => void) => { tell = f; } };
 }
