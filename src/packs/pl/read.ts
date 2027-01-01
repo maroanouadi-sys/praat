@@ -2,7 +2,7 @@
 const TILDE: Record<string, string> = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú', y: 'ý' };
 const VOWEL = 'aeiouyąęó';
 /** Cultismos con el acento una sílaba antes de lo normal. */
-const EARLY = /^(ryzyk[aoiu]|ryzykiem|muzyk[aięą]|polityk[aięą]|matematyk[aięą]|gramatyk[aięą]|fizyk[aięą]|klinik[aięą]|uniwersytet|logik[aięą]|publik[aięą]|okolic[ayęą]$|.*(liśmy|łyśmy|liście|łyście))$/;
+const EARLY = /^(ryzyk[aoiu]|ryzykiem|muzyk[aięą]|polityk[aięą]|matematyk[aięą]|gramatyk[aięą]|fizyk[aięą]|klinik[aięą]|uniwersytet|logik[aięą]|publik[aięą]|.*(liśmy|łyśmy|liście|łyście))$/;
 const WOULD = /^(.*ł[aoy]?|.*li|gdy|że|a|jak|o)(byśmy|byście|bym|byś|by)$/;
 const SOFT: Record<string, string> = { s: 'sh', c: 'ch', z: 'zh', n: 'ñ', dz: 'dzh' };
 const HARD: Record<string, string> = { szcz: 'shch', sz: 'sh', cz: 'ch', ch: 'j', h: 'j', rz: 'zh', 'ż': 'zh', 'ź': 'zh', 'ś': 'sh', 'ć': 'ch', 'ń': 'ñ', 'dź': 'dzh', 'dż': 'dzh', dz: 'dz', c: 'ts', w: 'v', 'ł': 'u' };

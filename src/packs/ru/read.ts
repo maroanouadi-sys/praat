@@ -2,6 +2,8 @@ import { PAIRS, STRESS } from './stress.ts';
 
 /** Pronunciación aproximada para hispanohablantes. El acento sale de una lista: en ruso no se puede deducir. */
 const ODD: Record<string, string> = {
+  // Presente de узнавать y futuro de узнать: se escriben igual y solo cambia el acento.
+  'узнаю': 'uznayú / uznáyu', 'узнают': 'uznayút / uznáyut',
   'что': 'shto', 'чтобы': 'shtóby', 'конечно': 'kaniéshna', 'здравствуйте': 'zdrástvuitie', 'здравствуй': 'zdrástvui', 'пожалуйста': 'pazhálusta', 'солнце': 'sóntse',
   'сегодня': 'sivódnia', 'его': 'yivó', 'него': 'nivó', 'ничего': 'nichivó', 'сейчас': 'sichás', 'скучно': 'skúshna', 'чего': 'chivó', 'праздник': 'práznik', 'поздно': 'pózna', 'сердце': 'siértse', 'счастье': 'shshástye', 'счастлив': 'shshásliv', 'нарочно': 'naróshna', 'кого': 'kavó', 'того': 'tavó', 'мужчина': 'mushshína', 'женщина': 'zhénshshina', 'лёгкий': 'lióijki', 'мягкий': 'miájki', 'много': 'mnóga', 'немного': 'nimnóga', 'строго': 'stróga', 'дорого': 'dóraga', 'чувствую': 'chústvuyu', 'чувствовать': 'chústvavat',
 };
