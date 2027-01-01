@@ -13,5 +13,5 @@ sh-ch|sh y ch|Silencio y chocolate|«Sh» es pedir silencio; «ch», nuestra ch.
 j-y|j, g suave / y|Ni jota ni y|La j empieza con un golpe de d: «dy». La y es una i rápida. Yes y jazz no empiezan igual.|job = empleo = dyob ; yes = sí = iés ; orange = naranja = órindch ; year = año = íer
 r|r|Sin vibrar|La lengua se curva hacia atrás y no toca nada. En inglés británico, la r al final no se pronuncia.|red = rojo = red ; right = derecha = ráit ; car = coche = kaa ; water = agua = uóta
 mudas|kn, wr, mb, gh, l|Letras que no suenan|La ortografía engaña: aprende cada palabra oyéndola, no leyéndola.|know = saber = nóu ; write = escribir = ráit ; lamb = cordero = lam ; night = noche = náit ; walk = caminar = uók
-ed|-ed|El pasado, de tres formas|Suena «t» tras p, k, s, sh y ch; «d» en casi todo lo demás. Solo se oye «id» si el verbo acaba en t o d.|worked = trabajó = uérkt ; lived = vivió = livd ; wanted = quiso = uóntid ; stopped = paró = stopt
+ed|-ed|El pasado, de tres formas|Suena «t» tras p, k, f, s, sh y ch; «d» en casi todo lo demás. Solo se oye «id» si el verbo acaba en t o d.|worked = trabajó = uérkt ; lived = vivió = livd ; wanted = quiso = uóntid ; stopped = paró = stopt
 `);

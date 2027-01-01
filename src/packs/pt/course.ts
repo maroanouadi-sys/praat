@@ -180,7 +180,7 @@ Deito-me cedo | Me acuesto temprano | déitume sédu | «Deitar-se» es acostars
 Tenho uma consulta às dez | Tengo cita a las diez | táñu úma consúlta àsh désh | Cita médica: consulta. En una oficina: marcação.
 Doem-me as costas | Me duele la espalda | dóẽime ash cóshtash | «As costas», siempre en plural, así que el verbo también.
 Estou com febre desde ontem | Tengo fiebre desde ayer | shtou cõ fébr désde õtẽi | «Estar com» para fiebre, hambre, sueño o frío.
-Sou alérgico a frutos secos | Soy alérgico a los frutos secos | sou alérgicu | Igual que en español.
+Sou alérgico a frutos secos | Soy alérgico a los frutos secos | sou aléryicu | Igual que en español.
 Quantas vezes por dia tomo isto? | ¿Cuántas veces al día tomo esto? | cuántash vézesh pur día | «Vez» es vez; el plural, «vezes».
 Preciso de uma baixa médica | Necesito una baja médica | presízu de úma báisha | «Estar de baixa»: estar de baja.
 > En la consulta.
@@ -455,7 +455,7 @@ Queria uma água, se faz favor | Quería un agua, por favor | kería úma ágüa
 Queres comer alguma coisa? | ¿Quieres comer algo? | kérsh kumér algúma kóiza | «Alguma coisa» es algo.
 Aceito, obrigado | Sí, gracias | asáitu obrigádu | «Lo acepto». Un «obrigado» solo puede sonar a no.
 Não quero mais, obrigado | No quiero más, gracias | nãu kéru máish obrigádu
-Está muito bom | Está muy bueno | shtá múitu bõ
+Está muito bom | Está muy bueno | shtá mũitu bõ
 > Estás en casa de una amiga.
 < Tens fome? | ¿Tienes hambre?
 - Sim, tenho fome | Sí, tengo hambre
@@ -470,7 +470,7 @@ A mala é azul | El bolso es azul | a mála é azúl | «Mala» es bolso o malet
 Tem mais pequeno? | ¿Lo tiene más pequeño? | tãi máish pekénu | En Portugal se dice «mais pequeno», no «menor».
 De que cor gostas? | ¿Qué color te gusta? | de ke kór góshtash | «Gostar» siempre con «de».
 Preto ou branco? | ¿Negro o blanco? | prétu o bránku | Negro es «preto».
-É muito giro | Es muy bonito | é múitu yíru | «Giro» es la palabra estrella en Portugal.
+É muito giro | Es muy bonito | é mũitu yíru | «Giro» es la palabra estrella en Portugal.
 > En una tienda de bolsos.
 < Esta mala é nova. | Este bolso es nuevo.
 - É gira, mas é grande demais | Es bonita, pero es demasiado grande
@@ -524,9 +524,9 @@ Como é que ele é? | ¿Cómo es él? | kómu é ke el é | «É que» no signif
 Ela tem o cabelo comprido | Tiene el pelo largo | éla tãi u kabélu kumprídu | Falso amigo: «comprido» es largo; «largo», ancho.
 Ele é alto e magro | Es alto y delgado | el é áltu i mágru
 Ela usa óculos | Lleva gafas | éla úza ókulush | «Óculos» son gafas; un «copo» es un vaso.
-O meu chefe é muito simpático | Mi jefe es muy simpático | u méu shéf é múitu simpátiku
+O meu chefe é muito simpático | Mi jefe es muy simpático | u méu shéf é mũitu simpátiku
 Ela é mais nova do que eu | Es más joven que yo | éla é máish nóva du ke éu | De personas: «mais novo» es más joven.
-Ele ri-se muito | Se ríe mucho | el rí-se múitu
+Ele ri-se muito | Se ríe mucho | el rí-se mũitu
 > Buscas a un amigo en una fiesta.
 < Como é que ele é? | ¿Cómo es él?
 - Ele é alto e magro | Es alto y delgado
@@ -537,7 +537,7 @@ Ele ri-se muito | Se ríe mucho | el rí-se múitu
 Gosto de jogar à bola | Me gusta jugar al fútbol | góshtu de yugár a bóla | «Jogar» para deportes y juegos.
 Sabes nadar? | ¿Sabes nadar? | sábsh nadár
 Prefiro ouvir música | Prefiero escuchar música | prefíru ouvír múzika | «Ouvir» es oír y escuchar.
-O que mais gosto é de estar na rua | Lo que más me gusta es estar en la calle | u ke máish góshtu é de shtár na rrúa
+Do que mais gosto é de estar na rua | Lo que más me gusta es estar en la calle | du ke máish góshtu é de shtár na rrúa
 Duas vezes por semana | Dos veces por semana | dúash vézish pur semána
 Tocas algum instrumento? | ¿Tocas algún instrumento? | tókash algúm instruméntu | «Tocar» solo es para la música.
 Apetece-te ir ao cinema? | ¿Te apetece ir al cine? | apetés-te ir áu sinéma
@@ -555,7 +555,7 @@ Senta-te aqui | Siéntate aquí | sénta-t akí
 Posso ajudar? | ¿Puedo ayudar? | pósu ayudár
 Estava tudo ótimo | Estaba todo buenísimo | shtáva túdu ótimu
 Tenho de ir embora | Tengo que irme | tãñu de ir embóra | Obligación: ter de.
-Obrigada pelo convite | Gracias por la invitación | obrigáda pélu kombít | «Pelo» es por + o.
+Obrigada pelo convite | Gracias por la invitación | obrigáda pélu kõvít | «Pelo» es por + o.
 > Llegas a cenar a casa de unos amigos.
 < Olá! Entra, fica à vontade. | ¡Hola! Pasa, como en tu casa.
 - Isto é para ti | Esto es para ti
@@ -610,7 +610,7 @@ Próxima paragem: Câmara Municipal | Próxima parada: ayuntamiento | prósima p
 < Da linha quatro. | De la vía cuatro.
 == u15 | A2 | Vida social
 # Un cumpleaños | Felicitar y charlar en una fiesta
-Muitos parabéns! | ¡Muchas felicidades! | múitush parabãish | «Parabéns» también felicita por un logro.
+Muitos parabéns! | ¡Muchas felicidades! | mũitush parabãish | «Parabéns» también felicita por un logro.
 Quantos anos fazes? | ¿Cuántos cumples? | kuántush ánush fázish | «Fazer anos» es cumplir años.
 Trouxe-te uma prenda | Te he traído un regalo | trós-t úma prénda | «Trouxe»: la x suena s.
 Não era preciso! | ¡No hacía falta! | nãu éra presízu | Al recibir un regalo.
@@ -631,7 +631,7 @@ O café era melhor | El café era mejor | u kafé éra melhór
 O mais barato é o autocarro | Lo más barato es el autobús | u máish barátu é u autokárru
 Bebo mais chá do que café | Bebo más té que café | bébu máish shá du ke kafé
 Hoje está pior do que ontem | Hoy está peor que ayer | óyi shtá piór du ke óntãi
-No verão é muito mais bonito | En verano es mucho más bonito | nu verãu é múitu máish bunítu | «Muito» es muy y también mucho.
+No verão é muito mais bonito | En verano es mucho más bonito | nu verãu é mũitu máish bunítu | «Muito» es muy y también mucho.
 > Elegís dónde pasar el fin de semana.
 < Vamos a Braga ou a Lisboa? | ¿Vamos a Braga o a Lisboa?
 - Lisboa é maior do que Braga | Lisboa es más grande que Braga
@@ -640,7 +640,7 @@ No verão é muito mais bonito | En verano es mucho más bonito | nu verãu é m
 < Pois é. E o mais rápido? | Es verdad. ¿Y lo más rápido?
 - O comboio, mas é mais caro | El tren, pero es más caro
 # Los vecinos | Presentarte y pedir favores
-Acabei de me mudar | Acabo de mudarme | akabái de me mudár | «Acabar de» va en pasado: acabei.
+Acabei de me mudar | Acabo de mudarme | akabái de me mudár | «Acabar de» suele ir en pasado: acabei.
 Moro no terceiro andar | Vivo en el tercer piso | móru nu tersáiru andár | «Andar» es también la planta.
 Pode receber uma encomenda por mim? | ¿Puede recoger un paquete por mí? | pód resebér úma enkoménda pur mĩ | «Encomenda» es un paquete.
 Empresta-me um balde? | ¿Me presta un cubo? | empréshta-m um báld
@@ -671,11 +671,11 @@ Assine aqui, se faz favor | Firme aquí, por favor | asín akí se fash favór
 - Está bem. Posso pagar com cartão? | De acuerdo. ¿Puedo pagar con tarjeta?
 # En la farmacia | Explicar síntomas y entender la dosis
 Tem alguma coisa para a tosse? | ¿Tiene algo para la tos? | tãi algúma kóiza pára a tós
-Estou constipado | Estoy resfriado | shtó konshtipádu | Falso amigo: no es estreñido, eso es «ter prisão de ventre».
+Estou constipado | Estoy resfriado | shtó konshtipádu | Como «constipado» en España. Estreñido es «ter prisão de ventre».
 É preciso receita? | ¿Hace falta receta? | é presízu resáita
 Três vezes por dia, depois de comer | Tres veces al día, después de comer | trésh vézish pur día depóish de kumér
 Arde um bocadinho | Escuece un poquito | árd um bukadíñu
-Sou alérgico à penicilina | Soy alérgico a la penicilina | só alérjiku a penisilína
+Sou alérgico à penicilina | Soy alérgico a la penicilina | só aléryiku a penisilína
 Se não melhorar, vá ao médico | Si no mejora, vaya al médico | se nãu melhorár vá áu médiku | «Se» + futuro de subjuntivo.
 > En la farmacia, con mala voz.
 - Boa tarde, tem alguma coisa para a tosse? | Buenas tardes, ¿tiene algo para la tos?
@@ -691,7 +691,7 @@ Estamos sem luz desde ontem | Estamos sin luz desde ayer | shtámush sãi lush d
 Pode mandar alguém? | ¿Puede mandar a alguien? | pód mandár algãi | Sin «a» ante personas: mandar alguém.
 A que horas lhe dá jeito? | ¿A qué hora le viene bien? | a ke órash lhe dá yáitu | «Dar jeito» es venir bien.
 Está a pingar do teto | Está goteando del techo | shtá a pingár du tétu
-Quem paga o arranjo? | ¿Quién paga el arreglo? | kãi pága u arránju
+Quem paga o arranjo? | ¿Quién paga el arreglo? | kãi pága u arrányu
 > Llamas a tu casera.
 - Bom dia, o aquecimento está avariado | Buenos días, la calefacción está averiada
 < Desde quando? | ¿Desde cuándo?
@@ -702,7 +702,7 @@ Quem paga o arranjo? | ¿Quién paga el arreglo? | kãi pága u arránju
 == u17 | B1 | Relaciones y emociones
 # Emociones | Hablar de lo que sientes
 Estou preocupado com o meu pai | Estoy preocupado por mi padre | shtó preokupádu kõ u méu pái | Preocupado «com».
-Fiquei muito contente | Me puse muy contento | fikái múitu kontént | Los cambios de ánimo van con «ficar».
+Fiquei muito contente | Me puse muy contento | fikái mũitu kontént | Los cambios de ánimo van con «ficar».
 Ele desiludiu-me | Me decepcionó | el dezeludíu-m
 Ela tem orgulho em ti | Está orgullosa de ti | éla tãi orgúlhu ãi ti | «Ter orgulho em».
 Este barulho irrita-me | Este ruido me pone de los nervios | ésht barúlhu irríta-m
@@ -779,7 +779,7 @@ Preferia falar português | Preferiría hablar portugués | prefería falár pur
 Ainda estou a aprender, tenha paciência | Todavía estoy aprendiendo, tenga paciencia | aínda shtó a aprendér táña pasiénsia
 Como se diz isto em português? | ¿Cómo se dice esto en portugués? | kómu se dish íshtu ãi purtugésh
 Não me lembro da palavra | No me acuerdo de la palabra | nãu me lémbru da palávra
-Corrija-me à vontade | Corríjame sin problema | kurríja-m a vontád
+Corrija-me à vontade | Corríjame sin problema | kurríya-m a vontád
 É aquela coisa para a sopa | Es esa cosa para la sopa | é akéla kóiza pára a sópa | Cuando falta una palabra, descríbela.
 Percebi bem? | ¿Lo he entendido bien? | persebí bãi
 > En una tienda notan tu acento y te hablan en español.
@@ -808,7 +808,7 @@ Perdi o fio à meada | He perdido el hilo | perdí u fíu a meáda | «El hilo d
 # Hablar formal | Escribir y hablar con distancia
 Excelentíssimos Senhores | Estimados señores | shselentísimush señórish | Al escribir se abrevia: «Exmos. Senhores».
 Venho por este meio solicitar informações | Me dirijo a ustedes para solicitar información | véñu pur ésht máiu sulisitár informasõish | La fórmula clásica para empezar.
-Seria possível responder-me até sexta? | ¿Sería posible que me respondiera antes del viernes? | sería posível reshpondér-m até sáishta
+Seria possível responder-me até sexta? | ¿Sería posible que me respondiera el viernes como muy tarde? | sería posível reshpondér-m até sáishta
 Pretendo rescindir o contrato | Deseo rescindir el contrato | preténdu reshsindír u kontrátu | «Pretender» aquí es tener intención de.
 Fico a aguardar a sua resposta | Quedo a la espera de su respuesta | fíku a aguardár a súa rreshpóshta
 Agradeço desde já a atenção | Agradezco de antemano su atención | agradésu désd yá a atensãu
@@ -838,7 +838,7 @@ Lá isso é verdade | Eso sí que es verdad | lá ísu é verdád | Este «lá»
 == u20 | B2 | Temas de fondo
 # Choque cultural | Comparar costumbres sin tópicos
 No início, tudo me parecia estranho | Al principio todo me parecía extraño | nu inísiu túdu me paresía shtráñu
-Na minha terra janta-se muito mais tarde | En mi tierra se cena mucho más tarde | na míña térra yánta-se múitu máish tárd
+Na minha terra janta-se muito mais tarde | En mi tierra se cena mucho más tarde | na míña térra yánta-se mũitu máish tárd
 Uma pessoa habitua-se a tudo | Uno se acostumbra a todo | úma pesóa abitúa-se a túdu | «Uma pessoa» es nuestro «uno».
 Eu não generalizava | Yo no generalizaría | éu nãu yeneralizáva | Imperfecto en lugar de condicional.
 Sinto-me em casa nos dois países | Me siento en casa en los dos países | síntu-m ãi káza nush dóish païzish

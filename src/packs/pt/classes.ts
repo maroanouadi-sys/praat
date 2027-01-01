@@ -157,6 +157,8 @@ A1|largo|ancho|A rua é larga|La calle es ancha
 A1|doce|dulce|O bolo é doce|El pastel es dulce
 A1|picante|picante|O molho é picante|La salsa es picante
 A1|fechado|cerrado|A loja está fechada|La tienda está cerrada
+A1|juntos|juntos|Comemos juntos|Comemos juntos
+A1|sozinho|solo|Moro sozinho|Vivo solo
 A2|molhado|mojado|Os sapatos estão molhados|Los zapatos están mojados
 A2|seco|seco|A toalha está seca|La toalla está seca
 A2|claro|claro, luminoso|O quarto é claro|La habitación es luminosa
@@ -302,8 +304,6 @@ A1|em baixo|abajo|Espero em baixo|Espero abajo
 A1|lá dentro|dentro|Lá dentro está calor|Dentro hace calor
 A1|em frente|todo recto|Siga em frente|Siga todo recto
 A1|raramente|rara vez|Ele liga raramente|Llama rara vez
-A1|juntos|juntos|Comemos juntos|Comemos juntos
-A1|sozinho|solo|Moro sozinho|Vivo solo
 A2|de repente|de repente|De repente ficou escuro|De repente se hizo de noche
 A2|finalmente|por fin|Finalmente é fim de semana!|¡Por fin es fin de semana!
 A2|mais ou menos|más o menos|São mais ou menos dez euros|Son más o menos diez euros
@@ -395,7 +395,7 @@ A0|olá|hola|Olá, Eva!|¡Hola, Eva!
 A0|sim|sí|Sim, quero!|¡Sí, quiero!
 A0|adeus|adiós|Adeus, até amanhã|Adiós, hasta mañana
 A0|desculpa|perdona|Desculpa, Rui|Perdona, Rui
-A0|saúde|¡salud!, al brindar|Saúde, pela Ana!|¡Salud, por Ana!
+A0|saúde|¡salud!, al brindar|Saúde! À nossa!|¡Salud! ¡Por nosotros!
 A1|ai|¡ay!, de dolor|Ai, o meu pé!|¡Ay, mi pie!
 A1|boa|¡bien!, ¡genial!|Boa, passaste!|¡Bien, has aprobado!
 A1|que nojo|¡qué asco!|Que nojo, uma barata!|¡Qué asco, una cucaracha!

@@ -288,7 +288,7 @@ a filha | la hija | fílha
 o irmão | el hermano | irmãu
 a irmã | la hermana | irmã
 a avó | la abuela | avó | Con o abierta.
-o avô | el abuelo | avó | Con o cerrada: es la única diferencia.
+o avô | el abuelo | avô | Con o cerrada: es la única diferencia.
 o amigo | el amigo | amígu
 o bebé | el bebé | bebé
 > Enseñas fotos de tu familia.
@@ -411,7 +411,7 @@ o comprimido | la pastilla | kumprimídu
 o medicamento | el medicamento | medikaméntu
 a febre | la fiebre | fébr
 a tosse | la tos | tós
-a constipação | el resfriado | konshtipasãu | Falso amigo de «constipación».
+a constipação | el resfriado | konshtipasãu | Como «constipado» en España.
 a dor de cabeça | el dolor de cabeza | dór de kabésa | «Dor» es femenino.
 a ferida | la herida | ferída
 o penso rápido | la tirita | pénsu rrápidu
@@ -428,7 +428,7 @@ a consulta | la cita médica | konsúlta | «Marcar uma consulta» es pedir cita
 a escola | el colegio | shkóla
 o professor | el profesor | prufesór
 o curso | el curso, la carrera | kúrsu
-o exame | el examen | ezám
+o exame | el examen | izám
 os trabalhos de casa | los deberes | trabálhush de káza
 o erro | el error | érru
 o caderno | el cuaderno | kadérnu
