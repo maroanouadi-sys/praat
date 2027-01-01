@@ -3,6 +3,7 @@ import test from 'node:test';
 
 import { WORDS_BY_CLASS } from '../src/data/classes.ts';
 import { LESSONS, PHRASES } from '../src/data/course.ts';
+import { FRAMES } from '../src/packs/pl/frames.ts';
 import { TOPICS } from '../src/data/grammar.ts';
 import { IDIOMS } from '../src/data/idioms.ts';
 import { VERBS } from '../src/data/verbs.ts';
@@ -28,6 +29,16 @@ test('polaco: conjuga según las reglas', () => {
 test('polaco: pronunciación aproximada', () => {
   const want: Record<string, string> = { 'Dzień dobry!': 'dzheñ dóbry!', dziękuję: 'dzhenkúye', szkoła: 'shkóua', wódka: 'vútka', przepraszam: 'psheprásham', muzyka: 'múzyka', chleb: 'jlep' };
   for (const [w, r] of Object.entries(want)) assert.equal(read(w), r);
+});
+
+test('polaco: lectura de grupos difíciles y frases por bloques', () => {
+  const want: Record<string, string> = {
+    osoby: 'osóby', biblioteka: 'bibliotéka', klient: 'klient', muzeum: 'muzéum', ryzyka: 'rýzyka', zaufać: 'zaúfach', jabłko: 'yápko', liczba: 'lídzhba', także: 'tágzhe',
+    twój: 'tfui', światło: 'shfiátuo', weekend: 'uíkent', żebyśmy: 'zhébyshmy', 'nad morze': 'nad mózhe', 'pod stołem': 'pot stóuem', zrobiłbym: 'zróbiubym', gdyby: 'gdýby',
+  };
+  for (const [w, r] of Object.entries(want)) assert.equal(read(w), r);
+  assert.equal(row('patrzeć', 'past', 'oni'), 'patrzyli');
+  for (const f of FRAMES) for (const [, es] of f.slots) assert.doesNotMatch(f.es.replace('{x}', es), /\b(a|de) el /);
 });
 
 test('polaco: buscador, reconocedor e introducción', () => {

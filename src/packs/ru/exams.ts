@@ -126,7 +126,7 @@ HABLAR Расскажи о книге, которая тебе понравил�
 HABLAR Почему вы хотите здесь работать? | Entrevista: ¿por qué quiere trabajar aquí? | Я хочу развиваться и люблю работать с людьми.
 HABLAR Что бы ты посоветовал человеку, который плохо спит? | ¿Qué le aconsejarías a alguien que duerme mal? | Я бы посоветовала ему не пить кофе вечером.
 ESCRIBIR Reclama a una tienda en línea: el pedido llegó roto. Explica qué pasó y qué quieres. | Carta de reclamación. | Здравствуйте! Вчера я получила посылку, но лампа разбита. Я хотела бы обменять её или вернуть деньги. Жду ответа. Ана Гарсия
-ESCRIBIR Da tu opinión: ¿es mejor vivir en la ciudad o en un pueblo? Da dos motivos. | Opinión con argumentos. | По-моему, лучше жить в городе. Во-первых, легче найти работу. Во-вторых, там больше кино и музеев.
+ESCRIBIR Da tu opinión: ¿es mejor vivir en la ciudad o en un pueblo? Da dos motivos. | Opinión con argumentos. | По-моему, лучше жить в городе. Во-первых, легче найти работу. Во-вторых, там больше кинотеатров и музеев.
 
 == B2 | El examen oficial es el TORFL (ТРКИ), segundo nivel.
 @ TORFL B2: modelo | https://testingcenter.spbu.ru/images/files/TRKI2_demo.pdf

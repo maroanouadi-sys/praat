@@ -119,7 +119,7 @@ sweter | el jersey
 # El cuerpo y la salud|12 palabras para el médico
 głowa | la cabeza
 ręka | la mano, el brazo |  | Plural irregular: «ręce».
-noga | el pie, la pierna
+noga | la pierna, el pie
 oko | el ojo |  | Plural irregular: «oczy».
 ucho | la oreja, el oído |  | Plural irregular: «uszy».
 ząb | el diente, la muela
@@ -191,7 +191,7 @@ klient | el cliente
 < A kiedy masz urlop? | ¿Y cuándo tienes vacaciones?
 - W sierpniu. | En agosto.
 # Naturaleza y tiempo|12 palabras de fuera de casa
-słońce | el sol |  | La «ł» aquí suena muy poco.
+słońce | el sol |  | La «ł» suena como una u corta.
 deszcz | la lluvia
 śnieg | la nieve
 wiatr | el viento

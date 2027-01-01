@@ -1,7 +1,7 @@
 import { parseIdioms } from '../../data/dsl.ts';
 
 export const IDIOMS = parseIdioms(`
-A0 | Smacznego! | De sabor | ¡Que aproveche! | Se dice siempre al empezar a comer. | Smacznego! — Dziękuję, nawzajem. | ¡Que aproveche! Gracias, igualmente.
+A0 | Smacznego! | Algo sabroso | ¡Que aproveche! | Se dice siempre al empezar a comer. | Smacznego! — Dziękuję, nawzajem. | ¡Que aproveche! Gracias, igualmente.
 A0 | Na zdrowie! | A la salud | ¡Salud! | Para brindar y cuando alguien estornuda. | No to na zdrowie! | ¡Pues salud!
 A0 | Nie ma za co | No hay por qué | No hay de qué | Respuesta a «dziękuję» entre conocidos. | Dzięki! — Nie ma za co. | ¡Gracias! No hay de qué.
 A0 | Nie ma sprawy | No hay asunto | Sin problema | Para aceptar un favor o quitar importancia. | Pomożesz mi? — Nie ma sprawy. | ¿Me ayudas? Sin problema.
